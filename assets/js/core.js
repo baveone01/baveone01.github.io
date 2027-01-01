@@ -1,6 +1,7 @@
-export const FAV_KEY = 'baveone01.amz-intel.favorites.v1';
-export const ACTION_KEY = 'baveone01.amz-intel.actions.v1';
-export const FAV_SCHEMA = 'baveone01.amz-intel.favorites';
+export const FAV_KEY = 'yanjuji.amz-intel.favorites.v1';
+export const ACTION_KEY = 'yanjuji.amz-intel.actions.v1';
+export const FAV_SCHEMA = 'yanjuji.amz-intel.favorites';
+export const ACTION_SCHEMA = 'yanjuji.amz-intel.actions';
 export const FAV_TYPES = ['item', 'playbook', 'prompt', 'tool'];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -104,7 +105,7 @@ export function toast(message, type = 'info') {
 }
 
 const emptyFavorites = () => ({ schema: FAV_SCHEMA, version: 1, items: [], topics: [] });
-const emptyActions = () => ({ schema: 'baveone01.amz-intel.actions', version: 1, checked: {} });
+const emptyActions = () => ({ schema: ACTION_SCHEMA, version: 1, checked: {} });
 
 function readJSON(key) {
   try {
@@ -151,7 +152,7 @@ export const store = {
     this.favorites = favOut;
     const act = readJSON(ACTION_KEY);
     const actOut = emptyActions();
-    if (act && act.schema === 'baveone01.amz-intel.actions' && act.version === 1 && act.checked && typeof act.checked === 'object') {
+    if (act && act.schema === ACTION_SCHEMA && act.version === 1 && act.checked && typeof act.checked === 'object') {
       for (const [k, v] of Object.entries(act.checked)) if (v === true) actOut.checked[k] = true;
     }
     this.actions = actOut;

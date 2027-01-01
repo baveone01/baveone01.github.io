@@ -712,11 +712,11 @@ export async function renderWatchlist(root) {
         <section class="panel wl-section export-panel"><div class="section-head"><div><span class="eyebrow">Export / Import</span><h2>导出与导入</h2></div></div>
           <p class="section-desc">导出为 JSON，可备份或迁移到另一台设备。导入默认合并去重；未知 ID 会被忽略并报告数量。</p>
           <div class="export-actions"><button type="button" class="btn btn-gold" id="wl-export">${ic('download')}导出 JSON</button><label class="btn btn-ghost file-btn">${ic('upload')}读取文件<input type="file" id="wl-file" accept="application/json,.json"></label></div>
-          <label class="field"><span class="field-label">导入 JSON <small>也可以直接粘贴</small></span><textarea id="wl-import-text" rows="7" placeholder='{"schema":"baveone01.amz-intel.favorites","version":1,"items":[],"topics":[]}'></textarea></label>
+          <label class="field"><span class="field-label">导入 JSON <small>也可以直接粘贴</small></span><textarea id="wl-import-text" rows="7" placeholder='{"schema":"yanjuji.amz-intel.favorites","version":1,"items":[],"topics":[]}'></textarea></label>
           <label class="check-line"><input type="checkbox" id="wl-overwrite"><span>覆盖现有收藏与主题订阅（默认合并去重）</span></label>
           <div class="export-actions"><button type="button" class="btn" id="wl-import">${ic('upload')}导入</button><button type="button" class="btn btn-ghost danger-text" id="wl-clear">清空收藏与订阅</button></div>
           <p id="wl-status" class="import-status" aria-live="polite"></p>
-          <p class="panel-note">导出 schema：<code>baveone01.amz-intel.favorites</code> · version 1 · items[{type,id}] · topics[]。已勾选的今日动作不在此文件内。</p>
+          <p class="panel-note">导出 schema：<code>yanjuji.amz-intel.favorites</code> · version 1 · items[{type,id}] · topics[]。已勾选的今日动作不在此文件内。</p>
         </section>
       </aside>
     </div>
@@ -733,7 +733,7 @@ export async function renderWatchlist(root) {
     const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = `baveone01-amz-intel-favorites-${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = url; a.download = `yanjuji-amz-intel-favorites-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus('已生成下载文件，并填入文本框。', 'ok');
@@ -750,7 +750,7 @@ export async function renderWatchlist(root) {
     let obj;
     try { obj = JSON.parse(raw); } catch { throw new Error('JSON 解析失败：请检查括号、引号与逗号，现有收藏没有被修改。'); }
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('格式不正确：顶层必须是一个对象。');
-    if (obj.schema !== FAV_SCHEMA) throw new Error('schema 不匹配：需要 baveone01.amz-intel.favorites。');
+    if (obj.schema !== FAV_SCHEMA) throw new Error('schema 不匹配：需要 yanjuji.amz-intel.favorites。');
     if (obj.version !== 1) throw new Error('version 不匹配：当前只支持 version 1。');
     if (!Array.isArray(obj.items)) throw new Error('items 必须是数组。');
     if (obj.topics !== undefined && !Array.isArray(obj.topics)) throw new Error('topics 必须是字符串数组。');

@@ -1,4 +1,4 @@
-/* baveone01 · AMZ INTEL — 黑金编辑部设计系统 */
+/* 盐焗鸡炒饭 · AMZ INTEL — 紫金编辑部设计系统 */
 :root{
   --ink:#0B0B0E; --ink2:#141418; --ink3:#1C1C22;
   --paper:#F5F1E8; --card:#FFFDF8;
@@ -41,17 +41,18 @@ kbd{font-family:var(--font-num);font-size:11px;padding:1px 6px;border:1px solid 
 /* shell */
 .app-shell{min-height:100vh}
 .sidebar{position:fixed;inset:0 auto 0 0;z-index:80;width:var(--sidebar-w);color:var(--on-dark);border-right:1px solid rgba(231,194,122,.16);background:
-  radial-gradient(240px 180px at 10% 0%,rgba(91,75,255,.18),transparent 70%),
-  linear-gradient(rgba(185,133,43,.065) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(185,133,43,.065) 1px,transparent 1px),
+  radial-gradient(250px 190px at 12% 0%,rgba(139,92,246,.30),transparent 70%),
+  radial-gradient(220px 170px at 92% 8%,rgba(217,70,139,.12),transparent 70%),
+  linear-gradient(rgba(185,133,43,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(185,133,43,.06) 1px,transparent 1px),
   linear-gradient(180deg,#0B0B0E,#0E0E13 55%,#0B0B0E);
-  background-size:auto,28px 28px,28px 28px,auto}
+  background-size:auto,auto,28px 28px,28px 28px,auto}
 .sidebar-inner{height:100%;display:flex;flex-direction:column;padding:22px 14px 18px;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px;color:#fff;text-decoration:none}
 .brand:hover{text-decoration:none}
-.brand-avatar{width:56px;height:56px;border-radius:16px;object-fit:cover;border:1px solid rgba(231,194,122,.5);box-shadow:0 0 0 4px rgba(231,194,122,.06),0 8px 22px rgba(0,0,0,.4)}
-.brand-text b{display:block;font-family:var(--font-num);font-size:19px;letter-spacing:.02em;line-height:1.2;color:#fff}
-.brand-text small{display:block;margin-top:4px;font-family:var(--font-num);font-size:10px;letter-spacing:.28em;color:var(--gold-light)}
+.brand-avatar{width:56px;height:56px;border-radius:16px;object-fit:cover;border:1px solid rgba(231,194,122,.62);box-shadow:0 0 0 3px rgba(231,194,122,.10),0 0 0 6px rgba(139,92,246,.18),0 10px 24px rgba(0,0,0,.45)}
+.brand-text b{display:block;font-family:var(--font);font-size:18px;font-weight:800;letter-spacing:.02em;line-height:1.2;color:#fff;white-space:nowrap}
+.brand-text small{display:block;margin-top:4px;font-family:var(--font-num);font-size:10px;letter-spacing:.24em;color:var(--gold-light)}
 .side-nav{flex:1;display:flex;flex-direction:column;gap:2px}
 .nav-label{margin:16px 10px 6px;font-size:10px;font-weight:700;letter-spacing:.2em;color:rgba(200,194,184,.58)}
 .side-nav a{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 11px;border-radius:10px;color:var(--on-dark-muted);font-size:14px;text-decoration:none;transition:background .15s,color .15s}

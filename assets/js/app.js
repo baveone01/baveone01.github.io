@@ -54,7 +54,7 @@ function setActiveNav(nav) {
 }
 
 function setMeta(route, path) {
-  const base = 'baveone01 · 亚马逊经营情报站';
+  const base = '盐焗鸡炒饭 · 亚马逊经营情报站';
   document.title = route ? `${route.title} · ${base}` : `页面不存在 · ${base}`;
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', route ? route.desc : '这条路径不在情报站里。');

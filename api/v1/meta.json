@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "site_version": "1.0.0",
-  "site_name": "baveone01 · 亚马逊经营情报站",
+  "site_version": "1.1.0",
+  "site_name": "盐焗鸡炒饭 · 亚马逊经营情报站",
   "site_origin": "https://amz.snapvil.com",
   "build_date": "2027-01-01",
-  "built_at": "2027-01-01T04:55:45+00:00",
+  "built_at": "2027-01-01T07:30:51+00:00",
   "counts": {
     "items": 60,
     "daily_issues": 3,
