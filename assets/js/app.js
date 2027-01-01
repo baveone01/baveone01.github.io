@@ -13,7 +13,7 @@ const routes = [
   { re: /^\/hot$/, nav: 'hot', title: '热点榜', desc: '站内热度 Top 30，按来源日期查看近 7 天 / 近 30 天。', render: (root, p) => pages.renderHot(root, p) },
   { re: /^\/daily$/, nav: 'daily', title: '日报', desc: '亚马逊经营日报：30 秒版、晨会版、今日动作与风险雷达。', render: (root) => pages.renderDailyList(root) },
   { re: /^\/daily\/([^/]+)$/, nav: 'daily', title: '日报详情', desc: '日报的 30 秒版、晨会版、今日动作与风险雷达。', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
-  { re: /^\/item\/([^/]+)$/, nav: 'feed', title: '情报详情', desc: '这条情报发生了什么、为什么重要、今天做什么，以及来源与决策分构成。', render: (root, p, m) => pages.renderItem(root, m[1]) },
+  { re: /^\/item\/([^/]+)$/, nav: 'feed', title: '情报详情', desc: '这条情报的核心事实、详细解读、为什么值得关注与可参考做法，以及来源和决策分构成。', render: (root, p, m) => pages.renderItem(root, m[1]) },
   { re: /^\/radar$/, nav: 'radar', title: '卖家痛点雷达', desc: '1,200 条亚马逊卖家痛点、社区原声与开源项目。', render: (root, p) => pages.renderRadar(root, p) },
   { re: /^\/tools$/, nav: 'tools', title: '工具与开源', desc: '99 个亚马逊卖家工具：官方、商业与开源项目。', render: (root) => pages.renderTools(root) },
   { re: /^\/toolkit\/(profit|inventory|listing)$/, nav: 'toolkit', title: '卖家工具箱', desc: '利润与保本 ACOS、库存补货、Listing 合规体检。', render: (root, p, m) => (m[1] === 'profit' ? renderProfit(root, meta) : m[1] === 'inventory' ? renderInventory(root, meta) : renderListing(root, meta)) },

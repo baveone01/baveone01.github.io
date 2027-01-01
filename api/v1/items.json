@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "build_date": "2027-01-01",
-  "total": 60,
+  "total": 24,
   "items": [
     {
       "id": "IT-003",
@@ -9,6 +9,10 @@
       "title": "FBA 容量新规：低库存/活动/新品可获豁免，高库龄可能被限仓",
       "summary": "Capacity Monitor 新增两项能力：低库存、活动商品与新品可自动获得容量豁免；供货天数偏高的商品可能被临时限制发货。",
       "why": "一边是断货风险，一边是库龄风险；如果只看 FBA 可售库存，很容易在错误的方向上补货。",
+      "detail": [
+        "Capacity Monitor 这次增加的是两类判断：低库存、活动和新品可以获得容量豁免；供货天数偏高的商品则可能被临时限制发货。它把“库存够不够”和“仓里能不能放”放到同一张表里，避免只用可售库存做补货决定。",
+        "实际操作时，先把资格与限制文件下载下来，核对哪些 SKU 在豁免名单、哪些在限制名单。对高供货天数商品，先算清促销、移除、广告三笔账，再决定要不要继续补；对低库存和活动商品，优先安排入仓，不要等容量见底才处理。"
+      ],
       "actions": [
         "到 Capacity Monitor 下载资格/限制文件，核对哪些 SKU 在名单里",
         "把高供货天数 SKU 列成清单，测算促销、移除、广告三种方案",
@@ -61,6 +65,10 @@
       "title": "2026 新 Seller Central：按工作空间重排，团队 SOP 要跟着改",
       "summary": "Amazon 在 Accelerate 2026 发布十年来最大的一次 Seller Central 升级：按供应链、订单、营销、财务等工作空间组织，Seller Assistant 进入每个页面，并提供跨站点统一视图与可定制首页。",
       "why": "旧菜单截图教程会失效，新人培训与团队分工如果不同步更新，会在后台里迷路。",
+      "detail": [
+        "这次改版的重点不是换皮，而是把 Seller Central 从“按功能堆菜单”改成按工作空间组织。官方给出的主线包括供应链、订单、营销与财务等区域，Seller Assistant 被放到每个页面中，跨站点数据也收进同一个视图。对团队来说，这意味着过去按旧菜单写的入职手册、岗位分工和截图教程会同时失效。",
+        "更稳妥的做法是先不改流程，而是让每个岗位带着自己的真实任务走一遍新后台：从新建商品、看库存，到财务对账，把找不到入口和重复操作的地方记下来，再重画团队 SOP。改版本身不会自动提升效率，只有把常用入口重新编排成自己的路径，才能减少切换和误操作。"
+      ],
       "actions": [
         "用新后台的六个工作空间重画团队 SOP",
         "把每个岗位常用入口做成书签清单",
@@ -112,6 +120,10 @@
       "title": "AI 修改 Listing 有 14 天审核窗口：品牌卖家本周就做这 3 件事",
       "summary": "官方说明 Amazon 的 AI 系统会推荐修改标题、卖点与属性；品牌备案卖家可在 Review Listing Changes 中逐条接受、拒绝或修改，14 天内未处理可能自动生效。",
       "why": "被改的可能正是你花很久打磨的卖点；错过审核窗口，错误信息可能直接上线。",
+      "detail": [
+        "Amazon 的 AI 会针对标题、卖点和属性给出修改建议，品牌备案卖家可以在 Review Listing Changes 里逐条处理。官方给出的窗口是 14 天，超过时间未处理的建议可能自动生效。也就是说，这不是一个“有空再看”的后台通知，而是有时限的审核队列。",
+        "风险在于，AI 改的往往是你最在意的卖点和关键词。建议把审核拆成固定动作：先看有哪些 ASIN 被推荐修改，再优先处理缺字段、属性不完整的链接；对每一条建议选择接受、拒绝或手动改写，并保留修改原因。对团队来说，明确谁负责审核、多久看一次，比一次性清空通知更重要。"
+      ],
       "actions": [
         "进入 Manage Your Products，查看 Review Listing Changes 是否有待审项",
         "把“缺字段的 ASIN”列出来，先补全属性再谈优化",
@@ -163,6 +175,10 @@
       "title": "标题 75 + 亮点 125：Listing 体检从数总字数改成字段级",
       "summary": "官方标题更新 FAQ 明确：商品名（Item name）75 字符、亮点（Item highlights）125 字符，共 200 字符；两者都是搜索输入，没有谁更优先。",
       "why": "把关键词全塞进标题会牺牲可读性，也容易超限；字段级体检才能告诉你改哪里。",
+      "detail": [
+        "官方标题更新 FAQ 把字段拆清楚了：商品名（Item name）上限 75 字符，亮点（Item highlights）上限 125 字符，两者合计 200 字符，而且都是搜索输入。过去按“总字数”做体检的做法，会漏掉字段之间的分配问题。",
+        "更合理的检查顺序是：先保证商品名放得下品牌名和核心变体属性，再把卖给顾客的卖点放进亮点，而不是把关键词重复塞满。站内 Listing 体检器现在分字段提示长度，修改后也要给批量更新和平台处理留出时间，避免大促前最后一刻改标题。"
+      ],
       "actions": [
         "用站内 Listing 体检器分别检查商品名与亮点长度",
         "把品牌名留在商品名，把重要变体属性优先放商品名",
@@ -213,6 +229,10 @@
       "title": "Seller Assistant 开始 24/7 跑工作流：自动执行前先设三道护栏",
       "summary": "Amazon 给 Seller Assistant 增加持久记忆、持续运行的工作流与插件；工作流可监控条件并按规则执行，但官方强调需卖家设护栏、关键动作审批并保留审计记录。",
       "why": "AI 从“问一句答一句”变成“替你盯着并动手”，效率提升的同时，权限边界必须先想清楚。",
+      "detail": [
+        "Seller Assistant 的变化是从“问一句答一句”走向持久记忆和持续运行的工作流，还能接插件、监控条件并按规则执行。官方同时强调，卖家需要自己设置护栏、关键动作审批和审计记录。",
+        "这意味着效率提升和权限风险会同时放大。先选一个低风险、可回滚的场景试跑，例如评分跌破阈值时提醒并起草回复，而不是直接让它改价或改 Listing。把触发条件、禁止动作、审批人和复盘周期写清楚，每周抽查审计记录，确认自动执行没有偏离业务意图。"
+      ],
       "actions": [
         "先选一个低风险场景试跑，例如“Top 10 商品评分跌破 4 星时提醒并起草回复”",
         "为工作流写清触发条件、禁止动作、审批人和复盘周期",
@@ -259,347 +279,15 @@
       }
     },
     {
-      "id": "IT-042",
-      "slug": "signal-ins-1105",
-      "title": "合规是跨境扩张的第一道门槛",
-      "summary": "多国卖家最大的阻碍之一是各国包装、标签、测试要求不同；站点应把合规模板前置到选品阶段。",
-      "why": "合规问题往往卡在证据链与时效；先列清受影响 SKU 与材料，再决定动作。",
-      "actions": [
-        "把受影响 SKU/材料列清单",
-        "回到官方页面核对要求，再决定是否申诉或补材料"
-      ],
-      "category": "合规",
-      "category_key": "compliance",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-GLOBAL",
-      "source_insp_id": "INS-1105",
-      "published_at": "2026-09-24",
-      "added_at": "2027-01-01",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 90,
-      "heat_score": 1380,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "合规风险",
-        "情报",
-        "M08"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-GLOBAL",
-        "name": "Amazon Launches New Global Selling Tools for Compliance, Listings, and Supply Chain",
-        "url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-sellers-global-expansion-tools",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-24",
-        "accessed_at": "2027-01-01",
-        "note": "About Amazon 官方新闻页正文已读。"
-      }
-    },
-    {
-      "id": "IT-048",
-      "slug": "signal-ins-1132",
-      "title": "日本站要测试空格与书写体系变体",
-      "summary": "日文混用平假名、片假名、罗马字与汉字，同一词的空格写法可能影响表现。",
-      "why": "广告问题通常不是单点调价，而是保本线、搜索意图与 Listing 转化的组合结果。",
-      "actions": [
-        "用利润计算器算保本 ACOS 与保本 ROAS",
-        "导出搜索词报告，按意图分组决定加词或否词"
-      ],
-      "category": "广告",
-      "category_key": "ads",
-      "item_type": "官方更新",
-      "source_id": "SRC-ADS-NONEN",
-      "source_insp_id": "INS-1132",
-      "published_at": "2026-12-17",
-      "added_at": "2027-01-01",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "广告",
-        "情报",
-        "M03"
-      ],
-      "roles": [
-        "广告投手"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-ADS-NONEN",
-        "name": "How to optimize keywords in non-English marketplaces",
-        "url": "https://advertising.amazon.com/library/guides/non-us-keyword?language=en_US",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Ads 官方指南正文已读。"
-      }
-    },
-    {
-      "id": "IT-060",
-      "slug": "signal-ins-1165",
-      "title": "商机榜单要标注数据来源与刷新时间",
-      "summary": "不同工具的销量估算、关键词量与更新频率不同；榜单不标口径就会误导决策。",
-      "why": "选品不是找“有销量”的品，而是找自己有能力满足、算得清利润、过得了合规的需求。",
-      "actions": [
-        "把机会写成需求、竞争、利润、合规四张卡",
-        "先用小样本数据验证，再决定是否投入样品"
-      ],
-      "category": "选品",
-      "category_key": "sourcing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-POE",
-      "source_insp_id": "INS-1165",
-      "published_at": "2026-12-31",
-      "added_at": "2027-01-01",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "选品",
-        "内容标准",
-        "M01"
-      ],
-      "roles": [
-        "选品开发"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-POE",
-        "name": "Product Opportunity Explorer",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GNJ4YRTXWLMBY38U?locale=en-IN",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；未逐页直读正文。"
-      }
-    },
-    {
-      "id": "IT-054",
-      "slug": "signal-ins-1185",
-      "title": "AI 插件把 Seller Central 数据带入 Claude 与 Quick",
-      "summary": "卖家可在常用 AI 工具里接入商品、库存、销售数据；但美国站 beta、国际扩展待后续。",
-      "why": "AI 能放大效率，也会放大错误；关键是给清晰输入、边界与人工复核。",
-      "actions": [
-        "先写清任务输入、边界与人工审批点",
-        "选一个低风险场景小范围试跑，并保留记录"
-      ],
-      "category": "AI 工作流",
-      "category_key": "ai",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-ASSIST",
-      "source_insp_id": "INS-1185",
-      "published_at": "2026-09-23",
-      "added_at": "2027-01-01",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "AI 工作流",
-        "情报",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-ASSIST",
-        "name": "Amazon Gives Sellers an Even Smarter Seller Assistant and a New Plugin for Amazon Quick and Anthropic's Claude",
-        "url": "https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-plugin-amazon-quick-claude",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-23",
-        "accessed_at": "2027-01-01",
-        "note": "About Amazon 官方新闻页正文已读。"
-      }
-    },
-    {
-      "id": "IT-036",
-      "slug": "signal-ins-1108",
-      "title": "新后台按工作空间组织，培训材料要按角色重写",
-      "summary": "给新人的培训不要再按旧菜单逐项讲，改按“我负责什么工作”组织路径更高效。",
-      "why": "规则变化会影响 Listing、库存或账户健康；先核对官方原文与生效日期，再决定是否调整。",
-      "actions": [
-        "打开官方原文，核对适用站点与生效日期",
-        "把受影响的流程或字段列出来，指定负责人本周核对"
-      ],
-      "category": "平台规则",
-      "category_key": "rules",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-NEWSC",
-      "source_insp_id": "INS-1108",
-      "published_at": "2026-09-30",
-      "added_at": "2027-01-01",
-      "actionability": "direction",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 80,
-      "heat_score": 1280,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "平台规则",
-        "内容灵感",
-        "M14"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-NEWSC",
-        "name": "New features to help you work faster in the new Seller Central",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/5b0fcdb8-009a-41a2-9d91-99a19df33e95",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-30",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-030",
-      "slug": "signal-ins-1112",
-      "title": "费用页要按生效日期标注，避免旧口径算新账",
-      "summary": "情报卡必须同时写生效日与核对日，工具参数也要显示默认值来源。",
-      "why": "利润口径不清，定价、广告与备货都会做错；先把钱算清，再谈增长。",
-      "actions": [
-        "用利润计算器替换成自己的售价、成本与费用",
-        "把保本售价与保本 ACOS 更新到定价表"
-      ],
-      "category": "利润",
-      "category_key": "profit",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-FEES",
-      "source_insp_id": "INS-1112",
-      "published_at": "2026-11-05",
-      "added_at": "2027-01-01",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 79,
-      "heat_score": 1270,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "财务利润",
-        "内容标准",
-        "M07"
-      ],
-      "roles": [
-        "财务"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-FEES",
-        "name": "2026 US FBA fulfillment fee changes",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-11-05",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；站内不写死费率数字，提示到官方页核对。"
-      }
-    },
-    {
-      "id": "IT-059",
-      "slug": "signal-ins-1145",
-      "title": "优先产品可突破容量上限，但要先看资格文件",
-      "summary": "低库存、活动商品、新品可能获得容量豁免；资格由系统识别，卖家应在 Capacity Monitor 下载名单。",
-      "why": "库存决策同时影响现金流、仓储成本与断货风险；只看一个数字容易误判。",
-      "actions": [
-        "把现货、在途、交期、安全天数填进库存计算器",
-        "到 Capacity Monitor 核对容量与库龄限制"
-      ],
-      "category": "库存",
-      "category_key": "inventory",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-CAPACITY",
-      "source_insp_id": "INS-1145",
-      "published_at": "2026-12-29",
-      "added_at": "2026-12-31",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 94,
-      "heat_score": 1420,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "库存与物流",
-        "情报",
-        "M06"
-      ],
-      "roles": [
-        "仓库物流"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-CAPACITY",
-        "name": "New FBA Tools for Capacity and Excess Inventory",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/36b1ff4d-7867-479b-bdcc-70726a8270b4",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-29",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
       "id": "IT-006",
       "slug": "seller-central-multichannel-selling",
       "title": "多渠道路径：Seller Central 接入 eBay/Shopify/TikTok/Walmart",
       "summary": "Amazon 在 Seller Central 推出多渠道销售工具，把 Amazon、eBay、Shopify、TikTok、Walmart 的订单、Listing 与利润放进一个工作区；美国站逐步开放，官方称不额外收费。",
       "why": "独立卖家越来越多做多渠道，但每个渠道一套后台、一套对账，时间都耗在切换里。",
+      "detail": [
+        "Seller Central 的多渠道工具把 Amazon 之外的 eBay、Shopify、TikTok、Walmart 等渠道订单、Listing 与利润放进同一个工作区，官方称美国站逐步开放且不额外收费。它解决的是卖家在多个后台之间来回切换、对账口径不一致的问题。",
+        "接入前先盘点各渠道订单量与利润占比，判断是否值得把数据汇到一个地方；优先统一 Listing 与库存视图，再考虑跨渠道履约。同时确认数据授权范围和断开方式，避免为了省事把账号权限一次交出去。"
+      ],
       "actions": [
         "盘点自己所有销售渠道与订单量，判断是否值得接入",
         "优先统一 Listing 与库存视图，再考虑跨渠道履约",
@@ -651,6 +339,10 @@
       "title": "AI 写 Listing 的边界：只建新品、黄色字段必须复核",
       "summary": "Amazon 官方版主提醒：AI Listing 工具用于创建新商品，不能直接更新存量 ASIN；AI 生成字段会黄色高亮，绝对化用语、医疗功效、商标与错误规格都可能混入。",
       "why": "速度不是问题，发布后被下架才是问题；“AI 助手不是自动驾驶”是今年最值得记住的一句话。",
+      "detail": [
+        "官方版主提醒，AI Listing 工具目前主要用于创建新商品，不能直接更新存量 ASIN；AI 生成的内容会用黄色高亮标出，绝对化用语、医疗功效、商标和错误规格都可能混在里面。工具能提速，但不等于能替你承担责任。",
+        "发布前至少要过三道关：逐项复核黄色高亮字段与红色必填字段；用 Listing 体检器扫绝对化词、重复词和全大写；把 AI 输出当第一稿，关键卖点和规格人工改写。尤其是存量链接，不要指望用 AI 工具一键重写。"
+      ],
       "actions": [
         "发布前逐项复核黄色高亮字段与红色必填字段",
         "用站内 Listing 体检器扫绝对化词与重复词",
@@ -701,6 +393,10 @@
       "title": "非英语广告不是翻译题：欧洲/日本/中东/墨西哥四套起盘法",
       "summary": "Amazon Ads 官方指南拆解了欧洲、日本、中东与墨西哥的搜索习惯：小语种先用自动加否定，日本测试书写体系与空格，中东阿拉伯语与英语并行，墨西哥可用品牌视频守品牌词。",
       "why": "把美国站关键词直接翻译过去，往往会买到不相关流量，还以为是产品不行。",
+      "detail": [
+        "Amazon Ads 官方指南把欧洲、日本、中东和墨西哥拆成不同打法：小语种市场先用自动广告加否定投放跑词，日本要考虑书写体系和空格，中东需要阿拉伯语与英语并行，墨西哥可以用品牌视频守住品牌词。核心不是翻译关键词，而是理解当地搜索习惯。",
+        "起盘时先选一个目标站点，列出当地语言的核心词与长尾词，用自动广告跑词并用否定投放过滤不相关流量，再把高转化词迁到手动精准。竞价调整要看点击与转化数据，不要所有广告位平均加价，更不要把美国站的关键词表直接复制过去。"
+      ],
       "actions": [
         "先选一个目标站点，列出当地语言的核心词与长尾词",
         "用自动广告跑词，配合否定投放过滤，再把高转化词迁到手动精准",
@@ -746,155 +442,15 @@
       }
     },
     {
-      "id": "IT-029",
-      "slug": "signal-ins-1157",
-      "title": "Product Opportunity Explorer 可看未满足需求与总需求",
-      "summary": "官方商机探测器把未满足需求与总市场需求同时展示，帮助卖家判断需求缺口。",
-      "why": "选品不是找“有销量”的品，而是找自己有能力满足、算得清利润、过得了合规的需求。",
-      "actions": [
-        "把机会写成需求、竞争、利润、合规四张卡",
-        "先用小样本数据验证，再决定是否投入样品"
-      ],
-      "category": "选品",
-      "category_key": "sourcing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-POE",
-      "source_insp_id": "INS-1157",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-31",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "选品",
-        "情报",
-        "M01"
-      ],
-      "roles": [
-        "选品开发"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-POE",
-        "name": "Product Opportunity Explorer",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GNJ4YRTXWLMBY38U?locale=en-IN",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；未逐页直读正文。"
-      }
-    },
-    {
-      "id": "IT-035",
-      "slug": "signal-ins-1090",
-      "title": "日报要有晨会版与深读版",
-      "summary": "AIHOT 将精选、全部、热点、日报、模型榜、我的拆开；卖家站也应让用户 30 秒扫完重点，再按需进入原文与动作清单。",
-      "why": "站内与社区的经验能提供线索，但需要回到自己的数据与官方规则验证。",
-      "actions": [
-        "把经验当线索，回到自己的数据验证",
-        "在站内痛点雷达搜同类问题，补充检查项"
-      ],
-      "category": "社区洞察",
-      "category_key": "community",
-      "item_type": "研究",
-      "source_id": "SRC-AIHOT",
-      "source_insp_id": "INS-1090",
-      "published_at": "2027-01-01",
-      "added_at": "2026-12-31",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "站内观察",
-      "decision_score": 85,
-      "heat_score": 1090,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "产品体验",
-        "产品灵感",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AIHOT",
-        "name": "AIHOT · 首页",
-        "url": "https://aihot.news/",
-        "level_raw": "直接观察（对标站）",
-        "level_norm": "站内观察",
-        "weight": 2,
-        "published_at": "2027-01-01",
-        "accessed_at": "2027-01-01",
-        "note": "已用 web_extract 读取正文并用浏览器 1440×1000 截图；仅借鉴信息架构，不复制其内容与品牌。"
-      }
-    },
-    {
-      "id": "IT-047",
-      "slug": "signal-ins-1119",
-      "title": "AI 只负责新 Listing，不能直接改老 ASIN",
-      "summary": "Amazon 的 AI Listing 工具用于创建新商品，不应被当作存量 Listing 优化工具。",
-      "why": "Listing 是流量与转化的入口；字段、合规与可读性任何一项出问题，广告效率都会打折。",
-      "actions": [
-        "用站内 Listing 体检器做一次字段级检查",
-        "把需要改写的字段与风险词写入本周优化清单"
-      ],
-      "category": "Listing",
-      "category_key": "listing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-AISAFE",
-      "source_insp_id": "INS-1119",
-      "published_at": "2026-03-17",
-      "added_at": "2026-12-31",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "Listing",
-        "情报",
-        "M02"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-AISAFE",
-        "name": "Use Amazon's AI Listing Tools Safely: Avoid Policy Violations",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/244956ab-87e2-4fe0-b9ff-657790f0607f",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-03-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方版主帖正文已读。"
-      }
-    },
-    {
       "id": "IT-007",
       "slug": "global-compliance-one-test-multi-country",
       "title": "一次测试多国认证：跨境合规从上市后补救转向上市前设计",
       "summary": "Amazon 全球扩张工具把统一扩张视图、一次测试多国认证、GWD 多国仓储与端到端物流可视化放在一起；合规能力先从玩具类目开始，再扩到电子与母婴等。",
       "why": "合规是很多卖家不做多站点的首要原因；把认证周期放进选品阶段，比上架后被下架更省成本。",
+      "detail": [
+        "全球扩张工具把统一扩张视图、一次测试多国认证、GWD 多国仓储和端到端物流可视化放在一起，合规能力先从玩具类目开始，再扩到电子、母婴等类目。它改变的是合规介入的时间点：从“上架后被要求补”前移到“选品时先设计”。",
+        "准备进入一个新国家时，先把包装、标签、测试要求列清楚，再把认证周期和费用写进选品四张卡。能复用已有认证的优先复用，避免重复测试；如果认证周期比毛利周期还长，这个选品可能一开始就不成立。"
+      ],
       "actions": [
         "选 1 个准备进入的国家，列出包装、标签、测试要求",
         "把认证周期与费用写入选品四张卡",
@@ -946,6 +502,10 @@
       "title": "退货率只是入口：Returns & Recovery Insights 把回收价值拉回利润表",
       "summary": "官方帮助索引显示，Returns and Recovery Insights 同时监控 FBA 与自发货的退货表现、主要退货原因，以及不可售退货的回收价值与建议。",
       "why": "只盯退货率会漏掉真正的利润损失：不可售库存有没有被正确回收、处置，决定了退货最终损失多少。",
+      "detail": [
+        "Returns and Recovery Insights 同时看 FBA 与自发货的退货表现、主要退货原因，以及不可售退货的回收价值与建议。它把退货从单一的“退货率”指标，扩展成一条从原因到回收金额的链路。",
+        "只盯退货率会漏掉真正的利润损失：不可售库存有没有被正确回收或处置，决定了退货最终损失多少。建议按 ASIN 和变体导出退货原因，找出重复出现的前三类问题；同时核对回收明细是否有漏记，再把原因反推到 Listing、图片、包装或说明书。"
+      ],
       "actions": [
         "按 ASIN/变体导出退货原因，找出重复出现的前三类问题",
         "核对不可售退货的回收明细，确认是否存在漏记",
@@ -992,347 +552,15 @@
       }
     },
     {
-      "id": "IT-041",
-      "slug": "signal-ins-1167",
-      "title": "利润工具必须允许自定义全部费用项",
-      "summary": "不同站点、类目、尺寸与履约方式的费用差异大；预设费率只能作起点，必须可改。",
-      "why": "利润口径不清，定价、广告与备货都会做错；先把钱算清，再谈增长。",
-      "actions": [
-        "用利润计算器替换成自己的售价、成本与费用",
-        "把保本售价与保本 ACOS 更新到定价表"
-      ],
-      "category": "利润",
-      "category_key": "profit",
-      "item_type": "工具",
-      "source_id": "SRC-AMZ-FEES",
-      "source_insp_id": "INS-1167",
-      "published_at": "2026-11-05",
-      "added_at": "2026-12-31",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 79,
-      "heat_score": 1270,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "财务利润",
-        "工具灵感",
-        "M07"
-      ],
-      "roles": [
-        "财务"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-FEES",
-        "name": "2026 US FBA fulfillment fee changes",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-11-05",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；站内不写死费率数字，提示到官方页核对。"
-      }
-    },
-    {
-      "id": "IT-053",
-      "slug": "signal-ins-1176",
-      "title": "退货报告要和可回收价值一起看",
-      "summary": "Returns and Recovery Insights 同时看退货表现与不可售退货回收价值，避免只盯退货率不盯损失。",
-      "why": "退货、差评与客户体验会直接回到利润表，也会影响后续流量与转化。",
-      "actions": [
-        "按 ASIN/变体导出退货原因与评论主题",
-        "把重复出现的问题反推到 Listing、图片或包装"
-      ],
-      "category": "客户体验",
-      "category_key": "cx",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-RECOVERY",
-      "source_insp_id": "INS-1176",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-31",
-      "actionability": "direction",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 79,
-      "heat_score": 1270,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "客户体验",
-        "情报",
-        "M05"
-      ],
-      "roles": [
-        "客服"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-RECOVERY",
-        "name": "Returns and Recovery Insights",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GJZZMPZRJ3M2LREK?locale=en-US",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；直接抓取只得到 JS 外壳，未读正文。"
-      }
-    },
-    {
-      "id": "IT-052",
-      "slug": "signal-ins-1109",
-      "title": "AI 修改 Listing 有 14 天审核窗口",
-      "summary": "品牌备案卖家应在 Review Listing Changes 里逐条接受、拒绝或修改 AI 推荐，逾期可能自动生效。",
-      "why": "合规问题往往卡在证据链与时效；先列清受影响 SKU 与材料，再决定动作。",
-      "actions": [
-        "把受影响 SKU/材料列清单",
-        "回到官方页面核对要求，再决定是否申诉或补材料"
-      ],
-      "category": "合规",
-      "category_key": "compliance",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-AICHANGE",
-      "source_insp_id": "INS-1109",
-      "published_at": "2026-09-02",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 90,
-      "heat_score": 1380,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "合规风险",
-        "情报",
-        "M08"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-AICHANGE",
-        "name": "AI Changed Your Listing Without Permission? Here's What's Really Happening",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/2560cd97-43be-4792-8957-c250db3cee0f",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-02",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方员工帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-028",
-      "slug": "signal-ins-1102",
-      "title": "低库存费口径变化要进入补货预警",
-      "summary": "低库存费规则在 2026–2027 年持续调整；补货工具应把官方最新口径做成可修改参数，而不是写死。",
-      "why": "库存决策同时影响现金流、仓储成本与断货风险；只看一个数字容易误判。",
-      "actions": [
-        "把现货、在途、交期、安全天数填进库存计算器",
-        "到 Capacity Monitor 核对容量与库龄限制"
-      ],
-      "category": "库存",
-      "category_key": "inventory",
-      "item_type": "工具",
-      "source_id": "SRC-AMZ-LIF",
-      "source_insp_id": "INS-1102",
-      "published_at": "2027-01-01",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "库存与物流",
-        "工具灵感",
-        "M06"
-      ],
-      "roles": [
-        "仓库物流"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-LIF",
-        "name": "Low-inventory-level fee 2027",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GV43F6S76Y9DHYRH?language=en_US",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2027-01-01",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；涉及费率/阈值，站内不写死具体数值。"
-      }
-    },
-    {
-      "id": "IT-040",
-      "slug": "signal-ins-1159",
-      "title": "官方选品工具是方向，不是结论",
-      "summary": "官方说明商机探测器只提供参考，不保证结果；仍需结合价格、竞争、利润与合规判断。",
-      "why": "选品不是找“有销量”的品，而是找自己有能力满足、算得清利润、过得了合规的需求。",
-      "actions": [
-        "把机会写成需求、竞争、利润、合规四张卡",
-        "先用小样本数据验证，再决定是否投入样品"
-      ],
-      "category": "选品",
-      "category_key": "sourcing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-POE",
-      "source_insp_id": "INS-1159",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "选品",
-        "内容标准",
-        "M01"
-      ],
-      "roles": [
-        "选品开发"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-POE",
-        "name": "Product Opportunity Explorer",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GNJ4YRTXWLMBY38U?locale=en-IN",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；未逐页直读正文。"
-      }
-    },
-    {
-      "id": "IT-058",
-      "slug": "signal-ins-1135",
-      "title": "自动广告里跑出的高转化词，迁移到手动精准",
-      "summary": "这是官方非英语市场指南反复出现的打法，适合新站点冷启动。",
-      "why": "广告问题通常不是单点调价，而是保本线、搜索意图与 Listing 转化的组合结果。",
-      "actions": [
-        "用利润计算器算保本 ACOS 与保本 ROAS",
-        "导出搜索词报告，按意图分组决定加词或否词"
-      ],
-      "category": "广告",
-      "category_key": "ads",
-      "item_type": "官方更新",
-      "source_id": "SRC-ADS-NONEN",
-      "source_insp_id": "INS-1135",
-      "published_at": "2026-12-17",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "广告",
-        "方法",
-        "M03"
-      ],
-      "roles": [
-        "广告投手"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-ADS-NONEN",
-        "name": "How to optimize keywords in non-English marketplaces",
-        "url": "https://advertising.amazon.com/library/guides/non-us-keyword?language=en_US",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Ads 官方指南正文已读。"
-      }
-    },
-    {
-      "id": "IT-046",
-      "slug": "signal-ins-1091",
-      "title": "热点榜要给出变化幅度而非只排名",
-      "summary": "榜单只有名次不够；同时给出热度变化、来源与卖家影响，才能判断是追热点还是忽略。",
-      "why": "站内与社区的经验能提供线索，但需要回到自己的数据与官方规则验证。",
-      "actions": [
-        "把经验当线索，回到自己的数据验证",
-        "在站内痛点雷达搜同类问题，补充检查项"
-      ],
-      "category": "社区洞察",
-      "category_key": "community",
-      "item_type": "研究",
-      "source_id": "SRC-AIHOT",
-      "source_insp_id": "INS-1091",
-      "published_at": "2027-01-01",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "站内观察",
-      "decision_score": 85,
-      "heat_score": 1090,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "产品体验",
-        "产品灵感",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AIHOT",
-        "name": "AIHOT · 首页",
-        "url": "https://aihot.news/",
-        "level_raw": "直接观察（对标站）",
-        "level_norm": "站内观察",
-        "weight": 2,
-        "published_at": "2027-01-01",
-        "accessed_at": "2027-01-01",
-        "note": "已用 web_extract 读取正文并用浏览器 1440×1000 截图；仅借鉴信息架构，不复制其内容与品牌。"
-      }
-    },
-    {
       "id": "IT-011",
       "slug": "inventory-three-tables-stockdays-capacity-age",
       "title": "库存预警三张表：可售天数、容量、库龄",
       "summary": "FBA 容量限制按存储类型与月度周期管理，Capacity Monitor 提供当前与未来容量；补货不能只看现货，要把在途、交期、安全天数与库龄放在一起。",
       "why": "库存太少会被费用和断货夹击，库存太多会被容量与库龄限制；单看一个数字一定会误判。",
+      "detail": [
+        "FBA 容量限制按存储类型和月度周期管理，Capacity Monitor 提供当前与未来容量。补货如果只看现货，很容易忽略在途、交期、安全天数和库龄这几个会同时影响结果的因素。",
+        "更实用的做法是做一张 SKU 表，把现货、在途、日均销量、交期、安全天数填齐，用库存计算器算可售天数、补货点和建议下单日；然后再到 Capacity Monitor 核对容量与高库龄限制，决定补货还是清货。三个视角对不上时，先查数据口径，不要凭感觉下单。"
+      ],
       "actions": [
         "做一张 SKU 表：现货、在途、日均销量、交期、安全天数",
         "用站内库存计算器算可售天数、补货点与建议下单日",
@@ -1384,6 +612,10 @@
       "title": "Product Opportunity Explorer：先看未满足需求，再看竞争",
       "summary": "官方商机探测器对专业卖家免费开放，用第一方数据展示未满足需求与总市场需求；官方同时说明它只提供参考，不保证结果。",
       "why": "选品最容易犯的错是只看“卖得好”，不看“需求有没有被满足”；官方数据能当第一层筛选。",
+      "detail": [
+        "Product Opportunity Explorer 对专业卖家免费开放，用第一方数据展示未满足需求与总市场需求，官方同时说明它只提供参考、不保证结果。它的价值在于把“需求有没有被满足”变成一个可筛选的入口。",
+        "使用时先挑三个细分需求，记录未满足需求与总需求，再用竞争度、价格带、利润与合规四张卡做二次验证。把“官方工具说有机会”和“我能做”分开判断，避免看到一个上涨曲线就直接下单样品。"
+      ],
       "actions": [
         "挑 3 个细分需求，记录未满足需求与总需求",
         "用竞争度、价格带、利润与合规四张卡二次验证",
@@ -1429,59 +661,15 @@
       }
     },
     {
-      "id": "IT-034",
-      "slug": "signal-ins-1193",
-      "title": "工具站要按任务而不是按品牌分类",
-      "summary": "选品、Listing、广告、库存、利润、合规是卖家语言，品牌名不是；导航应按任务组织。",
-      "why": "工具的价值不在功能多，而在能否解决一个具体任务、数据可导出、口径可核对。",
-      "actions": [
-        "明确你要解决的任务，再比较工具",
-        "核对数据口径、导出能力与费用，不只看宣传页"
-      ],
-      "category": "工具生态",
-      "category_key": "tools",
-      "item_type": "研究",
-      "source_id": "SRC-AIHOT",
-      "source_insp_id": "INS-1193",
-      "published_at": "2027-01-01",
-      "added_at": "2026-12-30",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "站内观察",
-      "decision_score": 79,
-      "heat_score": 1030,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "工具生态",
-        "产品灵感",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AIHOT",
-        "name": "AIHOT · 首页",
-        "url": "https://aihot.news/",
-        "level_raw": "直接观察（对标站）",
-        "level_norm": "站内观察",
-        "weight": 2,
-        "published_at": "2027-01-01",
-        "accessed_at": "2027-01-01",
-        "note": "已用 web_extract 读取正文并用浏览器 1440×1000 截图；仅借鉴信息架构，不复制其内容与品牌。"
-      }
-    },
-    {
       "id": "IT-013",
       "slug": "1000-seller-voices-biggest-pain",
       "title": "1000 条卖家原声告诉我们：最痛的不是没流量，是不知道问题在哪",
       "summary": "对 1,000 条真实需求做归类后，诊断排障 678 条、合规风险 138 条、决策支持 80 条；广告与合规各 150 条，是压力最大的两个模块。",
       "why": "这解释了为什么“再多资讯”不够：卖家需要的是把问题定位到具体模块、具体动作。",
+      "detail": [
+        "对 1,000 条真实卖家需求做归类后，诊断排障 678 条、合规风险 138 条、决策支持 80 条，其中广告与合规各有 150 条，是压力最大的两个模块。这个分布说明卖家最常问的不是“有什么新工具”，而是“我这个问题出在哪”。",
+        "遇到问题时先判断它属于广告、Listing、库存、利润、合规还是客户体验，再到痛点雷达搜同类描述，看看别人是怎么定位的。把解决方案写成一条可复用的检查项，而不是只记结论，下一次同类问题就不用从零开始。"
+      ],
       "actions": [
         "遇到问题时先判断属于广告、Listing、库存、利润、合规还是客户体验",
         "到痛点雷达搜同类问题，看看别人怎么描述",
@@ -1533,6 +721,10 @@
       "title": "工具正在 Agent 化：从看板到 AI 队友 + MCP",
       "summary": "Jungle Scout 官网推出 Agents、MCP、Cobalt、Catalyst 等产品线，强调让 AI 持续观察目录、竞品与类目并提示问题；服务商自述，未独立实测。",
       "why": "工具的竞争点从“数据多”转向“能否把数据接进你的工作流并推动动作”。",
+      "detail": [
+        "Jungle Scout 官网把 Agents、MCP、Cobalt、Catalyst 等产品线放在一起，强调让 AI 持续观察目录、竞品和类目并提示问题。以下是服务商自述，站内未独立实测；但方向很明确：工具从“给你看数据”走向“替你盯变化”。",
+        "先盘点现有工具能否导出数据、是否提供 API 或 MCP，再选一个高频任务做小范围试用，例如竞品价格变化提醒。要求供应商演示真实数据口径和权限边界，不要只看宣传页。"
+      ],
       "actions": [
         "盘点现有工具能否导出数据或提供 API/MCP",
         "选一个高频任务，例如竞品价格变化提醒，先做小范围试用",
@@ -1579,299 +771,15 @@
       }
     },
     {
-      "id": "IT-027",
-      "slug": "signal-ins-1130",
-      "title": "非英语站点先做语言与搜索习惯分流",
-      "summary": "欧洲、日本、中东、墨西哥的搜索量、CPC 与语言结构差异大，不能照搬美国站词组。",
-      "why": "广告问题通常不是单点调价，而是保本线、搜索意图与 Listing 转化的组合结果。",
-      "actions": [
-        "用利润计算器算保本 ACOS 与保本 ROAS",
-        "导出搜索词报告，按意图分组决定加词或否词"
-      ],
-      "category": "广告",
-      "category_key": "ads",
-      "item_type": "官方更新",
-      "source_id": "SRC-ADS-NONEN",
-      "source_insp_id": "INS-1130",
-      "published_at": "2026-12-17",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "广告",
-        "情报",
-        "M03"
-      ],
-      "roles": [
-        "广告投手"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-ADS-NONEN",
-        "name": "How to optimize keywords in non-English marketplaces",
-        "url": "https://advertising.amazon.com/library/guides/non-us-keyword?language=en_US",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Ads 官方指南正文已读。"
-      }
-    },
-    {
-      "id": "IT-033",
-      "slug": "signal-ins-1183",
-      "title": "Seller Assistant 从问答走向持续工作流",
-      "summary": "助手开始支持持续监控、条件触发与自动执行，卖家的使用方式会从“问一句”变成“设规则”。",
-      "why": "AI 能放大效率，也会放大错误；关键是给清晰输入、边界与人工复核。",
-      "actions": [
-        "先写清任务输入、边界与人工审批点",
-        "选一个低风险场景小范围试跑，并保留记录"
-      ],
-      "category": "AI 工作流",
-      "category_key": "ai",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-ASSIST",
-      "source_insp_id": "INS-1183",
-      "published_at": "2026-09-23",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "AI 工作流",
-        "情报",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-ASSIST",
-        "name": "Amazon Gives Sellers an Even Smarter Seller Assistant and a New Plugin for Amazon Quick and Anthropic's Claude",
-        "url": "https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-plugin-amazon-quick-claude",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-23",
-        "accessed_at": "2027-01-01",
-        "note": "About Amazon 官方新闻页正文已读。"
-      }
-    },
-    {
-      "id": "IT-039",
-      "slug": "signal-ins-1103",
-      "title": "FBA 容量限制要前移到大促备货",
-      "summary": "容量按存储类型限制，等到入仓失败再补救已经太晚；备货计划要提前看未来三个月容量。",
-      "why": "库存决策同时影响现金流、仓储成本与断货风险；只看一个数字容易误判。",
-      "actions": [
-        "把现货、在途、交期、安全天数填进库存计算器",
-        "到 Capacity Monitor 核对容量与库龄限制"
-      ],
-      "category": "库存",
-      "category_key": "inventory",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-CAPLIMIT",
-      "source_insp_id": "INS-1103",
-      "published_at": "2026-12-21",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "库存与物流",
-        "情报",
-        "M06"
-      ],
-      "roles": [
-        "仓库物流"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-CAPLIMIT",
-        "name": "FBA capacity limits",
-        "url": "https://sellercentral.amazon.com/gp/help/external/GAFNWEYTJUV2GBFC",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-21",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；直接抓取只得到 JS 外壳。"
-      }
-    },
-    {
-      "id": "IT-051",
-      "slug": "signal-ins-1168",
-      "title": "保本 ACOS 与保本 ROAS 要自动换算",
-      "summary": "只要知道售价、成本与平台费用，就能算保本 ACOS 与保本 ROAS，用来反推广告出价上限。",
-      "why": "利润口径不清，定价、广告与备货都会做错；先把钱算清，再谈增长。",
-      "actions": [
-        "用利润计算器替换成自己的售价、成本与费用",
-        "把保本售价与保本 ACOS 更新到定价表"
-      ],
-      "category": "利润",
-      "category_key": "profit",
-      "item_type": "工具",
-      "source_id": "SRC-ADS-SPBEST",
-      "source_insp_id": "INS-1168",
-      "published_at": "2026-12-17",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "财务利润",
-        "工具灵感",
-        "M07"
-      ],
-      "roles": [
-        "财务"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-ADS-SPBEST",
-        "name": "商品推广广告的优秀实践",
-        "url": "https://advertising.amazon.com/zh-cn/library/guides/sponsored-products-best-practices",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-17",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方指南索引摘要；未逐页直读正文。"
-      }
-    },
-    {
-      "id": "IT-057",
-      "slug": "signal-ins-1120",
-      "title": "黄色高亮字段必须逐项复核",
-      "summary": "AI 生成的标题、描述、卖点会以黄色高亮提示；发布前必须核对事实、规格与合规。",
-      "why": "Listing 是流量与转化的入口；字段、合规与可读性任何一项出问题，广告效率都会打折。",
-      "actions": [
-        "用站内 Listing 体检器做一次字段级检查",
-        "把需要改写的字段与风险词写入本周优化清单"
-      ],
-      "category": "Listing",
-      "category_key": "listing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-AISAFE",
-      "source_insp_id": "INS-1120",
-      "published_at": "2026-03-17",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "Listing",
-        "情报",
-        "M02"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-AISAFE",
-        "name": "Use Amazon's AI Listing Tools Safely: Avoid Policy Violations",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/244956ab-87e2-4fe0-b9ff-657790f0607f",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-03-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方版主帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-045",
-      "slug": "signal-ins-1197",
-      "title": "工具对比必须标注数据口径和更新频率",
-      "summary": "销量估算、关键词量与搜索排名各有刷新周期，不能拿不同口径的数字直接比大小。",
-      "why": "工具的价值不在功能多，而在能否解决一个具体任务、数据可导出、口径可核对。",
-      "actions": [
-        "明确你要解决的任务，再比较工具",
-        "核对数据口径、导出能力与费用，不只看宣传页"
-      ],
-      "category": "工具生态",
-      "category_key": "tools",
-      "item_type": "方法",
-      "source_id": "SRC-SS",
-      "source_insp_id": "INS-1197",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-29",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "服务商自述",
-      "decision_score": 81,
-      "heat_score": 1050,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "工具生态",
-        "内容标准",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-SS",
-        "name": "SellerSprite 官网",
-        "url": "https://www.sellersprite.com/en/",
-        "level_raw": "🟡 服务商自述",
-        "level_norm": "服务商自述",
-        "weight": 2,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "官网正文已读；数据与用户规模为服务商自述，未独立实测。"
-      }
-    },
-    {
       "id": "IT-019",
       "slug": "ai-canvas-scenario-simulation",
       "title": "AI 助手进入情景模拟：补货、定价、促销先跑“如果”再拍板",
       "summary": "Amazon 在 Seller Central 推出 canvas 体验，把 AI 对话与动态可视化结合，可用来分析销售、优化促销、模拟补货与新品上线；官方称美国站与英国站先行，不额外收费。",
       "why": "库存与定价决策最怕拍脑袋；把“如果需求跌 10%”“如果改促销”先跑一遍，比事后复盘便宜。",
+      "detail": [
+        "Amazon 在 Seller Central 推出 canvas 体验，把 AI 对话和动态可视化结合，可用来分析销售、优化促销、模拟补货与新品上线；官方称美国站和英国站先行且不额外收费。它把“拍脑袋决策”变成可以反复试算的沙盘。",
+        "选一个补货或促销决策，写下关键假设，用情景模拟比较两三个方案对现金流、库存与利润的影响；再把结果和自己的计算器交叉核对。模拟结果是决策参考，不是事实本身，最终仍要留出安全库存和止损边界。"
+      ],
       "actions": [
         "选一个补货或促销决策，写下关键假设",
         "用情景模拟比较 2–3 个方案对现金流、库存与利润的影响",
@@ -1924,6 +832,10 @@
       "title": "广告 150 条需求里，最高频的是“ACOS 超了怎么办”",
       "summary": "需求库中广告与投放 150 条，典型问题包括新品 ACOS 超 100、预算断流、广告结构混乱、竞品广告位被长期占据。",
       "why": "ACOS 只是结果；真正要判断的是售价、成本、广告前毛利与投放结构，否则调价只是碰运气。",
+      "detail": [
+        "需求库里广告与投放相关 150 条，典型问题包括新品 ACOS 超 100、预算断流、广告结构混乱、竞品长期占据广告位。高频问题的共同点是：大家盯着 ACOS，但不知道这个数字和售价、成本、毛利之间是什么关系。",
+        "先算保本 ACOS 与保本 ROAS，再看搜索词报告：是词不精准、该否词，还是 Listing 转化不行，还是预算分配有问题。每次调整都记下原因和结果，几次之后你会得到自己的排查顺序，而不是每次遇到 ACOS 高就盲目降价。"
+      ],
       "actions": [
         "先用利润计算器算保本 ACOS 与保本 ROAS",
         "再看搜索词报告：该加词、该否词，还是 Listing 转化不行",
@@ -1974,6 +886,10 @@
       "title": "合规 150 条需求里，申诉与证据链是共同难点",
       "summary": "账号健康与合规模块共 150 条需求，常见主题包括知识产权侵权申诉、协议三、跟卖、税务与资质材料；很多问题卡在“证据链不完整”。",
       "why": "合规问题往往不是一句“怎么申诉”能解决，而是采购发票、品牌授权、检测报告、沟通记录是否齐全。",
+      "detail": [
+        "账号健康与合规相关 150 条需求，集中在知识产权侵权申诉、协议三、跟卖、税务和资质材料，很多问题最终都卡在证据链不完整：说不清货源、拿不出授权、找不到检测报告。",
+        "为每个 SKU 建一个证据文件夹，放采购发票、品牌授权、检测报告、包装图和沟通记录；遇到审核先读官方通知，列清要提交的材料与时限。更重要的把合规检查前置到选品与上架，避免出事后再补。"
+      ],
       "actions": [
         "建立每个 SKU 的证据文件夹：发票、授权、检测、包装图",
         "遇到审核先读官方通知，列清需要提交的材料与时限",
@@ -2024,6 +940,10 @@
       "title": "SellerSprite 把监控预警做成独立价值层，提示我们别只做查询",
       "summary": "SellerSprite 官网把类目洞察、反向 ASIN、评论分析、监控预警、API 与 MCP 并列展示；数据与用户规模为服务商自述，未独立实测。",
       "why": "查询是低频动作，监控才是高频需求；卖家真正想先知道“哪里出问题了”。",
+      "detail": [
+        "SellerSprite 官网把类目洞察、反向 ASIN、评论分析、监控预警、API 与 MCP 并列展示，数据与用户规模为服务商自述，未独立实测。它提示了一个变化：查询是低频动作，监控才是高频需求。",
+        "先写下最想被提醒的三件事：排名、价格、库存还是差评；再检查现有工具能否做到持续监控和告警。对工具估算数据只做相对比较，涉及财务的结果仍以平台报表为准。如果工具只能查询、不能持续提醒，就要重新判断它对你到底值不值。"
+      ],
       "actions": [
         "列出最想被提醒的 3 件事：排名、价格、库存还是差评",
         "检查现有工具能否做到持续监控与告警",
@@ -2075,6 +995,10 @@
       "title": "Helium 10 Listing Builder：关键词→文案→同步的闭环长什么样",
       "summary": "Helium 10 官网显示，Listing Builder 把关键词建议、AI 文案、竞品 ASIN 导入、后台字段与同步 Seller Central 放在同一条流程里；功能为服务商自述，未独立实测。",
       "why": "单点写作工具很容易被替代，真正省时间的是把找词、写文案、检查、同步串起来。",
+      "detail": [
+        "Helium 10 官网显示，Listing Builder 把关键词建议、AI 文案、竞品 ASIN 导入、后台字段和同步 Seller Central 串成一条流程。以下为服务商自述，未独立实测；它的价值在于减少在多个工具之间复制粘贴。",
+        "试用时先导出自己 ASIN 的核心关键词和竞品词，把关键词分成前台文案词与后台补充词；发布前仍要回到 Amazon 官方规则做一次人工合规复核。工具可以提速，但字段准确性和最终责任仍在运营手里。"
+      ],
       "actions": [
         "先导出自己 ASIN 的核心关键词与竞品词",
         "把关键词分为前台文案词与后台补充词",
@@ -2120,299 +1044,15 @@
       }
     },
     {
-      "id": "IT-032",
-      "slug": "signal-ins-1175",
-      "title": "退货原因要按 ASIN 与变体拆开看",
-      "summary": "FBA 退货页支持 ASIN 级明细与顾客退货原因；变体级拆分才能发现是哪个颜色/尺寸出问题。",
-      "why": "退货、差评与客户体验会直接回到利润表，也会影响后续流量与转化。",
-      "actions": [
-        "按 ASIN/变体导出退货原因与评论主题",
-        "把重复出现的问题反推到 Listing、图片或包装"
-      ],
-      "category": "客户体验",
-      "category_key": "cx",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-RETURNS",
-      "source_insp_id": "INS-1175",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "客户体验",
-        "情报",
-        "M05"
-      ],
-      "roles": [
-        "客服"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-RETURNS",
-        "name": "FBA Returns page",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/G202191620",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；正文页为 JS 应用，未直读全文。"
-      }
-    },
-    {
-      "id": "IT-038",
-      "slug": "signal-ins-1131",
-      "title": "欧洲小语种市场优先跑自动加否定",
-      "summary": "用自动投放发现当地词，再把高转化词迁到手动精准，并用否定投放过滤不相关流量。",
-      "why": "广告问题通常不是单点调价，而是保本线、搜索意图与 Listing 转化的组合结果。",
-      "actions": [
-        "用利润计算器算保本 ACOS 与保本 ROAS",
-        "导出搜索词报告，按意图分组决定加词或否词"
-      ],
-      "category": "广告",
-      "category_key": "ads",
-      "item_type": "官方更新",
-      "source_id": "SRC-ADS-NONEN",
-      "source_insp_id": "INS-1131",
-      "published_at": "2026-12-17",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "广告",
-        "情报",
-        "M03"
-      ],
-      "roles": [
-        "广告投手"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-ADS-NONEN",
-        "name": "How to optimize keywords in non-English marketplaces",
-        "url": "https://advertising.amazon.com/library/guides/non-us-keyword?language=en_US",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-17",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Ads 官方指南正文已读。"
-      }
-    },
-    {
-      "id": "IT-050",
-      "slug": "signal-ins-1160",
-      "title": "把选品拆成需求、竞争、利润、合规四张卡",
-      "summary": "单一销量估算不足以决策；四张卡能防止“看着有需求、算完不赚钱”。",
-      "why": "选品不是找“有销量”的品，而是找自己有能力满足、算得清利润、过得了合规的需求。",
-      "actions": [
-        "把机会写成需求、竞争、利润、合规四张卡",
-        "先用小样本数据验证，再决定是否投入样品"
-      ],
-      "category": "选品",
-      "category_key": "sourcing",
-      "item_type": "工具",
-      "source_id": "SRC-AMZ-POE",
-      "source_insp_id": "INS-1160",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "选品",
-        "工具灵感",
-        "M01"
-      ],
-      "roles": [
-        "选品开发"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-POE",
-        "name": "Product Opportunity Explorer",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GNJ4YRTXWLMBY38U?locale=en-IN",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；未逐页直读正文。"
-      }
-    },
-    {
-      "id": "IT-056",
-      "slug": "signal-ins-1092",
-      "title": "搜索必须覆盖标题、摘要与标签",
-      "summary": "卖家常用 ASIN、ACOS、FBA、低库存费等词找内容；搜索需要同时匹配中文、英文缩写和标签。",
-      "why": "站内与社区的经验能提供线索，但需要回到自己的数据与官方规则验证。",
-      "actions": [
-        "把经验当线索，回到自己的数据验证",
-        "在站内痛点雷达搜同类问题，补充检查项"
-      ],
-      "category": "社区洞察",
-      "category_key": "community",
-      "item_type": "研究",
-      "source_id": "SRC-AIHOT",
-      "source_insp_id": "INS-1092",
-      "published_at": "2027-01-01",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "站内观察",
-      "decision_score": 85,
-      "heat_score": 1090,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "产品体验",
-        "产品灵感",
-        "M16"
-      ],
-      "roles": [
-        "老板/单干卖家"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AIHOT",
-        "name": "AIHOT · 首页",
-        "url": "https://aihot.news/",
-        "level_raw": "直接观察（对标站）",
-        "level_norm": "站内观察",
-        "weight": 2,
-        "published_at": "2027-01-01",
-        "accessed_at": "2027-01-01",
-        "note": "已用 web_extract 读取正文并用浏览器 1440×1000 截图；仅借鉴信息架构，不复制其内容与品牌。"
-      }
-    },
-    {
-      "id": "IT-026",
-      "slug": "signal-ins-1115",
-      "title": "标题 75 + 亮点 125 应做字段级体检",
-      "summary": "标题规则调整后，商品名与亮点共同组成 200 字展示；体检器应分别计数，而不是只数总长度。",
-      "why": "Listing 是流量与转化的入口；字段、合规与可读性任何一项出问题，广告效率都会打折。",
-      "actions": [
-        "用站内 Listing 体检器做一次字段级检查",
-        "把需要改写的字段与风险词写入本周优化清单"
-      ],
-      "category": "Listing",
-      "category_key": "listing",
-      "item_type": "工具",
-      "source_id": "SRC-AMZ-TITLE",
-      "source_insp_id": "INS-1115",
-      "published_at": "2026-08-03",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "Listing",
-        "工具灵感",
-        "M02"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-TITLE",
-        "name": "Answers to Your Product Title Update Questions",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/4445af44-b86e-4b4a-bcbe-767bf91de501",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-08-03",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-044",
-      "slug": "signal-ins-1184",
-      "title": "自动执行前必须设护栏、审批与审计",
-      "summary": "官方说明工作流可自动执行但需卖家设护栏、关键动作仍需批准，并保留审计记录。",
-      "why": "AI 能放大效率，也会放大错误；关键是给清晰输入、边界与人工复核。",
-      "actions": [
-        "先写清任务输入、边界与人工审批点",
-        "选一个低风险场景小范围试跑，并保留记录"
-      ],
-      "category": "AI 工作流",
-      "category_key": "ai",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-ASSIST",
-      "source_insp_id": "INS-1184",
-      "published_at": "2026-09-23",
-      "added_at": "2026-12-28",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "AI 工作流",
-        "方法",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-ASSIST",
-        "name": "Amazon Gives Sellers an Even Smarter Seller Assistant and a New Plugin for Amazon Quick and Anthropic's Claude",
-        "url": "https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-plugin-amazon-quick-claude",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-23",
-        "accessed_at": "2027-01-01",
-        "note": "About Amazon 官方新闻页正文已读。"
-      }
-    },
-    {
       "id": "IT-022",
       "slug": "aihot-lesson-curation-not-copy",
       "title": "AIHOT 给我们的启发：聚合站的价值在筛选与解释，不是搬运",
       "summary": "AIHOT 用“热点榜 + 今日精选 + 按日时间线 + 资源入口”组织信息；每条内容有来源、要点与引用，用户可以在很短时间内扫完重点。",
       "why": "信息从来不缺，缺的是可信的筛选与“跟我有什么关系”的解释。",
+      "detail": [
+        "AIHOT 用“热点榜 + 今日精选 + 按日时间线 + 资源入口”组织信息，每条内容带来源、要点和引用，用户可以在很短时间内扫完重点。它真正卖的不是信息量，而是筛选和解释。",
+        "这给本站的启发是：做任何页面先问“读者看完第一屏能做什么”，每条情报保留来源和日期，不把转述写成官方；资源要做成能直接用的工具、清单和模板，而不是链接堆。信息越多越需要编辑判断，否则只是把焦虑换个地方堆起来。"
+      ],
       "actions": [
         "做任何页面先问：读者看完第一屏能做什么",
         "每条情报保留来源与日期，不把转述写成官方",
@@ -2463,6 +1103,10 @@
       "title": "Amazon Ads Academy：约 7 小时初阶路径，适合做广告新人训练营",
       "summary": "Amazon Ads Academy 的初阶学习路径覆盖广告基本逻辑、自动/手动投放、否定投放、竞价与广告位，官方索引显示总时长约 6 小时 56 分钟。",
       "why": "广告新人最缺的是系统框架，不是零散技巧；先把官方路径学完，再谈所谓黑科技。",
+      "detail": [
+        "Amazon Ads Academy 的初阶学习路径覆盖广告基本逻辑、自动与手动投放、否定投放、竞价和广告位，官方索引显示总时长约 6 小时 56 分钟。它的价值是给出系统框架，而不是零散技巧。",
+        "给新人排两周学习计划，每天 30 到 45 分钟；每学完一节，用自己店铺的数据做一次小练习；最后把否定投放和竞价调整写成团队检查项。先建立框架，再谈所谓黑科技。"
+      ],
       "actions": [
         "给新人排两周学习计划，每天 30–45 分钟",
         "每学完一节，用自己店铺的数据做一次小练习",
@@ -2514,6 +1158,10 @@
       "title": "Seller University 免费开放 125+ 主题：新人培训路线可以重排",
       "summary": "Amazon 官方博客称 Seller University 已向所有人开放，无需卖家账号或登录，包含 125+ 主题的视频与可下载指南，覆盖上架、定价、物流、广告等。",
       "why": "新人培训最贵的是时间；官方免费课程可以当骨架，再用站内手册补上“今天的动作”。",
+      "detail": [
+        "Amazon 官方博客称 Seller University 已向所有人开放，无需卖家账号或登录，包含 125+ 主题的视频与可下载指南，覆盖上架、定价、物流、广告等。对新人培养来说，这是一套免费的官方骨架。",
+        "按岗位给新人排三条路线：运营、广告、物流；每学完一个主题，用站内工具做一次练习，把不懂的术语记到术语表再回课程确认。不要把所有视频都当必修，先围绕岗位高频任务选课。"
+      ],
       "actions": [
         "按岗位给新人排 3 条路线：运营、广告、物流",
         "每学完一个主题，用站内工具做一次练习",
@@ -2560,299 +1208,15 @@
       }
     },
     {
-      "id": "IT-049",
-      "slug": "signal-ins-1104",
-      "title": "高库龄商品可能被限制入仓，清库存要有预案",
-      "summary": "Capacity Monitor 可能对高供货天数商品临时限制发货；运营需要移除、促销、广告三套预案。",
-      "why": "库存决策同时影响现金流、仓储成本与断货风险；只看一个数字容易误判。",
-      "actions": [
-        "把现货、在途、交期、安全天数填进库存计算器",
-        "到 Capacity Monitor 核对容量与库龄限制"
-      ],
-      "category": "库存",
-      "category_key": "inventory",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-CAPACITY",
-      "source_insp_id": "INS-1104",
-      "published_at": "2026-12-29",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 94,
-      "heat_score": 1420,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "库存与物流",
-        "情报",
-        "M06"
-      ],
-      "roles": [
-        "仓库物流"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-CAPACITY",
-        "name": "New FBA Tools for Capacity and Excess Inventory",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/36b1ff4d-7867-479b-bdcc-70726a8270b4",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-12-29",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-025",
-      "slug": "signal-ins-1107",
-      "title": "Seller Central 导航改版后要更新团队 SOP",
-      "summary": "2026 年新后台按供应链、订单、营销、财务等工作空间重组，原有截图教程会失效。",
-      "why": "规则变化会影响 Listing、库存或账户健康；先核对官方原文与生效日期，再决定是否调整。",
-      "actions": [
-        "打开官方原文，核对适用站点与生效日期",
-        "把受影响的流程或字段列出来，指定负责人本周核对"
-      ],
-      "category": "平台规则",
-      "category_key": "rules",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-NEWSC",
-      "source_insp_id": "INS-1107",
-      "published_at": "2026-09-30",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 90,
-      "heat_score": 1380,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "平台规则",
-        "情报",
-        "M14"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-NEWSC",
-        "name": "New features to help you work faster in the new Seller Central",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/5b0fcdb8-009a-41a2-9d91-99a19df33e95",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-09-30",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-043",
-      "slug": "signal-ins-1178",
-      "title": "退货原因应回流到 Listing 与图片",
-      "summary": "退货原因若是尺寸不符、破损、与描述不符，应反推到 Listing 文案、图片与包装，而不是只做客服回复。",
-      "why": "退货、差评与客户体验会直接回到利润表，也会影响后续流量与转化。",
-      "actions": [
-        "按 ASIN/变体导出退货原因与评论主题",
-        "把重复出现的问题反推到 Listing、图片或包装"
-      ],
-      "category": "客户体验",
-      "category_key": "cx",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-RETURNS",
-      "source_insp_id": "INS-1178",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 89,
-      "heat_score": 1370,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "客户体验",
-        "方法",
-        "M05"
-      ],
-      "roles": [
-        "客服"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-RETURNS",
-        "name": "FBA Returns page",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/G202191620",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；正文页为 JS 应用，未直读全文。"
-      }
-    },
-    {
-      "id": "IT-031",
-      "slug": "signal-ins-1100",
-      "title": "费用更新先做利润重算，而不是先转发",
-      "summary": "看到费率调整，第一动作应是拿自己的价格、成本和广告数据重算保本线；站点应提供一键跳转计算器。",
-      "why": "合规问题往往卡在证据链与时效；先列清受影响 SKU 与材料，再决定动作。",
-      "actions": [
-        "把受影响 SKU/材料列清单",
-        "回到官方页面核对要求，再决定是否申诉或补材料"
-      ],
-      "category": "合规",
-      "category_key": "compliance",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-FEES",
-      "source_insp_id": "INS-1100",
-      "published_at": "2026-11-05",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "all",
-      "editor_boost": 0,
-      "source_level_norm": "官方索引摘要",
-      "decision_score": 85,
-      "heat_score": 1330,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "合规风险",
-        "情报",
-        "M08"
-      ],
-      "roles": [
-        "财务"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-FEES",
-        "name": "2026 US FBA fulfillment fee changes",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW",
-        "level_raw": "🟢 官方索引摘要",
-        "level_norm": "官方索引摘要",
-        "weight": 4,
-        "published_at": "2026-11-05",
-        "accessed_at": "2027-01-01",
-        "note": "搜索返回官方帮助索引摘要；站内不写死费率数字，提示到官方页核对。"
-      }
-    },
-    {
-      "id": "IT-037",
-      "slug": "signal-ins-1116",
-      "title": "标题与亮点都是搜索输入，不要把关键词全塞标题",
-      "summary": "官方说明两者都是搜索输入，没有谁更优先；标题应优先可读性与核心属性。",
-      "why": "Listing 是流量与转化的入口；字段、合规与可读性任何一项出问题，广告效率都会打折。",
-      "actions": [
-        "用站内 Listing 体检器做一次字段级检查",
-        "把需要改写的字段与风险词写入本周优化清单"
-      ],
-      "category": "Listing",
-      "category_key": "listing",
-      "item_type": "官方更新",
-      "source_id": "SRC-AMZ-TITLE",
-      "source_insp_id": "INS-1116",
-      "published_at": "2026-08-03",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "官方直连",
-      "decision_score": 84,
-      "heat_score": 1320,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "Listing",
-        "情报",
-        "M02"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-AMZ-TITLE",
-        "name": "Answers to Your Product Title Update Questions",
-        "url": "https://sellercentral.amazon.com/seller-forums/discussions/t/4445af44-b86e-4b4a-bcbe-767bf91de501",
-        "level_raw": "🟢 官方直连",
-        "level_norm": "官方直连",
-        "weight": 4,
-        "published_at": "2026-08-03",
-        "accessed_at": "2027-01-01",
-        "note": "Amazon Seller Forums 官方 News_Amazon 帖正文已读。"
-      }
-    },
-    {
-      "id": "IT-055",
-      "slug": "signal-ins-1198",
-      "title": "第三方销量估算有边界，不能当财务实收",
-      "summary": "工具估算适合做相对比较，不适合当营收或利润的最终口径；财务结果以平台报表为准。",
-      "why": "工具的价值不在功能多，而在能否解决一个具体任务、数据可导出、口径可核对。",
-      "actions": [
-        "明确你要解决的任务，再比较工具",
-        "核对数据口径、导出能力与费用，不只看宣传页"
-      ],
-      "category": "工具生态",
-      "category_key": "tools",
-      "item_type": "方法",
-      "source_id": "SRC-SS",
-      "source_insp_id": "INS-1198",
-      "published_at": "2026-12-31",
-      "added_at": "2026-12-27",
-      "actionability": "action",
-      "impact": "role",
-      "editor_boost": 0,
-      "source_level_norm": "服务商自述",
-      "decision_score": 81,
-      "heat_score": 1050,
-      "heat_prev": null,
-      "heat_change": null,
-      "read_minutes": 3,
-      "tags": [
-        "工具生态",
-        "内容标准",
-        "M16"
-      ],
-      "roles": [
-        "运营"
-      ],
-      "is_featured": 0,
-      "status": "published",
-      "source": {
-        "id": "SRC-SS",
-        "name": "SellerSprite 官网",
-        "url": "https://www.sellersprite.com/en/",
-        "level_raw": "🟡 服务商自述",
-        "level_norm": "服务商自述",
-        "weight": 2,
-        "published_at": "2026-12-31",
-        "accessed_at": "2027-01-01",
-        "note": "官网正文已读；数据与用户规模为服务商自述，未独立实测。"
-      }
-    },
-    {
       "id": "IT-024",
       "slug": "fee-change-recalculate-profit-first",
       "title": "费用更新先做利润重算，而不是先转发",
       "summary": "Amazon 会按站点与年度调整销售佣金与 FBA 费用；官方索引摘要可确认有调整，但站内不写死具体费率，应到官方页核对后用自己的数据重算。",
       "why": "同样一条费用变化，对不同价格、尺寸、类目的产品影响完全不同；转发一张截图解决不了你的利润问题。",
+      "detail": [
+        "Amazon 会按站点和年度调整销售佣金与 FBA 费用，官方索引摘要可以确认有调整，但本站不写死具体费率，应当到官方页核对后用自己的数据重算。同一条费用变化，对不同价格、尺寸和类目的产品影响完全不同。",
+        "打开官方费用页核对生效日期和适用站点，再用站内利润计算器替换成自己的售价、成本和费用，更新保本售价与保本 ACOS。不要只转发一张费率截图，那张图解决不了你的利润问题。"
+      ],
       "actions": [
         "打开官方费用页，核对生效日期与适用站点",
         "用站内利润计算器替换为自己的售价、成本与费用",
@@ -2904,6 +1268,10 @@
       "title": "2026 卖家风险清单：费用、合规、库龄、AI 误改，一个都不能漏",
       "summary": "行业评论把 2026 年的风险概括为合规文件、费用变化、关税与平台依赖等；这是第三方观点，未逐条核实，只作为风险清单线索。",
       "why": "风险通常不是单点爆发，而是几个小问题叠加；提前列清单比出事后救火更省成本。",
+      "detail": [
+        "行业评论把 2026 年的风险概括为合规文件、费用变化、关税与平台依赖等。以下为第三方观点，未逐条核实，只作为风险清单线索；具体规则仍要回到官方页面确认，不能把媒体标题当成执行依据。",
+        "把费用、合规、库龄、AI 改 Listing 四类风险各写一条自查项，给每条指定负责人和复盘频率；对媒体提到的具体规则，先核对官方页再行动。风险通常不是单点爆发，而是几个小问题叠加。"
+      ],
       "actions": [
         "把费用、合规、库龄、AI 改 Listing 四类风险各写一条自查项",
         "给每条风险指定负责人和复盘频率",

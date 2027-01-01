@@ -21,6 +21,7 @@ function feedCard(item, meta) {
       <div class="feed-kicker">${catPill(item.category_key, label)}<span class="feed-type">${esc(item.item_type)}</span><time datetime="${esc(item.added_at)}">${fmtDate(item.added_at)}</time></div>
       <h3 class="feed-title"><a href="/item/${esc(item.slug)}" title="${esc(item.title)}">${esc(item.title)}</a></h3>
       <p class="feed-summary">${esc(item.summary)}</p>
+      <p class="feed-summary"><b>为什么重要：</b>${esc(item.why)}</p>
       <div class="feed-meta">${levelBadge(item.source_level_norm)}<span class="meta-item">${ic('clock')}${item.read_minutes} 分钟</span><span class="meta-item">${ic('spark')}热度 ${item.heat_score}</span></div>
     </div>
     <div class="feed-side"><div class="score-box"><span>决策分</span><b class="num">${item.decision_score}</b></div>${favButton('item', item.id, false)}</div>
@@ -35,6 +36,7 @@ function hotRow(item, rank, maxHeat, meta) {
     <span class="hot-rank ${rank <= 3 ? 'is-top' : ''}">${String(rank).padStart(2, '0')}</span>
     <span class="hot-main"><span class="hot-kicker">${catPill(item.category_key, catLabel(meta, item.category_key))}${levelBadge(item.source_level_norm)}</span>
       <strong class="hot-title" title="${esc(item.title)}">${esc(item.title)}</strong>
+      <span class="feed-summary">${esc(item.summary)}</span>
       <span class="hot-meta">决策分 ${item.decision_score} · 来源日期 ${fmtDate(item.published_at)}</span></span>
     <span class="hot-side"><span class="hot-heat"><b class="num">${item.heat_score}</b><small>热度</small></span>
       <span class="heat-bar" aria-hidden="true"><i style="width:${width}%"></i></span>
@@ -63,7 +65,7 @@ export async function renderHome(root) {
       <div class="hero-top"><span class="hero-pill">今日经营简报</span><span class="hero-date">数据截至 ${esc(meta.build_date)} · 最新一期 ${esc(latest.date)}</span></div>
       <h1 id="hero-title">${esc(latest.title)}</h1>
       <p class="hero-lead">${esc(latest.lead)}</p>
-      <ul class="hero-points">${(latest.summary_30s || []).slice(0, 3).map((p, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${esc(p)}</p></li>`).join('')}</ul>
+      <ul class="hero-points">${(latest.summary_30s || []).slice(0, 3).map((p, i) => { const t = latest.items[i]; return `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${t ? `<a href="/item/${esc(t.slug)}">${esc(p)}</a>` : esc(p)}</p></li>`; }).join('')}</ul>
       <div class="hero-stats">
         <div><strong class="num">${new Set(latest.items.map((i) => i.id)).size}</strong><span>今日情报</span></div>
         <div><strong class="num">${latest.actions.length}</strong><span>今日动作</span></div>
@@ -73,7 +75,7 @@ export async function renderHome(root) {
     </section>` : `<section class="hero hero-empty"><div class="hero-top"><span class="hero-pill">今日经营简报</span><span class="hero-date">数据截至 ${esc(meta.build_date)}</span></div><h1 id="hero-title">暂无日报</h1><p class="hero-lead">当前没有已发布的日报，情报流与热点榜仍可正常阅读。</p></section>`;
 
   const actionPanel = latest
-    ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Today's actions</span><h2>今日动作清单</h2></div><a class="text-link" href="/daily/${esc(latest.date)}">看日报</a></div>${actionList(`daily:${latest.date}`, latest.actions)}</section>`
+    ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Today's actions</span><h2>日报今日动作</h2></div><a class="text-link" href="/daily/${esc(latest.date)}">看日报</a></div>${actionList(`daily:${latest.date}`, latest.actions)}<p class="panel-note">来自最新一期日报；单条情报本身不一定要有动作。</p></section>`
     : `<section class="panel side-panel"><div class="side-head"><h2>今日动作清单</h2></div><p class="muted">暂无日报，也就没有今日动作。</p></section>`;
 
   const review = [
@@ -155,7 +157,7 @@ export async function renderFeed(root, params) {
   if (!['latest', 'score', 'heat'].includes(state.sort)) state.sort = 'latest';
 
   root.innerHTML = `<div class="page feed-page">
-    ${pageHead('All intelligence', '全部情报', '按关键词、分类、角色与来源级别筛选 60 条已核实情报；查询条件会写入地址栏，刷新或分享后仍保留。', `<div class="page-head-mark" aria-hidden="true">${ic('feed')}<span>60 条<br>已发布</span></div>`)}
+    ${pageHead('All intelligence', '全部情报', `编辑精选的 ${items.length} 条深度情报：每条都有事实摘要、详细解读、影响判断和原文链接。不是全量自动抓取，也不再用研究信号凑数。`, `<div class="page-head-mark" aria-hidden="true">${ic('feed')}<span>${items.length} 条<br>编辑精选</span></div>`)}
     <section class="panel filter-panel" aria-label="筛选条件">
       <label class="search-field"><span class="sr-only">搜索情报</span>${ic('search')}<input type="search" id="feed-q" placeholder="搜索标题、摘要、标签或来源…" value="${esc(state.q)}" autocomplete="off"></label>
       <div class="chips" role="group" aria-label="分类">${[{ key: '', label: '全部', count: items.length }, ...meta.categories].map((c) => `<button type="button" class="chip ${state.cat === c.key ? 'is-active' : ''}" data-feed-cat="${esc(c.key)}" aria-pressed="${state.cat === c.key}">${esc(c.label)} <small>${c.count}</small></button>`).join('')}</div>
@@ -238,7 +240,7 @@ export async function renderHot(root, params) {
   const counts = Object.fromEntries(ranges.map((r) => [r.key, items.filter((it) => inRange(it, r.key)).length]));
 
   root.innerHTML = `<div class="page hot-page">
-    ${pageHead('Trending', '热点榜', '按站内热度排序的 Top 30。热度是“决策分 + 来源权重 + 编辑加权”的相对值，不是 Amazon 搜索指数或真实流量。', `<div class="page-head-mark" aria-hidden="true">${ic('flame')}<span>数据截至<br>${esc(meta.build_date)}</span></div>`)}
+    ${pageHead('Trending', '热点榜', '按站内热度排序的编辑精选 Top 30。热度来自决策分、来源权重与编辑加权，不是全网讨论量；点开先看事实摘要与详细解读，不再把任务清单当正文。', `<div class="page-head-mark" aria-hidden="true">${ic('flame')}<span>数据截至<br>${esc(meta.build_date)}</span></div>`)}
     <section class="panel formula-brief"><div>${ic('info')}<p><b>热度公式</b> <code>floor(决策分 × 10 + 来源权重 × 120 + 编辑加权 + 0.5)</code>；编辑加权为 0 / 20 / 40。首版没有历史基线，变化统一显示“—”，不参与变化排序。</p></div></section>
     <div class="range-tabs" role="tablist" aria-label="时间范围">${ranges.map((r) => `<button type="button" class="range-tab ${r.key === range ? 'is-active' : ''}" data-hot-range="${r.key}" role="tab" aria-selected="${r.key === range}">${r.label} <small>${counts[r.key]}</small></button>`).join('')}</div>
     <div id="hot-full" class="hot-full"></div>
@@ -291,8 +293,8 @@ export async function renderDailyDetail(root, date) {
     </header>
     <div class="daily-layout">
       <div class="daily-main">
-        <section class="panel daily-section"><div class="section-head"><div><span class="eyebrow">30-second read</span><h2>30 秒版</h2></div><span class="section-hint">先看这三条</span></div>
-          <ol class="thirty-list">${issue.summary_30s.map((s, i) => `<li><span class="num">${String(i + 1).padStart(2, '0')}</span><p>${esc(s)}</p></li>`).join('')}</ol></section>
+        <section class="panel daily-section"><div class="section-head"><div><span class="eyebrow">30-second read</span><h2>30 秒版</h2></div><span class="section-hint">点击每条读详细文章</span></div>
+          <ol class="thirty-list">${issue.summary_30s.map((s, i) => { const t = issue.items[i]; return `<li><span class="num">${String(i + 1).padStart(2, '0')}</span><p>${t ? `<a class="thirty-title" href="/item/${esc(t.slug)}">${esc(s)}</a> <a class="text-link" href="/item/${esc(t.slug)}">读详细文章 ${ic('arrow-right')}</a>` : esc(s)}</p></li>`; }).join('')}</ol></section>
         <section class="daily-section"><div class="section-head"><div><span class="eyebrow">Morning briefing</span><h2>晨会版</h2></div><span class="section-hint">每条情报保留自己的来源日期</span></div>
           <div class="brief-stack">${issue.items.map((it) => `<article class="brief-item panel">
             <div class="brief-top"><span class="brief-label ${labelCls(it.label)}">${esc(it.label || '延伸')}</span>${catPill(it.category_key, it.category)}<span class="brief-date">来源日期 ${fmtDate(it.published_at)}</span></div>
@@ -300,7 +302,7 @@ export async function renderDailyDetail(root, date) {
             <div class="brief-meta">${levelBadge(it.source_level_norm)}<span>决策分 ${it.decision_score}</span><a class="text-link" href="/item/${esc(it.slug)}">读全文 ${ic('arrow-right')}</a></div></article>`).join('')}</div></section>
       </div>
       <aside class="daily-side">
-        <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Do today</span><h2>今日动作</h2></div></div>${actionList(`daily:${issue.date}`, issue.actions)}</section>
+        <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Do today</span><h2>今天先做这几件事</h2></div></div>${actionList(`daily:${issue.date}`, issue.actions)}<p class="panel-note">只属于日报：从今天多条情报里挑出的优先动作。</p></section>
         <section class="panel side-panel risk-panel"><div class="side-head"><div><span class="eyebrow">Risk radar</span><h2>风险雷达</h2></div></div><ul class="risk-list">${issue.risks.map((r) => `<li>${ic('alert')}<span>${esc(r)}</span></li>`).join('')}</ul></section>
         <section class="panel side-panel editor-note"><div class="side-head"><div><span class="eyebrow">Editor's note</span><h2>编辑手记</h2></div></div><blockquote>${esc(issue.editor_note)}</blockquote></section>
         <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">More issues</span><h2>往期日报</h2></div></div><div class="issue-links">${others.map((i) => `<a href="/daily/${esc(i.date)}"><b class="num">${esc(i.date)}</b><span>${esc(i.title)}</span>${ic('arrow-right')}</a>`).join('')}</div></section>
@@ -335,9 +337,10 @@ export async function renderItem(root, slug) {
           <h1>${esc(item.title)}</h1>
           <div class="detail-meta">${levelBadge(item.source_level_norm)}<span>决策分 <b class="num">${item.decision_score}</b></span><span>热度 <b class="num">${item.heat_score}</b> <small>(${change})</small></span><span>${item.read_minutes} 分钟</span><span class="detail-fav">${favButton('item', item.id, true)}</span></div>
         </header>
-        <section class="detail-block"><span class="eyebrow">What happened</span><h2>发生了什么</h2><p>${esc(item.summary)}</p></section>
-        <section class="detail-block why-block"><span class="eyebrow">Why it matters</span><h2>为什么重要</h2><p>${esc(item.why)}</p></section>
-        <section class="detail-block action-block"><div class="section-head"><div><span class="eyebrow">Do today</span><h2>今天做什么</h2></div><span class="section-hint">勾选后保存在本机</span></div>${actionList(`item:${item.id}`, item.actions)}</section>
+        <p class="lede">${esc(item.summary)}</p>
+        <section class="detail-block"><span class="eyebrow">The details</span><h2>详细解读</h2><div class="article-body">${(item.detail || []).map((p) => `<p>${esc(p)}</p>`).join('')}</div></section>
+        <section class="detail-block why-block"><span class="eyebrow">Why it matters</span><h2>为什么值得关注</h2><p>${esc(item.why)}</p></section>
+        <section class="detail-block action-block"><div class="section-head"><div><span class="eyebrow">Optional next steps</span><h2>可参考的做法</h2></div><span class="section-hint">${item.actionability === 'info' ? '信息了解，无需立刻行动' : '可选参考，不是待办'}</span></div><p class="section-desc">这条内容本身是信息，不需要每条都立刻行动。如果你正好负责相关业务，可以把下面的建议当成检查思路。</p><ul class="risk-list">${item.actions.map((a, i) => `<li><span class="num">${String(i + 1).padStart(2, '0')}</span><span>${esc(a)}</span></li>`).join('')}</ul></section>
         <div class="tag-row"><span class="tag-label">标签</span>${(item.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}<span class="tag-label">适合</span>${(item.roles || []).map((r) => `<span class="tag role">${esc(r)}</span>`).join('')}</div>
       </article>
       <aside class="detail-side">
@@ -360,7 +363,6 @@ export async function renderItem(root, slug) {
       </aside>
     </div>
   </div>`;
-  syncActionCheckboxes();
 }
 
 export async function renderNotFound(root, message = '') {
@@ -810,7 +812,7 @@ export async function renderAbout(root) {
   const c = meta.counts;
   const apiFiles = [
     ['meta.json', '站点元数据、11 个分类、8 档来源等级、评分与热度口径'],
-    ['items.json', `${c.items} 条情报（含来源对象与今天做什么）`],
+    ['items.json', `${c.items} 条编辑精选（含来源对象、详细解读与可选做法）`],
     ['daily.json', `${c.daily_issues} 期日报（30 秒版、动作、风险与引用情报）`],
     ['tools.json', `${c.tools} 个工具与开源项目（快照，不含 stars）`],
     ['playbooks.json', `${c.playbooks} 篇实战手册`],
@@ -823,7 +825,7 @@ export async function renderAbout(root) {
   ];
   const layer = Object.fromEntries(meta.layers.map((l) => [l.layer, l.count]));
   root.innerHTML = `<div class="page about-page">
-    ${pageHead('About & method', '关于 / 方法 / API', '这是一个面向亚马逊卖家的经营情报站：把官方更新、社区痛点、工具与实战手册整理成“发生了什么、为什么重要、今天做什么”。不追热点数量，追可执行与可追溯。', `<div class="page-head-mark" aria-hidden="true">${ic('info')}<span>v${esc(meta.site_version)}<br>构建日 ${esc(meta.build_date)}</span></div>`)}
+    ${pageHead('About & method', '关于 / 方法 / API', '这是一个面向亚马逊卖家的经营情报站：把公开来源整理成“核心事实、详细解读、为什么值得关注、可参考做法”。当前是编辑精选版，不冒充全量自动抓取；每条都保留来源、日期与原文链接。', `<div class="page-head-mark" aria-hidden="true">${ic('info')}<span>v${esc(meta.site_version)}<br>构建日 ${esc(meta.build_date)}</span></div>`)}
     <div class="about-stats">
       <div class="panel"><strong class="num">${c.items}</strong><span>情报</span></div><div class="panel"><strong class="num">${c.inspirations.toLocaleString('en-US')}</strong><span>痛点雷达记录</span></div><div class="panel"><strong class="num">${c.playbooks}</strong><span>实战手册</span></div><div class="panel"><strong class="num">${c.prompts}</strong><span>Prompt</span></div><div class="panel"><strong class="num">${c.tools}</strong><span>工具与开源</span></div><div class="panel"><strong class="num">${c.glossary}</strong><span>术语</span></div><div class="panel"><strong class="num">${c.sources}</strong><span>公开来源</span></div>
     </div>
@@ -832,10 +834,10 @@ export async function renderAbout(root) {
         <p><b>项目自学习库（内部）：</b>存放规则母本副本、项目私有规则、进度与来源台账、自检清单、反例与决策留痕。它约束我们怎么做，不进入公开站点，也不打包到前端。</p>
         <p><b>业务数据库（本站）：</b>一个 SQLite 库保存情报、日报、手册、Prompt、工具、灵感与术语；构建时导出为只读静态 API，前端只读取这些公开文件。</p>
         <p class="muted">公开页面不含内部台账、规则条文、本地路径或密钥。所有外链指向公开来源。</p></section>
-      <section class="panel about-section"><span class="eyebrow">Update rhythm</span><h2>更新节奏与边界</h2>
-        <p>本站为<b>手动维护</b>，不承诺自动更新或实时抓取。官方政策、费率与容量规则会变化，重要决策请以 Seller Central 当前页面为准。</p>
-        <p>没有账号系统、没有跟踪脚本、没有 Cookie；收藏与勾选只保存在你的浏览器本地。没有在线表单，也不提供邮件/微信推送。</p>
-        <p>第三方工具与开源项目为自述或 README 快照，未独立实测；收录不等于推荐。灵感库中的社区原声不代表平台规则。</p></section>
+      <section class="panel about-section"><span class="eyebrow">Update rhythm</span><h2>内容来源与更新节奏</h2>
+        <p>当前是<b>编辑精选版</b>：${c.items} 条深度情报来自 ${c.sources} 个公开来源（Amazon 官方新闻、Seller Central 帮助与论坛、Amazon Ads、服务商官网、行业媒体与社区），逐条附原文链接。它不是自动抓取的全量新闻，也不承诺实时更新。</p>
+        <p>自动化方向参考 AIHOT 的公开做法：多信源采集 → 同一事件归并 → 过滤营销与重复 → 写成中文摘要与推荐理由 → 每日成刊。本站目前尚未接入多信源自动采集，后续会把采集源、去重与筛选结果公开写清楚，不用研究信号冒充新闻。</p>
+        <p>没有账号系统、没有跟踪脚本、没有 Cookie；收藏与勾选只保存在你的浏览器本地。官方政策、费率与容量规则会变化，重要决策请以 Seller Central 当前页面为准。</p></section>
     </div>
     <section class="panel about-section"><span class="eyebrow">Sources</span><h2>8 档来源等级</h2>
       <div class="table-scroll"><table class="about-table"><thead><tr><th>归一档</th><th>决策分可靠性</th><th>热度权重</th><th>口径说明</th><th>本站来源数</th></tr></thead><tbody>${meta.source_levels.map((s) => `<tr><td><b>${esc(s.norm)}</b></td><td class="num">${s.reliability}</td><td class="num">${s.weight}</td><td>${esc(s.note || '')}</td><td class="num">${s.count}</td></tr>`).join('')}</tbody></table></div>
@@ -857,7 +859,7 @@ export async function renderAbout(root) {
     <section class="panel about-section"><span class="eyebrow">Source list</span><h2>公开来源 <small>${c.sources} 个</small></h2>
       <details class="about-details"><summary>展开来源清单（含等级与日期）</summary><div class="table-scroll"><table class="about-table"><thead><tr><th>ID</th><th>来源</th><th>归一档</th><th>来源日期</th><th>核对日</th></tr></thead><tbody>${srcData.sources.map((s) => `<tr><td class="num">${esc(s.id)}</td><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${ic('external')}</a></td><td>${levelBadge(s.level_norm)}</td><td>${fmtDate(s.published_at)}</td><td>${fmtDate(s.accessed_at)}</td></tr>`).join('')}</tbody></table></div></details></section>
     <section class="panel about-section"><span class="eyebrow">Changelog & copyright</span><h2>更新日志与版权</h2>
-      <ul class="changelog"><li><b class="num">${esc(meta.build_date)}</b> v${esc(meta.site_version)} 首发：${c.items} 条情报、${c.daily_issues} 期日报、${c.playbooks} 篇手册、${c.prompts} 个 Prompt、${c.tools} 个工具、${c.inspirations.toLocaleString('en-US')} 条痛点雷达、${c.glossary} 个术语、${c.sources} 个公开来源。</li></ul>
+      <ul class="changelog"><li><b class="num">${esc(meta.build_date)}</b> v${esc(meta.site_version)} 内容质量修订：移除 36 条信号扩写，保留 ${c.items} 条编辑精选；情报详情改为文章式阅读，日报 30 秒版可直接点进详细文章。</li><li><b class="num">${esc(meta.build_date)}</b> v1.1.0 品牌更新：自媒体 ID 改为「盐焗鸡炒饭」，启用新头像与紫金视觉。</li><li><b class="num">${esc(meta.build_date)}</b> v1.0.0 首发：${c.playbooks} 篇手册、${c.prompts} 个 Prompt、${c.tools} 个工具、${c.inspirations.toLocaleString('en-US')} 条痛点雷达、${c.glossary} 个术语、${c.sources} 个公开来源。</li></ul>
       <p class="muted">站内编辑内容为整理与归纳，原文版权归原作者，外链均指向公开来源。暂不提供在线表单；反馈请通过你获取本站的渠道联系。</p></section>
   </div>`;
 }
