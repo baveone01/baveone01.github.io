@@ -63,6 +63,35 @@ export function breakoutTop3Html(data) {
   </section>`;
 }
 
+export function homeBreakoutPicksHtml(data) {
+  const picks = [...(data.products || [])].sort((a, b) => b.opportunity_score - a.opportunity_score).slice(0, 4);
+  if (!picks.length) return '';
+  return `<section class="panel side-panel side-bo" aria-labelledby="side-bo-title">
+    <div class="side-head"><div><span class="eyebrow">${esc(t('home.side.breakout_eyebrow'))}</span><h2 id="side-bo-title">${esc(t('home.side.breakout_title'))}</h2></div><a class="text-link" href="/breakout">${esc(t('home.side.more'))} ${ic('arrow-right')}</a></div>
+    <div class="side-bo-list">${picks.map((p) => `<a class="side-bo-row" href="/breakout/${esc(p.slug)}">
+      <span class="side-bo-rank num">${String(p.rank).padStart(2, '0')}</span>
+      <span class="side-bo-main"><strong>${esc(pick(p, 'name'))}</strong><small>${esc(pick(p, 'category'))} · ${esc(seasonLabel(p.season))}</small><span class="side-bo-profit"><span>${esc(t('home.side.profit_short'))} <b class="num">${money(p.net_profit_usd)}</b></span><span>${esc(t('home.side.monthly_short'))} <b class="num">${money0(p.monthly_profit_est)}</b></span></span></span>
+      <span class="side-bo-metric"><b class="num up">${pct(p.demand_change_pct)}</b><small>${esc(t('home.side.demand'))}</small></span>
+    </a>`).join('')}</div>
+    <p class="panel-note">${esc(t('home.side.breakout_note'))}</p>
+  </section>`;
+}
+
+export function homeSearchSurgeHtml(data) {
+  const list = [...(data.products || [])].sort((a, b) => b.search_trend_pct - a.search_trend_pct || a.rank - b.rank).slice(0, 6);
+  if (!list.length) return '';
+  const max = Math.max(...list.map((p) => p.search_trend_pct), 1);
+  return `<section class="panel side-panel side-surge" aria-labelledby="side-surge-title">
+    <div class="side-head"><div><span class="eyebrow">${esc(t('home.side.surge_eyebrow'))}</span><h2 id="side-surge-title">${esc(t('home.side.surge_title'))}</h2></div><a class="text-link" href="/breakout?sort=search">${esc(t('home.side.more'))} ${ic('arrow-right')}</a></div>
+    <div class="side-surge-list">${list.map((p, i) => `<a class="side-surge-row" href="/breakout/${esc(p.slug)}">
+      <span class="side-surge-no num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="side-surge-main"><strong>${esc(pick(p, 'name'))}</strong><small>${esc(pick(p, 'category'))} · ${esc(seasonLabel(p.season))}</small><span class="side-surge-bar"><i style="width:${Math.max(6, Math.round((p.search_trend_pct / max) * 100))}%"></i></span></span>
+      <span class="side-surge-pct num">+${p.search_trend_pct}%<small>${esc(t('home.side.search_trend'))}</small></span>
+    </a>`).join('')}</div>
+    <p class="panel-note">${esc(t('home.side.surge_note'))}</p>
+  </section>`;
+}
+
 export async function renderBreakout(root, params) {
   const data = await api('/api/v1/breakouts.json');
   const products = data.products || [];
@@ -74,7 +103,7 @@ export async function renderBreakout(root, params) {
   };
   if (!['all', 'seasonal', 'year_round'].includes(state.season)) state.season = 'all';
   if (!cats.includes(state.cat)) state.cat = '';
-  if (!['opportunity', 'demand', 'profit', 'margin', 'monthly'].includes(state.sort)) state.sort = 'opportunity';
+  if (!['opportunity', 'demand', 'search', 'profit', 'margin', 'monthly'].includes(state.sort)) state.sort = 'opportunity';
   const avgMargin = products.length ? products.reduce((n, p) => n + p.net_margin_pct, 0) / products.length : 0;
   const seasonalN = products.filter((p) => p.season === 'seasonal').length;
 
@@ -91,7 +120,7 @@ export async function renderBreakout(root, params) {
       <div class="range-tabs bo-tabs" role="tablist">${['all', 'seasonal', 'year_round'].map((k) => `<button type="button" class="range-tab ${state.season === k ? 'is-active' : ''}" data-bo-season="${k}" role="tab" aria-selected="${state.season === k}">${esc(t(`breakout.tab.${k}`))} <small>${k === 'all' ? products.length : products.filter((p) => p.season === k).length}</small></button>`).join('')}</div>
       <div class="filter-row bo-filters">
         <label class="select-field"><span>${esc(t('breakout.filter.category'))}</span><select id="bo-cat"><option value="">${esc(t('breakout.filter.category'))}</option>${cats.map((c) => `<option value="${esc(c)}" ${c === state.cat ? 'selected' : ''}>${esc(pick(products.find((p) => p.category === c), 'category'))}</option>`).join('')}</select></label>
-        <label class="select-field"><span>${esc(t('breakout.sort'))}</span><select id="bo-sort">${['opportunity', 'demand', 'profit', 'margin', 'monthly'].map((k) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${esc(t(`breakout.sort.${k}`))}</option>`).join('')}</select></label>
+        <label class="select-field"><span>${esc(t('breakout.sort'))}</span><select id="bo-sort">${['opportunity', 'demand', 'search', 'profit', 'margin', 'monthly'].map((k) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${esc(t(`breakout.sort.${k}`))}</option>`).join('')}</select></label>
         <span class="result-count" id="bo-count" aria-live="polite"></span>
       </div>
     </section>
@@ -120,6 +149,7 @@ export async function renderBreakout(root, params) {
   const sorters = {
     opportunity: (a, b) => b.opportunity_score - a.opportunity_score,
     demand: (a, b) => b.demand_change_pct - a.demand_change_pct,
+    search: (a, b) => b.search_trend_pct - a.search_trend_pct,
     profit: (a, b) => b.net_profit_usd - a.net_profit_usd,
     margin: (a, b) => b.net_margin_pct - a.net_margin_pct,
     monthly: (a, b) => b.monthly_profit_est - a.monthly_profit_est,

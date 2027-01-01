@@ -1076,3 +1076,27 @@ kbd{font-family:var(--font-num);font-size:11px;padding:1px 6px;border:1px solid 
   .lang-switch select{max-width:66px;font-size:11px}
   .top-fav{padding:0 8px}
 }
+
+/* v1.4.1 home side: breakout picks + search surges */
+.side-bo-list,.side-surge-list{display:flex;flex-direction:column}
+.side-bo-row,.side-surge-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.side-bo-row:first-child,.side-surge-row:first-child{padding-top:2px;border-top:0}
+.side-bo-row:hover,.side-surge-row:hover{text-decoration:none}
+.side-bo-row:hover strong,.side-surge-row:hover strong{color:var(--link)}
+.side-bo-rank,.side-surge-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--paper);font-size:11px;font-weight:700;color:var(--gold-text)}
+.side-bo-main,.side-surge-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.side-bo-main strong,.side-surge-main strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.45;font-weight:700}
+.side-bo-main small,.side-surge-main small{font-size:10px;line-height:1.4;color:var(--muted)}
+.side-bo-profit{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:10px;line-height:1.45;color:var(--muted)}
+.side-bo-profit b{font-size:11px;color:var(--text)}
+.side-bo-metric{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:54px}
+.side-bo-metric b{font-size:13px;line-height:1.3;color:var(--green)}
+.side-bo-metric small{font-size:9.5px;color:var(--muted)}
+.side-surge-no{width:22px;height:22px;background:transparent;font-size:10.5px;color:var(--muted)}
+.side-surge-bar{display:block;height:3px;margin-top:2px;border-radius:99px;background:rgba(23,22,26,.08);overflow:hidden}
+.side-surge-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.side-surge-pct{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:58px;font-size:13px;font-weight:700;line-height:1.3;color:var(--green)}
+.side-surge-pct small{font-size:9px;font-weight:500;color:var(--muted)}
+@media (max-width:1023px){
+  .home-side .side-surge{grid-column:1/-1}
+}

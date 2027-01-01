@@ -3,7 +3,7 @@ import {
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
 import { t, pick, siteLabel } from './lang.js';
-import { breakoutTop3Html } from './breakout.js';
+import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
@@ -77,16 +77,6 @@ export async function renderHome(root) {
       <div class="hero-actions"><a class="btn btn-gold" href="/daily/${esc(latest.date)}">${esc(t('home.hero.read_daily'))} ${ic('arrow-right')}</a><a class="btn btn-ghost-dark" href="/breakout">${esc(t('home.hero.open_breakout'))}</a></div>
     </section>` : `<section class="hero hero-empty"><div class="hero-top"><span class="hero-pill">${esc(t('home.hero.pill'))}</span><span class="hero-date">${esc(t('side.updated', { date: meta.build_date }))}</span></div><h1 id="hero-title">${esc(t('home.no_daily'))}</h1><p class="hero-lead">${esc(t('home.no_daily_text'))}</p></section>`;
 
-  const actionPanel = latest
-    ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Today's actions</span><h2>${esc(t('home.actions.title'))}</h2></div><a class="text-link" href="/daily/${esc(latest.date)}">${esc(t('home.actions.view'))}</a></div>${actionList(`daily:${latest.date}`, latest.actions)}<p class="panel-note">${esc(t('home.actions.note'))}</p></section>`
-    : `<section class="panel side-panel"><div class="side-head"><h2>今日动作清单</h2></div><p class="muted">暂无日报，也就没有今日动作。</p></section>`;
-
-  const review = [
-    latest?.editor_note || '这周哪一个动作，是你亲自检查过，而不是假设它已完成？',
-    '本周哪一个数字（点击、转化、退货、库存天数）你真正用来做过决定？',
-    '如果只能保留一个工具或一个渠道，你会保留哪个，为什么？',
-  ];
-
   root.innerHTML = `<div class="page home-page">
     <div class="home-grid">
       <div class="home-main">
@@ -103,17 +93,13 @@ export async function renderHome(root) {
           <div class="load-more-wrap"><button type="button" class="btn btn-ghost" id="home-load-more"></button></div>
         </section>
       </div>
-      <aside class="home-side" aria-label="今日侧栏">
-        ${actionPanel}
+      <aside class="home-side" aria-label="首页侧栏">
+        ${homeBreakoutPicksHtml(breakoutsData)}
         <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>${esc(t('home.toolkit.title'))}</h2></div><a class="text-link" href="/toolkit/image">${esc(t('home.toolkit.all'))}</a></div>
           <a href="/toolkit/image"><span class="quick-ic">${ic('shield')}</span><span><b>${esc(t('home.toolkit.image'))}</b><small>${esc(t('home.quick.image_sub'))}</small></span>${ic('arrow-right')}</a>
           <a href="/toolkit/packing"><span class="quick-ic">${ic('box')}</span><span><b>${esc(t('home.toolkit.packing'))}</b><small>${esc(t('home.quick.packing_sub'))}</small></span>${ic('arrow-right')}</a>
         </section>
-        <section class="panel side-panel review-panel"><div class="side-head"><div><span class="eyebrow">Weekly review</span><h2>${esc(t('home.review.title'))}</h2></div></div>
-          <ol class="review-list">${review.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-          <p class="panel-note">${esc(t('home.review.note'))}</p>
-        </section>
-        <a class="radar-promo" href="/radar"><span class="eyebrow">Seller pain radar</span><strong>${esc(t('home.radar.title'))}</strong><p>${esc(t('home.radar.text', { n: meta.counts.inspirations.toLocaleString('en-US') }))}</p><span class="promo-link">${esc(t('home.radar.link'))} ${ic('arrow-right')}</span></a>
+        ${homeSearchSurgeHtml(breakoutsData)}
       </aside>
     </div>
   </div>`;
