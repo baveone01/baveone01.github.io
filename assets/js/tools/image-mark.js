@@ -1,4 +1,4 @@
-import { esc, ic, toolHead, formulaPanel } from './toolkit.js';
+import { esc, ic, toolHead, toolClose, formulaPanel } from './toolkit.js?v=1.6.1';
 
 export const MARK = 'contains-synthetic-performer';
 const XMP_HEADER = 'http://ns.adobe.com/xap/1.0/\0';
@@ -317,7 +317,7 @@ export function renderImageMark(root) {
       <p><b>已有 XMP：</b>工具会保留原有字段，只追加关键字；如果已有 <code>dc:subject</code> 但没有该关键字，会追加到原 Bag 中。无法解析的 XMP 会报错，不会强行改写。</p>
       <p><b>边界：</b>只支持 JPEG/PNG；不支持压缩 XMP 的 PNG；不处理视频。Amazon 可能更新字段、适用范围与生效时间，请以 Seller Central 当前页面与 A+ 上传界面为准。本工具不提供法律意见。</p>
       <p><b>隐私：</b>读取、写入、预览与下载都在浏览器本地完成；不上传文件、不记录文件名、不保存到服务器。</p>`)}
-  </div>`;
+  ${toolClose()}</div>`;
 
   const fileInput = root.querySelector('#im-file');
   const applyBtn = root.querySelector('#im-apply');

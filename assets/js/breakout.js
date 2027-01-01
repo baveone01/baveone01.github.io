@@ -1,5 +1,5 @@
 import { api, esc, ic } from './core.js';
-import { t, pick, getLang } from './lang.js?v=1.6.0';
+import { t, pick, getLang } from './lang.js?v=1.6.1';
 
 const money = (v, digits = 2) => `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 const money0 = (v) => `$${Math.round(Number(v)).toLocaleString('en-US')}`;
@@ -121,7 +121,6 @@ const thumbHtml = (p, cls = 'bo-thumb') => (p.image
 export async function renderBreakout(root, params) {
   const data = await api('/api/v1/breakouts.json');
   const products = data.products || [];
-  const threshold = Number(data.threshold || 70);
   const cats = [...new Set(products.map((p) => p.category))];
   const state = {
     season: params.get('season') || 'all',
@@ -137,15 +136,7 @@ export async function renderBreakout(root, params) {
 
   root.innerHTML = `<div class="page breakout-page">
     <header class="page-head"><div><p class="eyebrow">${esc(t('breakout.eyebrow'))}</p><h1>${esc(t('breakout.title'))}</h1><p class="lede">${esc(t('breakout.lede'))}</p></div><div class="page-head-mark" aria-hidden="true">${ic('trend')}<span>${esc(t('breakout.market'))}<br>${esc(t('breakout.updated', { date: data.updated_at }))}</span></div></header>
-    <div class="bo-stats">
-      <div class="panel"><span>${esc(t('breakout.stats.products'))}</span><strong class="num">${products.length}</strong><small>${esc(t('breakout.stats.products_sub'))}</small></div>
-      <div class="panel"><span>${esc(t('breakout.stats.seasonal'))}</span><strong class="num">${seasonalN}</strong><small>${esc(t('breakout.stats.seasonal_sub'))}</small></div>
-      <div class="panel"><span>${esc(t('breakout.stats.year_round'))}</span><strong class="num">${products.length - seasonalN}</strong><small>${esc(t('breakout.stats.year_round_sub'))}</small></div>
-      <div class="panel"><span>${esc(t('breakout.stats.avg_margin'))}</span><strong class="num">${avgMargin.toFixed(1)}%</strong><small>${esc(t('breakout.stats.avg_margin_sub'))}</small></div>
-    </div>
-    <section class="panel bo-notice"><div class="bo-notice-ic">${ic('info')}</div><div><p class="bo-notice-top"><span class="bo-badge">${esc(t('breakout.badge.mixed'))}</span><span class="bo-updated">${esc(t('breakout.updated', { date: data.updated_at }))}</span></p><p>${esc(pick(data, 'data_note'))}</p></div></section>
-    <section class="panel bo-controls" aria-label="${esc(t('breakout.filter.category'))}">
-      <div class="range-tabs bo-tabs" role="tablist">${['all', 'seasonal', 'year_round'].map((k) => `<button type="button" class="range-tab ${state.season === k ? 'is-active' : ''}" data-bo-season="${k}" role="tab" aria-selected="${state.season === k}">${esc(t(`breakout.tab.${k}`))} <small>${k === 'all' ? products.length : products.filter((p) => p.season === k).length}</small></button>`).join('')}</div>
+    <section class="panel bo-controls bo-controls-slim" aria-label="${esc(t('breakout.filter.category'))}">
       <div class="filter-row bo-filters">
         <label class="select-field"><span>${esc(t('breakout.filter.category'))}</span><select id="bo-cat"><option value="">${esc(t('breakout.filter.category'))}</option>${cats.map((c) => `<option value="${esc(c)}" ${c === state.cat ? 'selected' : ''}>${esc(pick(products.find((p) => p.category === c), 'category'))}</option>`).join('')}</select></label>
         <label class="select-field"><span>${esc(t('breakout.sort'))}</span><select id="bo-sort">${['opportunity', 'signal', 'search', 'profit', 'margin', 'monthly'].map((k) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${esc(t(`breakout.sort.${k}`))}</option>`).join('')}</select></label>
@@ -153,7 +144,6 @@ export async function renderBreakout(root, params) {
       </div>
     </section>
     <div class="bo-board panel">
-      <div class="bo-cut-legend"><span class="bo-cut-pill">${esc(t('breakout.cut.label'))} ${threshold}</span><span>${esc(t('breakout.cut.note', { n: threshold }))}</span><b class="bo-cut-stats" id="bo-cut-stats"></b></div>
       <div class="bo-table-wrap">
         <table class="bo-table">
           <thead><tr><th>${esc(t('breakout.col.rank'))}</th><th>${esc(t('breakout.col.product'))}</th><th>${esc(t('breakout.col.signal'))}</th><th>${esc(t('breakout.col.profit'))}</th><th>${esc(t('breakout.col.monthly'))}</th><th>${esc(t('breakout.col.score'))}</th><th>${esc(t('breakout.col.amazon'))}</th></tr></thead>
@@ -181,7 +171,6 @@ export async function renderBreakout(root, params) {
   const listEl = root.querySelector('#bo-list');
   const tbody = root.querySelector('#bo-tbody');
   const countEl = root.querySelector('#bo-count');
-  const cutStatsEl = root.querySelector('#bo-cut-stats');
   const sorters = {
     opportunity: (a, b) => b.opportunity_score - a.opportunity_score,
     signal: (a, b) => signalValue(b) - signalValue(a),
@@ -192,7 +181,6 @@ export async function renderBreakout(root, params) {
   };
   const writeURL = () => {
     const q = new URLSearchParams();
-    if (state.season !== 'all') q.set('season', state.season);
     if (state.cat) q.set('cat', state.cat);
     if (state.sort !== 'opportunity') q.set('sort', state.sort);
     const qs = q.toString();
@@ -200,64 +188,44 @@ export async function renderBreakout(root, params) {
   };
   const maxSignal = Math.max(...products.map(signalValue), 1);
   const tagsHtml = (p) => `<span class="bo-tags"><span class="bo-season-tag is-${esc(p.season)}">${esc(seasonLabel(p.season))}</span><span class="bo-cat">${esc(pick(p, 'category'))}</span></span>`;
-  const cutRow = `<tr class="bo-cut-row"><td colspan="7"><span class="bo-cut-line"></span><b>${esc(t('breakout.cut.label'))} ${threshold}</b><span class="bo-cut-above">${esc(t('breakout.cut.above', { n: threshold }))}</span><span class="bo-cut-below">${esc(t('breakout.cut.below', { n: threshold }))}</span><span class="bo-cut-line"></span></td></tr>`;
   const tableRow = (p) => {
     const url = `/breakout/${esc(p.slug)}`;
-    const below = p.opportunity_score < threshold;
-    return `<tr class="bo-tr ${p.rank <= 3 ? 'is-top' : ''} ${below ? 'is-below' : ''}">
+    return `<tr class="bo-tr ${p.rank <= 3 ? 'is-top' : ''}">
       <td><span class="bo-rank"><b class="num">${String(p.rank).padStart(2, '0')}</b><small>${p.rank <= 3 ? 'TOP' : ''}</small></span></td>
       <td><a class="bo-prod-link" href="${url}">${thumbHtml(p)}<span class="bo-prod-info">${tagsHtml(p)}<strong>${esc(pick(p, 'name'))}</strong><small>${esc(subLine(p))}</small></span></a></td>
       <td><div class="bo-cell-metric"><b class="num ${isListing(p) ? '' : 'up'}">${esc(signalText(p))}</b><span class="bo-bar"><i style="width:${Math.round((signalValue(p) / maxSignal) * 100)}%"></i></span></div></td>
       <td><div class="bo-cell-metric"><b class="num">${money(p.net_profit_usd)}</b><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></div></td>
       <td><div class="bo-cell-metric"><b class="num">${money0(p.monthly_profit_est)}</b><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}</small></div></td>
-      <td><div class="bo-cell-score"><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i><em class="bo-cut-mark" style="left:${threshold}%"></em></span></div></td>
+      <td><div class="bo-cell-score"><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></div></td>
       <td><a class="bo-amz" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${esc(t('breakout.amazon_short'))} ${ic('external')}</a></td>
     </tr>`;
   };
   const cardRow = (p) => {
     const url = `/breakout/${esc(p.slug)}`;
-    const below = p.opportunity_score < threshold;
-    return `<article class="bo-card ${p.rank <= 3 ? 'is-top' : ''} ${below ? 'is-below' : ''}">
+    return `<article class="bo-card ${p.rank <= 3 ? 'is-top' : ''}">
       <div class="bo-card-head"><span class="bo-rank"><b class="num">${String(p.rank).padStart(2, '0')}</b><small>${p.rank <= 3 ? 'TOP' : ''}</small></span><a class="bo-prod-link" href="${url}">${thumbHtml(p)}<span class="bo-prod-info">${tagsHtml(p)}<strong>${esc(pick(p, 'name'))}</strong><small>${esc(subLine(p))}</small></span></a></div>
       <div class="bo-card-metrics">
         <span><small>${esc(t('breakout.col.signal'))}</small><b class="num ${isListing(p) ? '' : 'up'}">${esc(signalText(p))}</b><span class="bo-bar"><i style="width:${Math.round((signalValue(p) / maxSignal) * 100)}%"></i></span></span>
         <span><small>${esc(t('breakout.col.profit'))}</small><b class="num">${money(p.net_profit_usd)}</b><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></span>
         <span><small>${esc(t('breakout.col.monthly'))}</small><b class="num">${money0(p.monthly_profit_est)}</b><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}</small></span>
-        <span><small>${esc(t('breakout.col.score'))}</small><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i><em class="bo-cut-mark" style="left:${threshold}%"></em></span></span>
+        <span><small>${esc(t('breakout.col.score'))}</small><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></span>
       </div>
       <div class="bo-card-foot"><a class="text-link" href="${url}">${esc(t('breakout.view'))} ${ic('arrow-right')}</a><a class="bo-amz" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${esc(t('breakout.amazon_short'))} ${ic('external')}</a></div>
     </article>`;
   };
-  const cutCard = `<div class="bo-cut-card"><b>${esc(t('breakout.cut.label'))} ${threshold}</b><span>${esc(t('breakout.cut.above', { n: threshold }))}</span><small>${esc(t('breakout.cut.below', { n: threshold }))}</small></div>`;
   const draw = () => {
-    const list = products.filter((p) => (state.season === 'all' || p.season === state.season) && (!state.cat || p.category === state.cat))
+    const list = products.filter((p) => (!state.cat || p.category === state.cat))
       .sort((a, b) => sorters[state.sort](a, b) || a.rank - b.rank);
     countEl.textContent = t('breakout.count', { n: list.length });
-    const above = list.filter((p) => p.opportunity_score >= threshold).length;
-    if (cutStatsEl) cutStatsEl.textContent = t('breakout.cut.stats', { a: above, b: list.length - above });
     const empty = `<div class="empty-state bo-empty">${ic('trend')}<h3>${esc(t('breakout.empty'))}</h3><p>${esc(t('breakout.empty_hint'))}</p></div>`;
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="7">${empty}</td></tr>`;
       listEl.innerHTML = empty;
       return;
     }
-    let rows = list.map(tableRow).join('');
-    let cards = list.map(cardRow).join('');
-    if (state.sort === 'opportunity') {
-      const idx = list.findIndex((p) => p.opportunity_score < threshold);
-      if (idx > 0 && idx < list.length) {
-        rows = list.slice(0, idx).map(tableRow).join('') + cutRow + list.slice(idx).map(tableRow).join('');
-        cards = list.slice(0, idx).map(cardRow).join('') + cutCard + list.slice(idx).map(cardRow).join('');
-      }
-    }
-    tbody.innerHTML = rows;
-    listEl.innerHTML = cards;
+    tbody.innerHTML = list.map(tableRow).join('');
+    listEl.innerHTML = list.map(cardRow).join('');
   };
-  root.querySelectorAll('[data-bo-season]').forEach((btn) => btn.addEventListener('click', () => {
-    state.season = btn.dataset.boSeason;
-    root.querySelectorAll('[data-bo-season]').forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
-    writeURL(); draw();
-  }));
   root.querySelector('#bo-cat').addEventListener('change', (e) => { state.cat = e.target.value; writeURL(); draw(); });
   root.querySelector('#bo-sort').addEventListener('change', (e) => { state.sort = e.target.value; writeURL(); draw(); });
   draw();
@@ -266,7 +234,6 @@ export async function renderBreakout(root, params) {
 export async function renderBreakoutDetail(root, slug) {
   const data = await api('/api/v1/breakouts.json');
   const products = data.products || [];
-  const threshold = Number(data.threshold || 70);
   const p = products.find((x) => x.slug === slug);
   if (!p) {
     root.innerHTML = `<div class="page breakout-page"><div class="empty-state panel">${ic('trend')}<h3>${esc(t('breakout.detail.none'))}</h3><div class="empty-actions"><a class="btn btn-gold" href="/breakout">${esc(t('breakout.detail.back'))}</a></div></div></div>`;
@@ -293,7 +260,7 @@ export async function renderBreakoutDetail(root, slug) {
       <div class="bo-signal"><span>${esc(t('breakout.detail.list_rank'))}</span><b class="num">#${p.list_rank}</b><small>${esc(listName(p))} · 2027-01-01</small><span class="bo-bar"><i style="width:${Math.max(6, Math.round((signalValue(p) / 100) * 100))}%"></i></span></div>
       <div class="bo-signal"><span>${esc(t('breakout.detail.price'))}</span><b class="num">${money(p.price_usd)}</b><small>${esc(data.updated_at)}</small></div>
       <div class="bo-signal"><span>${esc(t('breakout.detail.rating'))}</span><b class="num">${Number(p.rating).toFixed(1)}★</b><small>${Number(p.reviews_count).toLocaleString('en-US')} ${esc(t('breakout.reviews_unit'))}</small></div>
-      <div class="bo-signal"><span>${esc(t('breakout.cut.label'))}</span><b class="num">${p.opportunity_score} / 100</b><small>${esc(t('breakout.cut.label'))} ${threshold}</small><span class="bo-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></div>
+      <div class="bo-signal"><span>${esc(t('breakout.col.score'))}</span><b class="num">${p.opportunity_score} / 100</b><small>${esc(t('breakout.detail.listing_note_short'))}</small><span class="bo-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></div>
     </div>` : `<div class="bo-signal-grid">${signals.map((s) => `<div class="bo-signal"><span>${esc(s.label)}</span><b class="num up">${pct(s.value, 0)}</b><small>${esc(t('breakout.detail.weight', { n: Math.round(s.weight * 100) }))}</small><span class="bo-bar"><i style="width:${Math.round((s.value / maxSignal) * 100)}%"></i></span></div>`).join('')}</div>
     <div class="bo-trend-wrap"><div class="bo-trend-head"><span>${esc(t('breakout.detail.trend_title'))}</span><small>${esc(t('breakout.detail.trend_note'))}</small></div>${sparkline(p.trend)}</div>`;
   const firstMetric = listing
@@ -313,7 +280,7 @@ export async function renderBreakoutDetail(root, slug) {
           ${firstMetric}
           <div><span>${esc(t('breakout.detail.net'))}</span><strong class="num">${money(p.net_profit_usd)}</strong><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></div>
           <div><span>${esc(t('breakout.detail.monthly'))}</span><strong class="num">${money0(p.monthly_profit_est)}</strong><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}/${esc(t('breakout.detail.month'))}</small></div>
-          <div><span>${esc(t('common.score'))}</span><strong class="num">${p.opportunity_score}<small>/100</small></strong><small>${esc(t('breakout.cut.label'))} ${threshold}</small></div>
+          <div><span>${esc(t('common.score'))}</span><strong class="num">${p.opportunity_score}<small>/100</small></strong><small>${esc(t('breakout.method.score_short'))}</small></div>
         </div>
       </div>
       <a class="bo-detail-media" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${thumbHtml(p, 'bo-detail-img')}<span>${esc(t(listing ? 'breakout.detail.listing_image_caption' : 'breakout.detail.image_caption'))} ${ic('external')}</span></a>

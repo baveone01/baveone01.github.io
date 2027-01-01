@@ -2,8 +2,8 @@ import {
   api, esc, ic, fmtDate, daysBetween, levelBadge, catPill, favButton,
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
-import { t, pick, siteLabel } from './lang.js?v=1.6.0';
-import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.6.0';
+import { t, pick, siteLabel } from './lang.js?v=1.6.1';
+import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.6.1';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
@@ -11,6 +11,56 @@ const siteTags = (d) => (d?.sites || []).map((s) => `<span class="site-tag">${es
 
 function pageHead(eyebrow, title, lede, extra = '') {
   return `<header class="page-head"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lede">${lede}</p></div>${extra}</header>`;
+}
+
+const SERVICE_RANKINGS = {
+  logistics: { labelKey: 'home.rank.logistics', items: [
+    { name: '云途物流', sub: '美国专线 · 小包', score: 96, tag: '专线', url: 'https://www.yunexpress.com/' },
+    { name: '燕文物流', sub: '跨境小包 · 邮政渠道', score: 93, tag: '小包' },
+    { name: '递四方 4PX', sub: '专线 · 海外仓', score: 90, tag: '海外仓', url: 'https://www.4px.com/' },
+    { name: '谷仓海外仓', sub: '美国仓配 · 头程', score: 87, tag: '仓配', url: 'https://www.goodcang.com/' },
+    { name: '联宇物流', sub: '美国海派 · 空派', score: 84, tag: '海派' },
+  ] },
+  payment: { labelKey: 'home.rank.payment', items: [
+    { name: 'PingPong', sub: '跨境收款 · 多币种', score: 95, tag: '收款', url: 'https://www.pingpongx.com/' },
+    { name: '连连国际', sub: '跨境收款 · 结汇', score: 93, tag: '结汇', url: 'https://global.lianlianpay.com/' },
+    { name: '万里汇 WorldFirst', sub: '收款 · 外汇', score: 90, tag: '外汇', url: 'https://www.worldfirst.com.cn/' },
+    { name: 'Airwallex 空中云汇', sub: '全球收付 · 多币种', score: 87, tag: '全球', url: 'https://www.airwallex.com/cn' },
+    { name: 'Payoneer 派安盈', sub: '跨境收款 · 付款', score: 84, tag: '收付' },
+  ] },
+  erp: { labelKey: 'home.rank.erp', items: [
+    { name: '领星 ERP', sub: '运营 · 财务 · 供应链', score: 96, tag: '运营', url: 'https://www.lingxing.com/' },
+    { name: '店小秘', sub: '刊登 · 订单 · 库存', score: 92, tag: '刊登', url: 'https://www.dianxiaomi.com/' },
+    { name: '积加 ERP', sub: '运营 · 广告 · 财务', score: 89, tag: '广告', url: 'https://www.jijiaerp.com/' },
+    { name: '马帮 ERP', sub: '订单 · 仓储 · 采购', score: 86, tag: '仓储', url: 'https://www.mabangerp.com/' },
+    { name: '易仓 ERP', sub: '跨境 · 海外仓', score: 83, tag: '海外仓', url: 'https://www.eccang.com/' },
+  ] },
+};
+
+function serviceRankingHtml() {
+  const keys = Object.keys(SERVICE_RANKINGS);
+  const panel = (key) => {
+    const data = SERVICE_RANKINGS[key];
+    // 合作位：条目加 sponsored: true 即自动排到该类最前，并显示「推广」标签；其余仍按编辑分排序。
+    const items = [...data.items].sort((a, b) => Number(Boolean(b.sponsored)) - Number(Boolean(a.sponsored)) || b.score - a.score);
+    return `<div class="svc-panel ${key === 'logistics' ? 'is-active' : ''}" data-svc-panel="${key}" role="tabpanel">
+      ${items.map((it, i) => {
+        const inner = `<span class="svc-rank num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="svc-main"><span class="svc-name"><b>${esc(it.name)}</b>${it.sponsored ? `<em>${esc(t('home.rank.sponsored'))}</em>` : ''}<small>${esc(it.sub)}</small></span>
+          <span class="svc-bar"><i style="width:${Math.max(8, Math.min(100, it.score))}%"></i></span></span>
+          <span class="svc-score num">${it.score}</span>`;
+        return it.url
+          ? `<a class="svc-row${it.sponsored ? ' is-sponsored' : ''}" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}</a>`
+          : `<div class="svc-row${it.sponsored ? ' is-sponsored' : ''}">${inner}</div>`;
+      }).join('')}
+    </div>`;
+  };
+  return `<section class="panel side-panel side-rank" aria-labelledby="side-rank-title">
+    <div class="side-head"><div><span class="eyebrow">${esc(t('home.rank.eyebrow'))}</span><h2 id="side-rank-title">${esc(t('home.rank.title'))}</h2></div><span class="rank-badge">${esc(t('home.rank.badge'))}</span></div>
+    <div class="svc-tabs" role="tablist" aria-label="${esc(t('home.rank.aria'))}">${keys.map((k) => `<button type="button" class="svc-tab ${k === 'logistics' ? 'is-active' : ''}" data-svc-tab="${k}" role="tab" aria-selected="${k === 'logistics'}">${esc(t(SERVICE_RANKINGS[k].labelKey))}</button>`).join('')}</div>
+    <div class="svc-panels">${keys.map(panel).join('')}</div>
+    <p class="panel-note">${esc(t('home.rank.note'))}</p>
+  </section>`;
 }
 
 function emptyState(iconName, title, text, actions = '') {
@@ -82,17 +132,6 @@ export async function renderHome(root) {
       <div class="home-main">
         ${hero}
         ${breakoutTop3Html(breakoutsData)}
-        <section class="panel home-wechat" id="wechat-follow" aria-labelledby="home-wechat-title">
-          <div class="home-wechat-copy">
-            <span class="eyebrow">${esc(t('home.wechat.eyebrow'))}</span>
-            <h2 id="home-wechat-title">${esc(t('home.wechat.title'))}</h2>
-            <p>${esc(t('home.wechat.text'))}</p>
-            <ul class="home-wechat-points"><li>${esc(t('home.wechat.point1'))}</li><li>${esc(t('home.wechat.point2'))}</li><li>${esc(t('home.wechat.point3'))}</li></ul>
-          </div>
-          <div class="home-wechat-qr" role="img" aria-label="${esc(t('home.wechat.qr'))}">
-            <div class="wx-qr-placeholder">${ic('qr')}<span>${esc(t('home.wechat.qr_note'))}</span></div>
-          </div>
-        </section>
         <section class="panel hot-panel" aria-labelledby="home-hot-title">
           <div class="panel-head"><div><span class="eyebrow">Trending now</span><h2 id="home-hot-title">${esc(t('home.hot.title'))} <small>Top 5</small></h2></div><a class="text-link" href="/hot">${esc(t('home.hot.view'))} ${ic('arrow-right')}</a></div>
           <div class="hot-list">${hot.map((it, i) => hotRow(it, i + 1, maxHeat, meta)).join('')}</div>
@@ -105,6 +144,17 @@ export async function renderHome(root) {
         </section>
       </div>
       <aside class="home-side" aria-label="首页侧栏">
+        <section class="panel side-panel side-wechat home-wechat" id="wechat-follow" aria-labelledby="home-wechat-title">
+          <div class="home-wechat-copy">
+            <span class="eyebrow">${esc(t('home.wechat.eyebrow'))}</span>
+            <h2 id="home-wechat-title">${esc(t('home.wechat.short_title'))}</h2>
+            <p>${esc(t('home.wechat.short_text'))}</p>
+          </div>
+          <div class="home-wechat-qr" role="img" aria-label="${esc(t('home.wechat.qr'))}">
+            <div class="wx-qr-placeholder">${ic('qr')}<span>${esc(t('home.wechat.qr_short'))}</span></div>
+          </div>
+        </section>
+        ${serviceRankingHtml()}
         ${homeBreakoutPicksHtml(breakoutsData)}
         <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>${esc(t('home.toolkit.title'))}</h2></div><a class="text-link" href="/toolkit/image">${esc(t('home.toolkit.all'))}</a></div>
           <a href="/toolkit/image"><span class="quick-ic">${ic('shield')}</span><span><b>${esc(t('home.toolkit.image'))}</b><small>${esc(t('home.quick.image_sub'))}</small></span>${ic('arrow-right')}</a>
@@ -138,6 +188,11 @@ export async function renderHome(root) {
   };
   moreBtn.addEventListener('click', () => { visible += 6; drawFeed(); });
   drawFeed();
+  root.querySelectorAll('[data-svc-tab]').forEach((btn) => btn.addEventListener('click', () => {
+    const key = btn.dataset.svcTab;
+    root.querySelectorAll('[data-svc-tab]').forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+    root.querySelectorAll('[data-svc-panel]').forEach((p) => p.classList.toggle('is-active', p.dataset.svcPanel === key));
+  }));
   syncActionCheckboxes();
 }
 

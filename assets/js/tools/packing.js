@@ -1,4 +1,4 @@
-import { esc, ic, toolHead, formulaPanel } from './toolkit.js';
+import { esc, ic, toolHead, toolClose, formulaPanel } from './toolkit.js?v=1.6.1';
 
 const DELIMS = ['\t', ','];
 const CARTON_ALIASES = new Set(['箱号', '箱', '包装箱', 'carton', 'cartonno', 'carton no', 'box', 'boxno', 'box no']);
@@ -176,7 +176,7 @@ export function renderPacking(root) {
       <p><b>输出：</b>SKU 为行、箱号为列，单元格为该箱该 SKU 的数量；空白表示没有。另附每行合计、每箱合计与总件数。</p>
       <p><b>校验：</b>箱号与 SKU 不能为空；数量必须是正整数。发现坏行会按行号报错，不会悄悄跳过。带表头时自动识别「箱号 / SKU / 数量」（或 carton / sku / qty）。</p>
       <p><b>隐私：</b>解析、汇总、CSV 导出都在浏览器本地完成；刷新页面即清空，不会上传到服务器。</p>`)}
-  </div>`;
+  ${toolClose()}</div>`;
 
   const input = root.querySelector('#pack-input');
   const statusEl = root.querySelector('#pack-status');
