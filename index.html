@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/brand/avatar-96.png">
-  <link rel="stylesheet" href="/assets/css/styles.min.css?v=1.5.0">
+  <link rel="stylesheet" href="/assets/css/styles.min.css?v=1.6.0">
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -57,6 +57,7 @@
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 17.5 9.5 11l4 3.6 7-7.6"/><path d="M14.5 7h6v6"/><path d="M3.5 21h17"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.8 2.5 4.2 5.5 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM5 5v3h3V5zM14 3h7v7h-7zM16 5v3h3V5zM3 14h7v7H3zM5 16v3h3v-3zM14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></symbol>
 </svg>
 
 <div class="app-shell">
@@ -70,9 +71,9 @@
         <p class="nav-label" data-i18n="nav.group.intel">情报</p>
         <a href="/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span data-i18n="nav.home">精选</span></a>
         <a href="/breakout" data-nav="breakout"><svg class="icon" aria-hidden="true"><use href="#i-trend"></use></svg><span data-i18n="nav.breakout">爆品榜</span></a>
-        <a href="/all" data-nav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span data-i18n="nav.feed">全部情报</span></a>
         <a href="/hot" data-nav="hot"><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg><span data-i18n="nav.hot">热点榜</span></a>
         <a href="/daily" data-nav="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"></use></svg><span data-i18n="nav.daily">日报</span></a>
+        <a href="/all" data-nav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span data-i18n="nav.feed">全部情报</span></a>
         <p class="nav-label" data-i18n="nav.group.decision">决策</p>
         <a href="/toolkit/image" data-nav="toolkit"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg><span data-i18n="nav.toolkit">卖家工具箱</span></a>
         <a href="/tools" data-nav="tools"><svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg><span data-i18n="nav.tools">工具与开源</span></a>
@@ -82,11 +83,6 @@
         <a href="/watchlist" data-nav="watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span data-i18n="nav.watchlist">我的关注</span></a>
         <a href="/nav" data-nav="nav"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span data-i18n="nav.nav">卖家导航</span></a>
       </nav>
-      <div class="side-foot">
-        <p data-build-date>数据截至 2027-01-01</p>
-        <p data-i18n="side.manual">手动维护 · 无自动推送</p>
-        <p class="side-version" data-site-version>v1.5.0</p>
-      </div>
     </div>
   </aside>
 
@@ -94,7 +90,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <button type="button" id="menu-btn" class="icon-btn menu-btn" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
-        <div class="topbar-title"><span class="eyebrow">AMZ INTEL</span><span class="top-date" data-build-date>数据截至 2027-01-01</span></div>
+        <div class="topbar-title"><span class="eyebrow">AMZ INTEL</span></div>
         <div class="topbar-actions">
           <button type="button" class="search-trigger" data-search-open aria-label="打开全局搜索" data-i18n-aria="top.search_aria"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span class="search-trigger-text" data-i18n="top.search_placeholder">搜索情报、手册、Skill…</span><kbd>/</kbd></button>
           <a class="top-fav" href="/watchlist" aria-label="我的关注" data-i18n-aria="top.watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span id="fav-count">0</span></a>
@@ -124,7 +120,7 @@
 
     <footer class="site-footer">
       <p data-i18n="site.footer_tagline">盐焗鸡炒饭 · 亚马逊经营情报站 · 编辑整理，外链回原文。</p>
-      <p><a href="/nav" data-i18n="footer.nav">卖家导航</a> · <a href="/all" data-i18n="footer.all">全部情报</a> · <a href="/library" data-i18n="nav.library">实战教程</a> · <span data-site-version>v1.5.0</span></p>
+      <p><a href="/nav" data-i18n="footer.nav">卖家导航</a> · <a href="/all" data-i18n="footer.all">全部情报</a> · <a href="/library" data-i18n="nav.library">实战教程</a></p>
     </footer>
   </div>
 </div>
@@ -154,6 +150,6 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=1.5.0"></script>
+<script type="module" src="/assets/js/app.js?v=1.6.0"></script>
 </body>
 </html>

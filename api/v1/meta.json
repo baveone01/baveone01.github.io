@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
-  "site_version": "1.5.0",
+  "site_version": "1.6.0",
   "site_name": "盐焗鸡炒饭 · 亚马逊经营情报站",
   "site_origin": "https://amz.snapvil.com",
   "build_date": "2027-01-01",
-  "built_at": "2027-01-01T14:02:54+00:00",
+  "built_at": "2027-01-01T15:03:22+00:00",
   "content_mode": "editorial",
-  "content_note": "当前为编辑精选版：30 条深度情报来自公开来源并附原文链接，不是全量自动抓取；多信源自动采集管线尚未接入。",
+  "content_note": "当前为编辑精选版：30 条深度情报 + 100 个爆品（12 个编辑测算 + 88 个 Amazon 美国站榜单快照），均来自公开来源并附原文链接，不是全量自动抓取；多信源自动采集管线尚未接入。",
   "counts": {
     "items": 30,
     "daily_issues": 3,
     "playbooks": 12,
     "prompts": 0,
     "tools": 3,
-    "breakouts": 12,
+    "breakouts": 100,
     "inspirations": 1200,
     "glossary": 20,
     "sources": 37

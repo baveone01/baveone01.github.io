@@ -2,8 +2,8 @@ import {
   api, esc, ic, fmtDate, daysBetween, levelBadge, catPill, favButton,
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
-import { t, pick, siteLabel } from './lang.js?v=1.5.0';
-import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.5.0';
+import { t, pick, siteLabel } from './lang.js?v=1.6.0';
+import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.6.0';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
@@ -82,6 +82,17 @@ export async function renderHome(root) {
       <div class="home-main">
         ${hero}
         ${breakoutTop3Html(breakoutsData)}
+        <section class="panel home-wechat" id="wechat-follow" aria-labelledby="home-wechat-title">
+          <div class="home-wechat-copy">
+            <span class="eyebrow">${esc(t('home.wechat.eyebrow'))}</span>
+            <h2 id="home-wechat-title">${esc(t('home.wechat.title'))}</h2>
+            <p>${esc(t('home.wechat.text'))}</p>
+            <ul class="home-wechat-points"><li>${esc(t('home.wechat.point1'))}</li><li>${esc(t('home.wechat.point2'))}</li><li>${esc(t('home.wechat.point3'))}</li></ul>
+          </div>
+          <div class="home-wechat-qr" role="img" aria-label="${esc(t('home.wechat.qr'))}">
+            <div class="wx-qr-placeholder">${ic('qr')}<span>${esc(t('home.wechat.qr_note'))}</span></div>
+          </div>
+        </section>
         <section class="panel hot-panel" aria-labelledby="home-hot-title">
           <div class="panel-head"><div><span class="eyebrow">Trending now</span><h2 id="home-hot-title">${esc(t('home.hot.title'))} <small>Top 5</small></h2></div><a class="text-link" href="/hot">${esc(t('home.hot.view'))} ${ic('arrow-right')}</a></div>
           <div class="hot-list">${hot.map((it, i) => hotRow(it, i + 1, maxHeat, meta)).join('')}</div>
@@ -648,16 +659,16 @@ export async function renderNav(root) {
   const iconOf = (l, cls = '') => (l.icon
     ? `<span class="nav-ico ${cls}"><img src="/assets/nav/${esc(l.icon)}" width="36" height="36" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback');this.remove()"></span>`
     : `<span class="nav-ico nav-ico-fallback ${cls}" aria-hidden="true">${esc((l.name || '?').slice(0, 1))}</span>`);
-  const linkCard = (l) => `<a class="nav-link-card" href="${esc(l.url)}" target="_blank" rel="noopener">
+  const linkCard = (l) => `<a class="nav-link-card" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.desc || '')}">
     ${iconOf(l)}
     <span class="nav-link-body"><span class="nav-link-top"><b>${esc(l.name)}</b>${l.tag ? `<em>${esc(l.tag)}</em>` : ''}</span>
-    <small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span>
+    <span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span>
   </a>`;
   root.innerHTML = `<div class="page nav-page">
     ${pageHead('Seller navigation', t('nav.title'), t('nav.lede'), `<div class="page-head-mark" aria-hidden="true">${ic('compass')}<span>${total}<br>${esc(t('nav.mark'))}</span></div>`)}
     <section class="panel nav-note"><div>${ic('info')}<p>${esc(nav.note)} ${esc(t('nav.updated', { date: fmtDate(nav.updated_at) }))}</p></div></section>
     <section class="nav-quick-section" aria-labelledby="nav-quick-title"><div class="section-head"><div><span class="eyebrow">Quick access</span><h2 id="nav-quick-title">${esc(t('nav.quick'))}</h2></div></div>
-      <div class="nav-quick-grid">${(nav.quick || []).map((l) => `<a class="nav-quick-card" href="${esc(l.url)}" target="_blank" rel="noopener">${iconOf(l)}<span class="nav-quick-body"><b>${esc(l.name)}</b><small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span></a>`).join('')}</div>
+      <div class="nav-quick-grid">${(nav.quick || []).map((l) => `<a class="nav-quick-card" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.desc || '')}">${iconOf(l)}<span class="nav-quick-body"><b>${esc(l.name)}</b><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span></a>`).join('')}</div>
     </section>
     ${sections.map((sec) => `<section class="panel nav-section" id="nav-${esc(sec.id)}"><div class="section-head"><div><span class="eyebrow">Directory</span><h2>${esc(sec.title)}</h2><p class="section-desc">${esc(sec.desc || '')}</p></div><span class="section-hint">${esc(t('nav.entries', { n: (sec.links || []).length }))}</span></div>
       <div class="nav-grid">${(sec.links || []).map(linkCard).join('')}</div>
