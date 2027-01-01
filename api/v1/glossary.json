@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "build_date": "2027-01-01",
+  "total": 20,
+  "terms": [
+    {
+      "id": "G-14",
+      "term": "FBA 商品编码",
+      "term_en": "FNSKU",
+      "definition": "Amazon 用于识别 FBA 库存的具体商品标签编码，通常贴在每件商品外包装上。",
+      "formula": "",
+      "example": "入仓前每件商品贴 FNSKU 标签。",
+      "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/GV43F6S76Y9DHYRH"
+    },
+    {
+      "id": "G-09",
+      "term": "亚马逊仓储与配送",
+      "term_en": "AWD",
+      "definition": "Amazon 的批量仓储与自动补货服务，可把库存批量存入并补到 FBA；覆盖范围与费用以官方页为准。",
+      "formula": "",
+      "example": "卖家把一批货存入 AWD，按需补到 FBA。",
+      "source_url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-sellers-global-expansion-tools"
+    },
+    {
+      "id": "G-12",
+      "term": "亚马逊标准识别号",
+      "term_en": "ASIN",
+      "definition": "Amazon 为商品详情页分配的唯一标识，同一父体下的不同变体通常有不同 ASIN。",
+      "formula": "",
+      "example": "一个 T 恤的红色 M 码与蓝色 L 码各有自己的 ASIN。",
+      "source_url": "https://sellercentral.amazon.com/seller-forums/discussions/t/244956ab-87e2-4fe0-b9ff-657790f0607f"
+    },
+    {
+      "id": "G-07",
+      "term": "亚马逊物流",
+      "term_en": "FBA",
+      "definition": "由 Amazon 提供仓储、拣货、包装、配送与客服的履约方式；费用按尺寸、重量与站点等计算。",
+      "formula": "",
+      "example": "卖家把库存发到 Amazon 仓库，由 Amazon 完成配送。",
+      "source_url": "https://sell.amazon.com/fulfillment-by-amazon"
+    },
+    {
+      "id": "G-10",
+      "term": "全球仓储与配送",
+      "term_en": "GWD",
+      "definition": "把一次生产批量发到靠近工厂的 Amazon 运营仓，再按需求补到多个国家 FBA 的全球仓储方案。",
+      "formula": "",
+      "example": "一批货从工厂发到 GWD，再分补英国、德国与美国。",
+      "source_url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-sellers-global-expansion-tools"
+    },
+    {
+      "id": "G-04",
+      "term": "单次点击成本",
+      "term_en": "CPC",
+      "definition": "每次广告点击的平均花费，受竞价、匹配方式、广告位与竞争程度影响。",
+      "formula": "CPC = 广告花费 ÷ 点击次数",
+      "example": "花费 100，点击 50 次，CPC = 2。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-08",
+      "term": "卖家自发货",
+      "term_en": "FBM",
+      "definition": "由卖家自己或第三方服务商完成仓储与配送，适合定制、大件或需要特殊处理的商品。",
+      "formula": "",
+      "example": "卖家收到订单后从自己的仓库发货。",
+      "source_url": "https://sellingpartners.aboutamazon.com/programs"
+    },
+    {
+      "id": "G-16",
+      "term": "客户之声",
+      "term_en": "VOC",
+      "definition": "Amazon 的客户体验分析工具/指标集合，包含 CX Health、退货率、星级、评论主题与根因洞察。",
+      "formula": "",
+      "example": "某变体退货率高且星级下降，可在 VOC 中查看根因。",
+      "source_url": "https://sellercentral.amazon.com/seller-forums/discussions/t/ec4b0f7a-8a96-49f6-ad94-660aa0f84012"
+    },
+    {
+      "id": "G-17",
+      "term": "客户体验健康度",
+      "term_en": "CX Health",
+      "definition": "VOC 中用于衡量商品客户体验表现的指标，会与相似商品对比；具体分级以当前后台为准。",
+      "formula": "",
+      "example": "CX Health 低于同类商品时，优先看退货原因与评论主题。",
+      "source_url": "https://sellercentral.amazon.com/seller-forums/discussions/t/ec4b0f7a-8a96-49f6-ad94-660aa0f84012"
+    },
+    {
+      "id": "G-01",
+      "term": "广告投入产出比",
+      "term_en": "ROAS",
+      "definition": "广告带来的销售额除以广告花费，表示每 1 元广告费带来多少销售额。",
+      "formula": "ROAS = 广告销售额 ÷ 广告花费",
+      "example": "广告花费 100，带来销售额 400，ROAS = 4。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-02",
+      "term": "广告销售成本比",
+      "term_en": "ACOS",
+      "definition": "广告花费占广告销售额的比例，越低表示广告效率越高；是否健康要结合毛利与保本线判断。",
+      "formula": "ACOS = 广告花费 ÷ 广告销售额",
+      "example": "花费 100，广告销售额 400，ACOS = 25%。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-13",
+      "term": "库存量单位",
+      "term_en": "SKU",
+      "definition": "卖家内部用于管理库存与刊登的唯一编码；可与 ASIN 不同，便于区分变体、批次与渠道。",
+      "formula": "",
+      "example": "SKU-RED-M 对应红色 M 码的 ASIN。",
+      "source_url": "https://sellercentral.amazon.com/seller-forums/discussions/t/244956ab-87e2-4fe0-b9ff-657790f0607f"
+    },
+    {
+      "id": "G-03",
+      "term": "总广告销售成本比",
+      "term_en": "TACOS",
+      "definition": "广告花费占全部销售额（含自然单）的比例，用来观察整体广告依赖度。",
+      "formula": "TACOS = 广告花费 ÷ 总销售额",
+      "example": "广告花费 100，总销售额 1000，TACOS = 10%。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-18",
+      "term": "搜索查询表现",
+      "term_en": "SQP",
+      "definition": "Brand Analytics 中的搜索查询表现仪表盘，按查询查看曝光、点击、加购与购买漏斗；需品牌代表角色。",
+      "formula": "",
+      "example": "某查询曝光高但点击低，可反推主图或价格问题。",
+      "source_url": "https://sellercentral.amazon.ae/help/hub/reference/external/G8J4CB5ZBF3NX7TP?locale=en-US"
+    },
+    {
+      "id": "G-19",
+      "term": "模型上下文协议",
+      "term_en": "MCP",
+      "definition": "一种让 AI 客户端连接外部数据与工具的开放协议；在卖家场景中可用于把商品、广告或库存数据接入 AI 工作流。",
+      "formula": "",
+      "example": "通过 MCP 让 AI 读取工具数据并生成分析，但执行动作仍需授权。",
+      "source_url": "https://www.junglescout.com/"
+    },
+    {
+      "id": "G-05",
+      "term": "点击率",
+      "term_en": "CTR",
+      "definition": "广告展示后被点击的比例，反映主图、标题、价格与受众匹配度。",
+      "formula": "CTR = 点击次数 ÷ 展示次数",
+      "example": "展示 10000，点击 100，CTR = 1%。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-11",
+      "term": "畅销排名",
+      "term_en": "BSR",
+      "definition": "Amazon 按类目计算的销售排名，排名越小通常表示近期销售越好；不是销量本身。",
+      "formula": "",
+      "example": "某类目 BSR 从 5000 升到 2000，表示近期销售相对走强。",
+      "source_url": "https://www.sellersprite.com/en/"
+    },
+    {
+      "id": "G-15",
+      "term": "购物车",
+      "term_en": "Buy Box",
+      "definition": "商品详情页右侧的默认购买入口；多个卖家共享同一 ASIN 时，获得购物车的卖家通常拿到更多订单。",
+      "formula": "",
+      "example": "同款跟卖时，价格、履约与账户表现会影响谁获得购物车。",
+      "source_url": "https://www.junglescout.com/"
+    },
+    {
+      "id": "G-06",
+      "term": "转化率",
+      "term_en": "CVR",
+      "definition": "点击或访问后产生购买的比例；不同报表的分子分母不同，比较前先对齐口径。",
+      "formula": "CVR = 订单数 ÷ 点击次数（广告口径）",
+      "example": "点击 100，订单 10，CVR = 10%。",
+      "source_url": "https://advertising.amazon.com/zh-cn/resources/faq"
+    },
+    {
+      "id": "G-20",
+      "term": "销售伙伴 API",
+      "term_en": "SP-API",
+      "definition": "Amazon 面向销售伙伴的官方 API，可用于对接订单、库存、报告等数据；需要开发者资质与卖家授权。",
+      "formula": "",
+      "example": "自建 ERP 通过 SP-API 拉取订单与库存报告。",
+      "source_url": "https://sellercentral.amazon.com/seller-forums/discussions/t/5b0fcdb8-009a-41a2-9d91-99a19df33e95"
+    }
+  ]
+}

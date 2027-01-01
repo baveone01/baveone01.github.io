@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "build_date": "2027-01-01",
+  "total": 10,
+  "prompts": [
+    {
+      "id": "PR-01",
+      "slug": "listing-compliance-audit",
+      "title": "Listing 合规与可读性审计",
+      "category": "Listing",
+      "role": "运营",
+      "when_to_use": "发布新 Listing 或修改标题/亮点前，用来做一次字段级自查。",
+      "prompt_en": "You are an Amazon listing compliance reviewer. Review the listing below against these rules: Item name <= 75 characters; Item highlights <= 125 characters; total <= 200 characters; brand name included in Item name; no absolute claims such as 'best', 'guaranteed', '#1', '100%'; no medical or health claims; no trademark infringement; no keyword stuffing. Input: [PRODUCT_NAME], [BRAND], [TARGET_MARKETPLACE], [ITEM_NAME], [ITEM_HIGHLIGHTS], [KEY_ATTRIBUTES]. Return a table with: field, current length, limit, issue, severity (error/warning/pass), and a concrete rewrite suggestion. Then list 3 missing facts a buyer needs before purchase. Do not invent specifications; mark unknown facts as [TO VERIFY].",
+      "prompt_zh": "你是一名亚马逊 Listing 合规审核员。请按以下规则审核下面的 Listing：商品名不超过 75 字符；亮点不超过 125 字符；总长不超过 200 字符；商品名包含品牌名；不得出现 best、guaranteed、#1、100% 等绝对化承诺；不得含医疗/健康功效；不得侵权；不得堆砌关键词。输入：[产品名]、[品牌]、[目标站点]、[商品名]、[亮点]、[关键属性]。请输出一张表：字段、当前长度、限制、问题、严重级别（error/warning/pass）、具体改写建议。再列出买家购买前最需要但当前缺失的 3 个事实。不要编造规格；未知事实标 [待核实]。",
+      "cautions": "这是站内初筛模板，不替代 Amazon 官方审核；75/125 规则以当前类目政策为准；不要输入未公开的商业机密。",
+      "tags": [
+        "Listing",
+        "合规",
+        "标题",
+        "亮点"
+      ]
+    },
+    {
+      "id": "PR-02",
+      "slug": "voc-review-mining",
+      "title": "评论与退货 VOC 主题挖掘",
+      "category": "客户体验",
+      "role": "客服 / 运营",
+      "when_to_use": "每周复盘评论、退货原因或客服工单时，把散乱反馈整理成可执行主题。",
+      "prompt_en": "You are a voice-of-customer analyst for an Amazon seller. Analyze the reviews/returns below. Input: [ASIN_OR_PRODUCT], [VARIANT], [REVIEW_OR_RETURN_TEXT], [DATE_RANGE]. Group findings into: (1) top recurring themes with counts, (2) whether each theme is about product facts, usage understanding, expectation mismatch, or service/logistics, (3) evidence quotes, (4) one concrete action for listing/images/packaging/product, (5) confidence and sample size. Do not invent counts. If the sample is too small, say so. Return a concise table followed by the single highest-leverage action for this week.",
+      "prompt_zh": "你是一名亚马逊卖家的客户之声（VOC）分析师。请分析下面的评论/退货文本。输入：[ASIN 或产品]、[变体]、[评论或退货文本]、[时间范围]。请按以下结构整理：(1) 高频主题及出现次数；(2) 每个主题属于产品事实、使用理解、预期不符还是服务/物流；(3) 原文证据；(4) 针对 Listing/图片/包装/产品的一条具体动作；(5) 置信度与样本量。不要编造数量；样本太小时直接说明。先输出一张简表，再给出本周最值得做的一个动作。",
+      "cautions": "不要粘贴买家个人信息；主题与动作需回到原始评论核对；样本量小不要下强结论。",
+      "tags": [
+        "VOC",
+        "评论",
+        "退货",
+        "客服"
+      ]
+    },
+    {
+      "id": "PR-03",
+      "slug": "ppc-search-term-audit",
+      "title": "广告搜索词报告审计",
+      "category": "广告",
+      "role": "广告投手",
+      "when_to_use": "每周或每两周检查搜索词报告，决定加词、否词或改 Listing。",
+      "prompt_en": "You are an Amazon PPC analyst. Analyze the search term report below. Input: [TARGET_MARKETPLACE], [BREAK_EVEN_ACOS], [TARGET_ACOS], [SEARCH_TERM_REPORT]. Classify each search term by intent: core purchase, competitor, use-case/scenario, irrelevant. For each term recommend: keep, add as exact, add as negative exact, add as negative phrase, or watch. Explain using clicks, orders, spend, ACOS and conversion. Flag terms with too little data as 'watch' instead of guessing. Return: (1) top 10 actions, (2) negative keyword candidates, (3) exact-match candidates, (4) listing/creative issues suggested by the data. Do not invent metrics.",
+      "prompt_zh": "你是一名亚马逊广告分析师。请分析下面的搜索词报告。输入：[目标站点]、[保本 ACOS]、[目标 ACOS]、[搜索词报告]。按意图把每个搜索词分为：核心购买词、竞品词、场景词、无关词。对每个词给出建议：保留、加精准、加否定精准、加否定词组、继续观察，并用点击、订单、花费、ACOS 与转化率解释。数据不足的词标“继续观察”，不要猜。输出：(1) 最优先的 10 个动作；(2) 否定词候选；(3) 精准词候选；(4) 数据暗示的 Listing/素材问题。不要编造指标。",
+      "cautions": "保本 ACOS 需先用真实售价与成本计算；不要只按花费排序；否词前确认不是品牌词或核心购买词。",
+      "tags": [
+        "广告",
+        "搜索词",
+        "否词",
+        "ACOS"
+      ]
+    },
+    {
+      "id": "PR-04",
+      "slug": "negative-keyword-candidates",
+      "title": "否定关键词候选生成",
+      "category": "广告",
+      "role": "广告投手",
+      "when_to_use": "自动广告或广泛匹配跑出大量不相关流量时，快速整理否定词候选。",
+      "prompt_en": "You are an Amazon PPC specialist. From the search term list below, propose negative keyword candidates. Input: [PRODUCT_DESCRIPTION], [TARGET_KEYWORDS], [SEARCH_TERMS_WITH_METRICS]. For each candidate, specify: negative exact or negative phrase, why it is irrelevant (wrong product, wrong use case, competitor brand, accessory, incompatible size), estimated wasted spend if visible, and risk of blocking relevant traffic. Group candidates by reason. Do not recommend negative keywords for terms with orders unless the economics clearly justify it; flag those for manual review. Return a copy-ready CSV with columns: term, match_type, reason, risk, action.",
+      "prompt_zh": "你是一名亚马逊广告专员。请从下面的搜索词列表中提出否定关键词候选。输入：[产品描述]、[目标关键词]、[带指标的搜索词]。对每个候选词说明：否定精准还是否定词组、为什么不相关（错产品、错场景、竞品品牌、配件、不兼容尺寸）、可见的浪费花费估算、误伤相关流量的风险。按原因分组。有订单的词不要直接否，除非经济性明显不成立；这类词标“人工复核”。输出一份可直接复制的 CSV，列为：搜索词、匹配方式、原因、风险、动作。",
+      "cautions": "否定词组可能误伤长尾相关词；有订单的词先人工复核；不要一次否定过多导致曝光骤降。",
+      "tags": [
+        "广告",
+        "否定关键词",
+        "自动广告"
+      ]
+    },
+    {
+      "id": "PR-05",
+      "slug": "competitor-listing-teardown",
+      "title": "竞品 Listing 拆解",
+      "category": "选品 / Listing",
+      "role": "选品开发 / 运营",
+      "when_to_use": "选品验证或准备差异化 Listing 时，系统拆解 1–3 个竞品。",
+      "prompt_en": "You are an Amazon product and listing analyst. Compare the competitor listings below. Input: [OUR_PRODUCT], [COMPETITOR_ASIN_1], [COMPETITOR_ASIN_2], [LISTING_TEXT_OR_NOTES], [PRICE_BAND]. Output: (1) positioning and target buyer, (2) key claims and proof, (3) gaps/weaknesses in reviews or listing, (4) pricing and variant structure, (5) differentiation opportunities we can credibly own, (6) claims we must NOT copy. Use only the provided data; mark unknowns. End with a one-page 'our angle' brief: headline, 3 selling points, proof needed, and compliance risks.",
+      "prompt_zh": "你是一名亚马逊产品与 Listing 分析师。请对比下面的竞品 Listing。输入：[我们的产品]、[竞品 ASIN 1]、[竞品 ASIN 2]、[Listing 文本或笔记]、[价格带]。输出：(1) 定位与目标买家；(2) 核心卖点与证明方式；(3) 评论或 Listing 中的缺口/弱点；(4) 价格与变体结构；(5) 我们能可信地占住的差异化机会；(6) 绝不能照抄的表述。只使用提供的数据，未知标出。最后给一页“我们的切入角度”：主标题、3 个卖点、需要的证明、合规风险。",
+      "cautions": "不要编造竞品销量或评论数据；不要复制竞品文案/商标；差异化必须能由产品事实支撑。",
+      "tags": [
+        "竞品",
+        "选品",
+        "Listing",
+        "差异化"
+      ]
+    },
+    {
+      "id": "PR-06",
+      "slug": "return-reason-analysis",
+      "title": "退货原因与利润影响分析",
+      "category": "客户体验 / 利润",
+      "role": "客服 / 财务",
+      "when_to_use": "退货率上升或准备改包装/Listing 时，先量化原因与利润影响。",
+      "prompt_en": "You are an Amazon returns and profitability analyst. Analyze the return data below. Input: [PRODUCT], [RETURN_REASON_COUNTS], [UNIT_PRICE], [UNIT_COST], [RETURN_LOSS_RATE], [RECOVERY_VALUE_IF_ANY]. Calculate: return rate, estimated return loss per unit sold, top 3 reasons, whether each reason is controllable by listing/images/packaging/product, and the estimated profit impact if the top reason is reduced by 25%. Show formulas and assumptions. If data is missing, list what to export. End with 3 actions ranked by effort and impact.",
+      "prompt_zh": "你是一名亚马逊退货与利润分析师。请分析下面的退货数据。输入：[产品]、[退货原因计数]、[单价]、[单件成本]、[退货损失率]、[可回收价值（如有）]。请计算：退货率、每售出一件的退货损失估算、前三大原因、每个原因是否可通过 Listing/图片/包装/产品改善，以及如果最大原因降低 25% 的利润影响估算。写出公式与假设。缺少数据时列出应导出的字段。最后按投入与影响排序给出 3 个动作。",
+      "cautions": "退货损失率需自行定义并在团队内统一；不要用单一样本推断全部；回收价值以实际报表为准。",
+      "tags": [
+        "退货",
+        "利润",
+        "VOC"
+      ]
+    },
+    {
+      "id": "PR-07",
+      "slug": "daily-team-brief",
+      "title": "团队晨会情报简报",
+      "category": "运营 / 管理",
+      "role": "运营主管",
+      "when_to_use": "每天早上把最新情报、库存/广告异常与今日动作压缩成 5 分钟晨会稿。",
+      "prompt_en": "You are an operations chief of staff for an Amazon team. Turn the inputs below into a 5-minute morning brief. Input: [TODAYS_ITEMS], [INVENTORY_ALERTS], [AD_ALERTS], [ACCOUNT_HEALTH_ALERTS], [TEAM_GOALS]. Output in Chinese: (1) 3 things that changed and why they matter, (2) 3 risks with owner suggestions, (3) 3 actions for today with deadlines, (4) one discussion question. Use only provided facts; separate fact from inference; do not invent numbers. Keep it under 450 Chinese characters for the spoken part, then add a source list.",
+      "prompt_zh": "你是一名亚马逊团队运营主管的幕僚。请把下面的输入整理成 5 分钟晨会简报。输入：[今日情报]、[库存预警]、[广告预警]、[账户健康预警]、[团队目标]。用中文输出：(1) 3 件变化及其影响；(2) 3 个风险与建议负责人；(3) 3 个今日动作与截止时间；(4) 1 个讨论问题。只使用给定事实，区分事实与推断，不编造数字。口播部分控制在 450 字内，之后附来源清单。",
+      "cautions": "不要让模板替代真实数据；涉及账号/合规的具体结论要回到官方页面核对。",
+      "tags": [
+        "晨会",
+        "日报",
+        "团队",
+        "运营"
+      ]
+    },
+    {
+      "id": "PR-08",
+      "slug": "review-reply-draft",
+      "title": "差评公开回复草稿",
+      "category": "客户体验",
+      "role": "客服",
+      "when_to_use": "需要公开回复差评时，先判断问题类型，再生成不争论、可执行的回复。",
+      "prompt_en": "You are an Amazon customer service lead. Draft a public reply to the negative review below. Input: [PRODUCT], [REVIEW_TEXT], [WHAT_WE_VERIFIED], [REMEDY_WE_CAN_OFFER]. Use four short sentences: acknowledge the issue, state the verified fact or cause, offer a concrete remedy, give the next step/contact path. Do not argue, do not blame the customer, do not promise compensation you cannot deliver, and do not make medical/safety claims. If key facts are missing, ask for them before drafting. Provide one English version and one Chinese translation.",
+      "prompt_zh": "你是一名亚马逊客服负责人。请为下面的差评起草公开回复。输入：[产品]、[评论原文]、[我们已核实的事实]、[可提供的补救]。用四句短句：确认问题、说明已核实的事实或原因、给出具体补救、给出下一步/联系路径。不要争论、不指责客户、不承诺无法兑现的补偿、不做医疗/安全功效承诺。关键事实缺失时先提问再起草。请给出一版英文和一版中文翻译。",
+      "cautions": "公开回复前确认事实；不要泄露订单号/个人信息；高风险类目先走内部合规审核。",
+      "tags": [
+        "差评",
+        "客服",
+        "回复",
+        "双语"
+      ]
+    },
+    {
+      "id": "PR-09",
+      "slug": "inventory-risk-memo",
+      "title": "库存风险备忘录",
+      "category": "库存",
+      "role": "仓库物流 / 老板",
+      "when_to_use": "补货前或大促前，把库存数据整理成一页风险备忘录。",
+      "prompt_en": "You are an Amazon inventory planner. Build a one-page risk memo from the data below. Input: [SKU_DATA: stock, inbound, daily_sales, lead_time, safety_days, target_cover, capacity_status, age_status]. For each SKU calculate stock days, total days, reorder point, suggested order date, suggested replenishment quantity, and stockout date. Flag: stockout risk, overstock/age risk, capacity restriction, target cover shorter than lead time. Add a +20% demand stress test. Do not invent missing values; list them. End with 3 prioritized actions and owners.",
+      "prompt_zh": "你是一名亚马逊库存计划员。请根据下面的数据写一页风险备忘录。输入：[SKU 数据：现货、在途、日均销量、交期、安全天数、目标覆盖、容量状态、库龄状态]。对每个 SKU 计算：现货可售天数、总可售天数、补货点、建议下单日、建议补货量、预计断货日。标出：断货风险、库存/库龄风险、容量限制、目标覆盖短于交期。加入销量 +20% 压力测试。不要编造缺失值，列出缺失项。最后给出 3 个按优先级排序的动作与负责人。",
+      "cautions": "容量/库龄具体阈值以 Seller Central 当前页面为准；计算器参数要按自己的业务修改。",
+      "tags": [
+        "库存",
+        "补货",
+        "风险",
+        "备忘录"
+      ]
+    },
+    {
+      "id": "PR-10",
+      "slug": "ai-workflow-spec",
+      "title": "AI 工作流规格卡",
+      "category": "AI 工作流",
+      "role": "运营主管 / 技术负责人",
+      "when_to_use": "准备把某个重复任务交给 AI 或自动化工具前，先写清规格与边界。",
+      "prompt_en": "You are an AI operations architect for an Amazon seller. Turn the task below into a workflow spec card. Input: [TASK], [DATA_SOURCES], [TOOLS_AVAILABLE], [WHO_APPROVES], [RISK_LEVEL]. Output: (1) goal and success metric, (2) trigger and frequency, (3) inputs and data freshness, (4) steps, (5) allowed actions vs forbidden actions, (6) human approval point, (7) audit log fields, (8) failure handling, (9) a 2-week pilot plan. Keep it concise and implementation-ready. Mark assumptions as [ASSUMPTION].",
+      "prompt_zh": "你是一名亚马逊卖家的 AI 运营架构师。请把下面的任务写成一张工作流规格卡。输入：[任务]、[数据来源]、[可用工具]、[审批人]、[风险级别]。输出：(1) 目标与成功指标；(2) 触发条件与频率；(3) 输入与数据新鲜度；(4) 步骤；(5) 允许动作与禁止动作；(6) 人工审批点；(7) 审计日志字段；(8) 失败处理；(9) 两周试点计划。保持简洁、可直接实施。假设标 [假设]。",
+      "cautions": "涉及调价、否词、合规申诉、账号安全的高风险动作必须人工审批；先做只读试点。",
+      "tags": [
+        "AI工作流",
+        "自动化",
+        "护栏",
+        "规格"
+      ]
+    }
+  ]
+}

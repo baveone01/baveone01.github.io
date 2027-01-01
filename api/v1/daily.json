@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "build_date": "2027-01-01",
+  "issues": [
+    {
+      "date": "2027-01-01",
+      "title": "新后台、AI 审核与 FBA 容量：先把三件事做对",
+      "subtitle": "2027 第一天 · 先把基础动作做对",
+      "lead": "新年第一天，别急着追新工具。先把后台 SOP、Listing 审核窗口与库存容量三件事对齐，再谈增长。",
+      "summary_30s": [
+        "Seller Central 新后台按工作空间重排，旧截图教程会失效，团队 SOP 需要重画。",
+        "品牌卖家对 AI 改 Listing 有 14 天审核窗口，缺字段的链接更容易被推荐修改。",
+        "FBA 容量 Monitor 可看优先产品豁免与高库龄限制，补货前先核对名单。"
+      ],
+      "actions": [
+        "用新后台工作空间重画一张团队入口图",
+        "检查 Review Listing Changes 是否有待审项",
+        "下载 Capacity Monitor 资格/限制文件，标出高库龄 SKU",
+        "用 Listing 体检器分别检查商品名 75 与亮点 125"
+      ],
+      "risks": [
+        "把 AI 推荐修改留到 14 天窗口最后一天才处理",
+        "只看到 FBA 可售库存就补货，忽略在途、交期与库龄",
+        "继续用旧菜单截图培训新人"
+      ],
+      "editor_note": "本周复盘问题：你的团队里，谁负责每周检查 AI 修改与容量限制？如果没有明确的人，今天就把责任写下来。",
+      "items": [
+        {
+          "id": "IT-001",
+          "slug": "new-seller-central-workspaces-sop",
+          "title": "2026 新 Seller Central：按工作空间重排，团队 SOP 要跟着改",
+          "summary": "Amazon 在 Accelerate 2026 发布十年来最大的一次 Seller Central 升级：按供应链、订单、营销、财务等工作空间组织，Seller Assistant 进入每个页面，并提供跨站点统一视图与可定制首页。",
+          "category": "平台规则",
+          "category_key": "rules",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-09-30",
+          "added_at": "2027-01-01",
+          "position": 1,
+          "label": "必读"
+        },
+        {
+          "id": "IT-002",
+          "slug": "ai-listing-change-14-day-review",
+          "title": "AI 修改 Listing 有 14 天审核窗口：品牌卖家本周就做这 3 件事",
+          "summary": "官方说明 Amazon 的 AI 系统会推荐修改标题、卖点与属性；品牌备案卖家可在 Review Listing Changes 中逐条接受、拒绝或修改，14 天内未处理可能自动生效。",
+          "category": "合规",
+          "category_key": "compliance",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-09-02",
+          "added_at": "2027-01-01",
+          "position": 2,
+          "label": "关注"
+        },
+        {
+          "id": "IT-003",
+          "slug": "fba-capacity-relief-excess-inventory",
+          "title": "FBA 容量新规：低库存/活动/新品可获豁免，高库龄可能被限仓",
+          "summary": "Capacity Monitor 新增两项能力：低库存、活动商品与新品可自动获得容量豁免；供货天数偏高的商品可能被临时限制发货。",
+          "category": "库存",
+          "category_key": "inventory",
+          "decision_score": 100,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-12-29",
+          "added_at": "2027-01-01",
+          "position": 3,
+          "label": "延伸"
+        },
+        {
+          "id": "IT-004",
+          "slug": "title-75-highlights-125-listing-check",
+          "title": "标题 75 + 亮点 125：Listing 体检从数总字数改成字段级",
+          "summary": "官方标题更新 FAQ 明确：商品名（Item name）75 字符、亮点（Item highlights）125 字符，共 200 字符；两者都是搜索输入，没有谁更优先。",
+          "category": "Listing",
+          "category_key": "listing",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-08-03",
+          "added_at": "2027-01-01",
+          "position": 4,
+          "label": "必读"
+        },
+        {
+          "id": "IT-005",
+          "slug": "seller-assistant-workflows-guardrails",
+          "title": "Seller Assistant 开始 24/7 跑工作流：自动执行前先设三道护栏",
+          "summary": "Amazon 给 Seller Assistant 增加持久记忆、持续运行的工作流与插件；工作流可监控条件并按规则执行，但官方强调需卖家设护栏、关键动作审批并保留审计记录。",
+          "category": "AI 工作流",
+          "category_key": "ai",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-09-23",
+          "added_at": "2027-01-01",
+          "position": 5,
+          "label": "关注"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "多渠道路径、非英语广告与退货回收：增长要从利润里找",
+      "subtitle": "2026 最后一天 · 把增长接回利润",
+      "lead": "平台在推多渠道与全球扩张，但真正决定你能不能赚到钱的，是广告效率、退货损失与合规成本。",
+      "summary_30s": [
+        "Seller Central 多渠道工具把 Amazon、eBay、Shopify、TikTok、Walmart 的订单与利润放进一个工作区。",
+        "非英语站点不能照搬美国站关键词：欧洲、日本、中东、墨西哥各有打法。",
+        "退货率只是入口，Returns & Recovery Insights 还要看不可售退货的回收价值。"
+      ],
+      "actions": [
+        "盘点所有销售渠道，判断是否值得接入统一工作区",
+        "选一个非英语站点，按官方指南列 10 个当地关键词",
+        "导出退货原因，找出重复出现的前三类问题",
+        "把认证周期写进下一个选品的四张卡"
+      ],
+      "risks": [
+        "多渠道接入后没人负责对账，数据越多越乱",
+        "把美国站广告词直接翻译到小语种站点",
+        "只看退货率，不看不可售退货的回收与处置"
+      ],
+      "editor_note": "本周复盘问题：如果把退货损失和合规成本算进去，你主推产品的真实利润还剩多少？",
+      "items": [
+        {
+          "id": "IT-006",
+          "slug": "seller-central-multichannel-selling",
+          "title": "多渠道路径：Seller Central 接入 eBay/Shopify/TikTok/Walmart",
+          "summary": "Amazon 在 Seller Central 推出多渠道销售工具，把 Amazon、eBay、Shopify、TikTok、Walmart 的订单、Listing 与利润放进一个工作区；美国站逐步开放，官方称不额外收费。",
+          "category": "平台规则",
+          "category_key": "rules",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-09-24",
+          "added_at": "2026-12-31",
+          "position": 1,
+          "label": "必读"
+        },
+        {
+          "id": "IT-008",
+          "slug": "non-english-marketplaces-ads-playbook",
+          "title": "非英语广告不是翻译题：欧洲/日本/中东/墨西哥四套起盘法",
+          "summary": "Amazon Ads 官方指南拆解了欧洲、日本、中东与墨西哥的搜索习惯：小语种先用自动加否定，日本测试书写体系与空格，中东阿拉伯语与英语并行，墨西哥可用品牌视频守品牌词。",
+          "category": "广告",
+          "category_key": "ads",
+          "decision_score": 89,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-12-17",
+          "added_at": "2026-12-31",
+          "position": 2,
+          "label": "关注"
+        },
+        {
+          "id": "IT-009",
+          "slug": "returns-recovery-insights-profit",
+          "title": "退货率只是入口：Returns & Recovery Insights 把回收价值拉回利润表",
+          "summary": "官方帮助索引显示，Returns and Recovery Insights 同时监控 FBA 与自发货的退货表现、主要退货原因，以及不可售退货的回收价值与建议。",
+          "category": "客户体验",
+          "category_key": "cx",
+          "decision_score": 79,
+          "source_level_norm": "官方索引摘要",
+          "published_at": "2026-12-31",
+          "added_at": "2026-12-31",
+          "position": 3,
+          "label": "延伸"
+        },
+        {
+          "id": "IT-010",
+          "slug": "ai-listing-tools-boundaries",
+          "title": "AI 写 Listing 的边界：只建新品、黄色字段必须复核",
+          "summary": "Amazon 官方版主提醒：AI Listing 工具用于创建新商品，不能直接更新存量 ASIN；AI 生成字段会黄色高亮，绝对化用语、医疗功效、商标与错误规格都可能混入。",
+          "category": "Listing",
+          "category_key": "listing",
+          "decision_score": 90,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-03-17",
+          "added_at": "2026-12-31",
+          "position": 4,
+          "label": "必读"
+        },
+        {
+          "id": "IT-007",
+          "slug": "global-compliance-one-test-multi-country",
+          "title": "一次测试多国认证：跨境合规从上市后补救转向上市前设计",
+          "summary": "Amazon 全球扩张工具把统一扩张视图、一次测试多国认证、GWD 多国仓储与端到端物流可视化放在一起；合规能力先从玩具类目开始，再扩到电子与母婴等。",
+          "category": "合规",
+          "category_key": "compliance",
+          "decision_score": 80,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-09-24",
+          "added_at": "2026-12-31",
+          "position": 5,
+          "label": "关注"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "库存三张表、商机探测器与工具 Agent 化：把问题定义清楚",
+      "subtitle": "2026-12-29 · 先定义问题，再选工具",
+      "lead": "库存、选品与工具选择看起来是三件事，本质都是同一个问题：你有没有把决策拆成可验证的输入。",
+      "summary_30s": [
+        "库存预警要同时看可售天数、容量与库龄，单看现货一定会误判。",
+        "Product Opportunity Explorer 把未满足需求与总需求放在一起，但官方说明只提供参考。",
+        "Jungle Scout、SellerSprite 等工具都在往 Agent、MCP 与持续监控走。"
+      ],
+      "actions": [
+        "填一张 SKU 库存表：现货、在途、日均销量、交期、安全天数",
+        "用库存计算器算补货点与建议下单日",
+        "挑 3 个细分需求，用商机探测器与四张卡验证",
+        "把“最想被提醒的 3 件事”写下来，再比较工具"
+      ],
+      "risks": [
+        "把工具估算销量当作财务实收",
+        "目标覆盖天数低于交期，导致到货即缺货",
+        "把“官方工具有机会”直接当成“我能做”"
+      ],
+      "editor_note": "本周复盘问题：你正在用的工具里，有几个能说清楚数据口径与更新频率？",
+      "items": [
+        {
+          "id": "IT-011",
+          "slug": "inventory-three-tables-stockdays-capacity-age",
+          "title": "库存预警三张表：可售天数、容量、库龄",
+          "summary": "FBA 容量限制按存储类型与月度周期管理，Capacity Monitor 提供当前与未来容量；补货不能只看现货，要把在途、交期、安全天数与库龄放在一起。",
+          "category": "库存",
+          "category_key": "inventory",
+          "decision_score": 84,
+          "source_level_norm": "官方索引摘要",
+          "published_at": "2026-12-21",
+          "added_at": "2026-12-30",
+          "position": 1,
+          "label": "必读"
+        },
+        {
+          "id": "IT-012",
+          "slug": "product-opportunity-explorer-unmet-demand",
+          "title": "Product Opportunity Explorer：先看未满足需求，再看竞争",
+          "summary": "官方商机探测器对专业卖家免费开放，用第一方数据展示未满足需求与总市场需求；官方同时说明它只提供参考，不保证结果。",
+          "category": "选品",
+          "category_key": "sourcing",
+          "decision_score": 79,
+          "source_level_norm": "官方索引摘要",
+          "published_at": "2026-12-31",
+          "added_at": "2026-12-30",
+          "position": 2,
+          "label": "关注"
+        },
+        {
+          "id": "IT-016",
+          "slug": "tools-agentic-mcp-shift",
+          "title": "工具正在 Agent 化：从看板到 AI 队友 + MCP",
+          "summary": "Jungle Scout 官网推出 Agents、MCP、Cobalt、Catalyst 等产品线，强调让 AI 持续观察目录、竞品与类目并提示问题；服务商自述，未独立实测。",
+          "category": "工具生态",
+          "category_key": "tools",
+          "decision_score": 67,
+          "source_level_norm": "服务商自述",
+          "published_at": "2026-12-31",
+          "added_at": "2026-12-30",
+          "position": 3,
+          "label": "延伸"
+        },
+        {
+          "id": "IT-019",
+          "slug": "ai-canvas-scenario-simulation",
+          "title": "AI 助手进入情景模拟：补货、定价、促销先跑“如果”再拍板",
+          "summary": "Amazon 在 Seller Central 推出 canvas 体验，把 AI 对话与动态可视化结合，可用来分析销售、优化促销、模拟补货与新品上线；官方称美国站与英国站先行，不额外收费。",
+          "category": "AI 工作流",
+          "category_key": "ai",
+          "decision_score": 80,
+          "source_level_norm": "官方直连",
+          "published_at": "2026-03-03",
+          "added_at": "2026-12-29",
+          "position": 4,
+          "label": "必读"
+        },
+        {
+          "id": "IT-014",
+          "slug": "ppc-150-demands-acos-high",
+          "title": "广告 150 条需求里，最高频的是“ACOS 超了怎么办”",
+          "summary": "需求库中广告与投放 150 条，典型问题包括新品 ACOS 超 100、预算断流、广告结构混乱、竞品广告位被长期占据。",
+          "category": "广告",
+          "category_key": "ads",
+          "decision_score": 69,
+          "source_level_norm": "用户原声",
+          "published_at": "2026-12-27",
+          "added_at": "2026-12-29",
+          "position": 5,
+          "label": "关注"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "site_version": "1.0.0",
+  "site_name": "baveone01 · 亚马逊经营情报站",
+  "site_origin": "https://amz.snapvil.com",
+  "build_date": "2027-01-01",
+  "built_at": "2027-01-01T04:55:45+00:00",
+  "counts": {
+    "items": 60,
+    "daily_issues": 3,
+    "playbooks": 12,
+    "prompts": 10,
+    "tools": 99,
+    "inspirations": 1200,
+    "glossary": 20,
+    "sources": 31
+  },
+  "categories": [
+    {
+      "key": "rules",
+      "label": "平台规则",
+      "count": 4
+    },
+    {
+      "key": "listing",
+      "label": "Listing",
+      "count": 6
+    },
+    {
+      "key": "ads",
+      "label": "广告",
+      "count": 7
+    },
+    {
+      "key": "inventory",
+      "label": "库存",
+      "count": 6
+    },
+    {
+      "key": "sourcing",
+      "label": "选品",
+      "count": 5
+    },
+    {
+      "key": "profit",
+      "label": "利润",
+      "count": 4
+    },
+    {
+      "key": "compliance",
+      "label": "合规",
+      "count": 7
+    },
+    {
+      "key": "cx",
+      "label": "客户体验",
+      "count": 4
+    },
+    {
+      "key": "ai",
+      "label": "AI 工作流",
+      "count": 5
+    },
+    {
+      "key": "tools",
+      "label": "工具生态",
+      "count": 7
+    },
+    {
+      "key": "community",
+      "label": "社区洞察",
+      "count": 5
+    }
+  ],
+  "source_levels": [
+    {
+      "norm": "官方直连",
+      "reliability": 35,
+      "weight": 4,
+      "note": "已读官方页面正文",
+      "count": 11
+    },
+    {
+      "norm": "官方索引摘要",
+      "reliability": 30,
+      "weight": 4,
+      "note": "官方页存在，经索引/摘要核对，未直读全文",
+      "count": 12
+    },
+    {
+      "norm": "服务商自述",
+      "reliability": 22,
+      "weight": 2,
+      "note": "官网自述，未独立实测",
+      "count": 3
+    },
+    {
+      "norm": "项目仓库快照",
+      "reliability": 22,
+      "weight": 2,
+      "note": "仓库 README 快照，未独立实测",
+      "count": 0
+    },
+    {
+      "norm": "用户原声",
+      "reliability": 20,
+      "weight": 2,
+      "note": "社区原声，不代表平台规则",
+      "count": 2
+    },
+    {
+      "norm": "站内观察",
+      "reliability": 20,
+      "weight": 2,
+      "note": "对标站直接观察，仅借鉴结构",
+      "count": 1
+    },
+    {
+      "norm": "媒体转述",
+      "reliability": 15,
+      "weight": 1,
+      "note": "第三方转述，需回溯一手源",
+      "count": 2
+    },
+    {
+      "norm": "待核实线索",
+      "reliability": 10,
+      "weight": 0,
+      "note": "尚未核实的线索",
+      "count": 0
+    }
+  ],
+  "scoring": {
+    "formula": "decision_score = source_reliability + actionability + impact + recency",
+    "actionability": {
+      "action": 30,
+      "direction": 20,
+      "info": 10
+    },
+    "impact": {
+      "all": 20,
+      "role": 14,
+      "single": 8
+    },
+    "recency": {
+      "within_7_days": 15,
+      "within_30_days": 10,
+      "older": 5
+    },
+    "editor_boost": [
+      0,
+      20,
+      40
+    ],
+    "note": "时效性相对构建日计算；编辑加权只影响热度，不影响决策分。"
+  },
+  "heat": {
+    "formula": "floor(decision_score * 10 + source_weight * 120 + editor_boost + 0.5)",
+    "scale": "0–1600 左右的站内相对热度",
+    "note": "站内热度，不是 Amazon 搜索指数或真实流量；无历史基线时变化显示“—”。"
+  },
+  "layers": [
+    {
+      "layer": "A",
+      "label": "社区需求与经验",
+      "count": 1000
+    },
+    {
+      "layer": "B",
+      "label": "开源项目",
+      "count": 89
+    },
+    {
+      "layer": "C",
+      "label": "本轮新增多源信号",
+      "count": 111
+    }
+  ],
+  "risk_words": {
+    "note": "站内经验清单（非官方禁词表）。仅用于发布前初筛；是否违规以 Amazon 当前类目政策与官方审核为准。",
+    "words": [
+      {
+        "word": "best",
+        "category": "绝对化",
+        "reason": "绝对化排名/最优承诺，易被判定为夸大宣传"
+      },
+      {
+        "word": "guaranteed",
+        "category": "效果承诺",
+        "reason": "保证效果，属于高风险承诺"
+      },
+      {
+        "word": "#1",
+        "category": "排名承诺",
+        "reason": "排名第一类承诺，难以证明"
+      },
+      {
+        "word": "no.1",
+        "category": "排名承诺",
+        "reason": "排名第一类承诺，难以证明"
+      },
+      {
+        "word": "100%",
+        "category": "绝对化",
+        "reason": "绝对化比例，需有可核验依据"
+      },
+      {
+        "word": "top rated",
+        "category": "排名承诺",
+        "reason": "排名/评价承诺"
+      },
+      {
+        "word": "world's best",
+        "category": "绝对化",
+        "reason": "全球最佳类绝对化表述"
+      },
+      {
+        "word": "cure",
+        "category": "医疗功效",
+        "reason": "治疗/治愈类医疗功效"
+      },
+      {
+        "word": "treat",
+        "category": "医疗功效",
+        "reason": "治疗类医疗功效"
+      },
+      {
+        "word": "fda approved",
+        "category": "监管背书",
+        "reason": "未经授权的监管背书"
+      },
+      {
+        "word": "clinically proven",
+        "category": "医疗功效",
+        "reason": "临床证明类功效，需严格证据"
+      },
+      {
+        "word": "anti-bacterial",
+        "category": "功效宣称",
+        "reason": "抗菌类宣称在部分类目需审批或证据"
+      },
+      {
+        "word": "eco-friendly",
+        "category": "环保宣称",
+        "reason": "环保/可持续宣称需可验证依据"
+      },
+      {
+        "word": "free shipping",
+        "category": "促销承诺",
+        "reason": "运费承诺可能不准确或受条件限制"
+      },
+      {
+        "word": "最好",
+        "category": "绝对化",
+        "reason": "绝对化最优表述"
+      },
+      {
+        "word": "第一",
+        "category": "排名承诺",
+        "reason": "排名第一类承诺"
+      },
+      {
+        "word": "顶级",
+        "category": "绝对化",
+        "reason": "绝对化等级表述"
+      },
+      {
+        "word": "国家级",
+        "category": "监管背书",
+        "reason": "国家级背书，需授权与证据"
+      },
+      {
+        "word": "绝对",
+        "category": "绝对化",
+        "reason": "绝对化表述"
+      },
+      {
+        "word": "保证",
+        "category": "效果承诺",
+        "reason": "保证效果，属于高风险承诺"
+      },
+      {
+        "word": "100%有效",
+        "category": "效果承诺",
+        "reason": "绝对化效果承诺"
+      },
+      {
+        "word": "治疗",
+        "category": "医疗功效",
+        "reason": "医疗功效表述"
+      },
+      {
+        "word": "根治",
+        "category": "医疗功效",
+        "reason": "医疗功效表述"
+      },
+      {
+        "word": "抗癌",
+        "category": "医疗功效",
+        "reason": "医疗功效表述"
+      },
+      {
+        "word": "无副作用",
+        "category": "医疗功效",
+        "reason": "医疗功效/安全性承诺"
+      },
+      {
+        "word": "最低价",
+        "category": "价格承诺",
+        "reason": "价格承诺，难以长期保证"
+      }
+    ]
+  }
+}
