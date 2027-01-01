@@ -133,7 +133,7 @@ function render() {
   }
   const q = normalizeSearch(state.query);
   if (!q) {
-    els.results.innerHTML = `<div class="search-empty"><p>搜情报、实战手册、Prompt 或工具。支持同义词，例如 <b>ACOS</b> 也会找“广告销售成本比”。</p><div class="search-suggests">${SUGGESTIONS.map((s) => `<button type="button" class="chip" data-search-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+    els.results.innerHTML = `<div class="search-empty"><p>搜情报、实战教程、Prompt 或工具。支持同义词，例如 <b>ACOS</b> 也会找“广告销售成本比”。</p><div class="search-suggests">${SUGGESTIONS.map((s) => `<button type="button" class="chip" data-search-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
     els.foot.innerHTML = '<span>多词用空格分隔，全部命中才显示</span>';
     return;
   }

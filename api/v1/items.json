@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "build_date": "2027-01-01",
-  "total": 24,
+  "total": 30,
   "items": [
     {
       "id": "IT-003",
@@ -292,6 +292,366 @@
         "published_at": "2026-09-23",
         "accessed_at": "2027-01-01",
         "note": "About Amazon 官方新闻页正文已读。"
+      }
+    },
+    {
+      "id": "IT-027",
+      "slug": "ai-ads-eight-layer-drilldown",
+      "title": "广告搜索词报告别只看 ACOS：用八层下钻找到该砍的词",
+      "summary": "yx-amazon-ads-drilldown 读取搜索词、广告位、推广商品报表，从利润构成、广告费占比、广告位、广告组、关键词、搜索词一路下钻，输出本地 HTML 看板与加减词建议。",
+      "why": "ACOS 只告诉你结果，不能告诉你是位置、关键词还是转化的问题；把利润和广告位放在同一张图里，才知道下一步调竞价还是调 Listing。",
+      "detail": [
+        "yx-amazon-ads-drilldown 的输入是广告后台导出的搜索词报告、广告位报告和推广商品报告，不需要 API 或服务器。它按利润构成、广告费占比、活动对比、广告位、广告组、关键词、搜索词、结论八层展开，输出本地 HTML 看板，并把搜索词分成低效无单、很亏、略亏、有效、数据不够等篮子。",
+        "看板里的“该砍/该加”只是基于当前报告与毛利假设的建议，不是自动投放指令。先核对报告日期范围、币种、毛利口径与归因窗口，再挑少量词做对照实验；不要因为一个词某天没单就立刻关掉，也不要让工具直接改竞价。"
+      ],
+      "actions": [
+        "下载最近 14 天搜索词/广告位/推广商品报告",
+        "先跑只读分析，核对毛利与费用口径",
+        "只挑 3 个低效词和 2 个有效词做本周实验"
+      ],
+      "category": "广告",
+      "category_key": "ads",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-ADS-DRILLDOWN",
+      "source_insp_id": "INS-1045",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "action",
+      "impact": "role",
+      "editor_boost": 40,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 81,
+      "heat_score": 1090,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 5,
+      "tags": [
+        "AI",
+        "广告",
+        "搜索词",
+        "开源Skill"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "广告运营",
+        "运营",
+        "老板/单干卖家"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-ADS-DRILLDOWN",
+        "name": "Yuxin7z/yx-amazon-ads-drilldown · 广告八层下钻 Skill",
+        "url": "https://github.com/Yuxin7z/yx-amazon-ads-drilldown",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+      }
+    },
+    {
+      "id": "IT-030",
+      "slug": "amazon-agent-skills-start-with-three",
+      "title": "52 个免费 Agent Skills：先挑 3 个流程试点，别一次装满",
+      "summary": "nexscope-ai/Amazon-Skills 提供 52 个纯 Markdown 的亚马逊 Seller Agent Skills，覆盖关键词、竞品、Listing 审计、FBA 计算与 PPC；MIT 许可，可改装。",
+      "why": "技能合集越多越容易“装完就忘”；真正有价值的是把一条高频流程（例如每周搜索词复盘）固定成输入、检查点和输出。",
+      "detail": [
+        "nexscope-ai/Amazon-Skills 用纯 Markdown 写了 52 个亚马逊卖家 Agent Skills，覆盖关键词研究、竞品分析、Listing 审计、FBA 费用计算和 PPC 活动搭建，采用 MIT 许可；同类还有中文增强版 dsh-amazon-skills，把技能做成斜杠命令并附数据工具。",
+        "技能装得多不等于用得好。建议只选一个高频流程试点，例如“每周一把搜索词报告整理成可审阅的否词清单”，把输入文件、输出格式、人工复核点和禁止动作写清楚。Agent 不应直接改后台；连续跑两周后，用节省时间和错误率决定是否保留。"
+      ],
+      "actions": [
+        "从关键词研究、Listing 审计、PPC 三个方向选 1 个试点",
+        "写清输入文件与人工复核点，不让 Agent 直接改后台",
+        "连续跑 2 周，记录节省时间与错误率"
+      ],
+      "category": "AI 工作流",
+      "category_key": "ai",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-AMZ-SKILLS",
+      "source_insp_id": "INS-1009",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "direction",
+      "impact": "all",
+      "editor_boost": 20,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 77,
+      "heat_score": 1030,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 4,
+      "tags": [
+        "AI",
+        "Agent Skills",
+        "开源",
+        "工作流"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "运营",
+        "技术负责人",
+        "老板/单干卖家"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-AMZ-SKILLS",
+        "name": "nexscope-ai/Amazon-Skills · 52 个免费 Agent Skills",
+        "url": "https://github.com/nexscope-ai/Amazon-Skills",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+      }
+    },
+    {
+      "id": "IT-025",
+      "slug": "ai-listing-doctor-four-layer-check",
+      "title": "开源 Listing 体检：先诊断再改写，别让 AI 直接动链接",
+      "summary": "buluslan/amazon-listing-doctor 把 Listing 拆成 CDQ 内容质量、A9 收录、COSMO 意图覆盖与 AI 购物可发现性四层检查，输出问题清单而不直接改写。",
+      "why": "AI 改写 Listing 的风险在于改错字段；先做只读体检、把问题分给标题/五点/图片，再决定改哪一处，比一键重写更可控。",
+      "detail": [
+        "Listing Doctor 的公开说明把体检拆成四个底座：CDQ 内容质量、A9 搜索收录、COSMO 意图覆盖，以及面向 Alexa for Shopping / Rufus 的 AI 购物可发现性；另外带标题词组分诊与合规检查。它强调只诊断不改写，适合上架前或流量下滑时做一次只读检查。",
+        "使用时先把一份 Listing 的标题、五点、描述、图片与后台字段整理成输入，要求它输出问题清单和证据，而不是直接给新文案。报告里最值得先看的是“哪些词该留、该挪、该删”和合规风险项；任何改写都要回到 Seller Central 字段规则人工复核，不能把开源 Skill 当成官方审核。"
+      ],
+      "actions": [
+        "用一份已上架 Listing 跑只读体检，保存报告",
+        "把问题按标题/五点/图片/合规分四类，先改最影响转化的 1 项",
+        "改写后人工复核字段长度与禁用词，再提交"
+      ],
+      "category": "AI 工作流",
+      "category_key": "ai",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-LISTING-DOCTOR",
+      "source_insp_id": "INS-1042",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "direction",
+      "impact": "role",
+      "editor_boost": 40,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 71,
+      "heat_score": 990,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 4,
+      "tags": [
+        "AI",
+        "Listing",
+        "开源Skill",
+        "体检"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "运营",
+        "Listing 负责人",
+        "技术负责人"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-LISTING-DOCTOR",
+        "name": "buluslan/amazon-listing-doctor · Listing 体检打分 Skill",
+        "url": "https://github.com/buluslan/amazon-listing-doctor",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+      }
+    },
+    {
+      "id": "IT-026",
+      "slug": "ai-voc-review-four-dimension-tags",
+      "title": "评论 CSV 用 AI 做四维打标：把差评变成可回查的证据",
+      "summary": "easy-amazon-voc 支持上传评论 CSV，先按人群场景、功能价值、保障价值、体验价值生成标签，再逐条打标与判断情感，输出可下载 CSV 和用户画像。",
+      "why": "VOC 不是把差评总结成几句套话；能回到具体评论、按维度计数，才知道是产品问题、物流问题还是预期管理问题。",
+      "detail": [
+        "easy-amazon-voc 的流程是“评论 CSV → 四维标签 → 逐条情感与标签 → 画像与词频”。四个维度分别覆盖人群与场景、功能价值、保障价值、体验价值，输出可下载的带标签 CSV 和 Markdown 画像。它支持中英文，适合先把散乱评论变成可统计、可回查的表格。",
+        "真正落地时，建议先抽 50 条评论试标，检查同一句评论是否被重复打标、痛点与期望是否分开。涉及买家昵称、订单号或地址的字段要先删除；AI 标签只作为线索，最终要回到原评论核对。若用浏览器插件抓评论，也要确认目标站点条款与抓取范围。"
+      ],
+      "actions": [
+        "先导出近 90 天评论 CSV，去掉个人信息",
+        "按四维模型试标 50 条，检查标签是否互斥",
+        "把高频痛点各配一条可验证的改进动作"
+      ],
+      "category": "客户体验",
+      "category_key": "cx",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-EASY-VOC",
+      "source_insp_id": "INS-1044",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "direction",
+      "impact": "role",
+      "editor_boost": 20,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 71,
+      "heat_score": 970,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 4,
+      "tags": [
+        "AI",
+        "VOC",
+        "评论分析",
+        "开源"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "运营",
+        "产品开发",
+        "客户体验"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-EASY-VOC",
+        "name": "liangdabiao/easy-amazon-voc · 评论 AI 多维分析",
+        "url": "https://github.com/liangdabiao/easy-amazon-voc",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+      }
+    },
+    {
+      "id": "IT-028",
+      "slug": "keepa-mcp-readonly-product-research",
+      "title": "Keepa 接进 MCP：先做只读查价，再谈自动选品",
+      "summary": "cosjef/keepa_MCP 把 Keepa 的价格历史、销售速度、库存周转与竞品数据做成 MCP 工具，让 Claude 等客户端用自然语言查询；需要自备 Keepa API Key。",
+      "why": "AI 选品最容易变成拍脑袋；把历史价格和销售速度作为只读工具接进来，先让模型回答“这个品过去怎么波动”，再决定要不要人工深挖。",
+      "detail": [
+        "Keepa MCP 把商品查询、批量 ASIN、历史价格、销售速度、库存周转和竞品分析封装成 MCP 工具，Claude 等支持 MCP 的客户端可以通过自然语言调用。它需要自备 Keepa API Key，数据仍来自 Keepa，不是亚马逊后台的实时订单数据。",
+        "更稳的用法是把权限限定在只读查询：先让模型查 5 个候选 ASIN 的 12 个月价格与排名，输出带日期的表格，再人工回到 Keepa 图表核对。不要把 API Key 写进提示词或公开仓库；涉及自动改价、下单或广告调整的能力，先在测试店铺做小范围验证。"
+      ],
+      "actions": [
+        "明确只读范围：价格、BSR、评论数，不开放下单",
+        "选 5 个候选 ASIN 查 12 个月价格与排名",
+        "把 AI 结论标注为假设，回 Keepa 图表人工核对"
+      ],
+      "category": "工具生态",
+      "category_key": "tools",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-KEEPA-MCP",
+      "source_insp_id": "INS-1020",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "direction",
+      "impact": "role",
+      "editor_boost": 20,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 71,
+      "heat_score": 970,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 4,
+      "tags": [
+        "AI",
+        "MCP",
+        "Keepa",
+        "选品"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "选品",
+        "运营",
+        "技术负责人"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-KEEPA-MCP",
+        "name": "cosjef/keepa_MCP · Keepa MCP 服务",
+        "url": "https://github.com/cosjef/keepa_MCP",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+      }
+    },
+    {
+      "id": "IT-029",
+      "slug": "open-source-fba-research-engine",
+      "title": "开源 FBA 选品引擎：先自托管跑一遍，再决定要不要付费工具",
+      "summary": "Umair706/amazon-omniscient 定位 Helium 10 / Jungle Scout 的开源自托管替代，包含细分市场分析、竞品情报、BSR 历史、利润计算与牛/基准/熊三种 52 周预测。",
+      "why": "选品工具的核心不是界面，而是数据口径与假设；开源引擎能让你看见利润与预测怎么算，但也要先核对许可证、抓取合规与数据延迟。",
+      "detail": [
+        "amazon-omniscient 的公开描述包括细分市场分析、竞品情报、供应商寻源、利润与销量估算、BSR 历史跟踪、AI 评论分析，以及牛/基准/熊三种情景的 52 周财务预测。它想解决的是自托管选品研究，而不是开箱即用的 SaaS 看板。",
+        "部署前先读许可证与数据来源，确认抓取方式符合目标站点条款；预测模型的输入假设比输出数字更重要，至少检查售价、FBA 费、退货率、广告费与汇率五项。任何“潜力品”结论都只能当候选，最终用供应商报价与小批量测试验证。"
+      ],
+      "actions": [
+        "先读 README 的许可与数据来源，不急着部署",
+        "选 1 个细分市场跑基准情景，检查假设是否合理",
+        "用官方或付费工具抽样复核 5 个 ASIN 的 BSR 与价格"
+      ],
+      "category": "选品",
+      "category_key": "sourcing",
+      "item_type": "开源项目",
+      "source_id": "SRC-GH-OMNISCIENT",
+      "source_insp_id": "INS-1051",
+      "published_at": "2026-12-30",
+      "added_at": "2027-01-01",
+      "actionability": "direction",
+      "impact": "role",
+      "editor_boost": 20,
+      "source_level_norm": "项目仓库快照",
+      "decision_score": 71,
+      "heat_score": 970,
+      "heat_prev": null,
+      "heat_change": null,
+      "read_minutes": 5,
+      "tags": [
+        "AI",
+        "选品",
+        "FBA",
+        "开源"
+      ],
+      "sites": [
+        "全球",
+        "美国"
+      ],
+      "roles": [
+        "选品",
+        "老板/单干卖家",
+        "技术负责人"
+      ],
+      "is_featured": 0,
+      "status": "published",
+      "source": {
+        "id": "SRC-GH-OMNISCIENT",
+        "name": "Umair706/amazon-omniscient · 开源 FBA 选品研究引擎",
+        "url": "https://github.com/Umair706/amazon-omniscient",
+        "level_raw": "🟣 项目仓库快照",
+        "level_norm": "项目仓库快照",
+        "weight": 2,
+        "published_at": "2026-12-30",
+        "accessed_at": "2027-01-01",
+        "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
       }
     },
     {

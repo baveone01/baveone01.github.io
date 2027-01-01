@@ -3,7 +3,7 @@
 <channel>
 <title>盐焗鸡炒饭 · 亚马逊经营情报站</title>
 <link>https://amz.snapvil.com/</link>
-<description>面向亚马逊卖家的经营情报：官方更新、社区痛点、工具与实战手册。</description>
+<description>面向亚马逊卖家的经营情报：官方更新、社区痛点、工具与实战教程。</description>
 <language>zh-CN</language>
 <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
 <atom:link href="https://amz.snapvil.com/feed.xml" rel="self" type="application/rss+xml" />
@@ -51,6 +51,60 @@
 <description>Amazon 给 Seller Assistant 增加持久记忆、持续运行的工作流与插件；工作流可监控条件并按规则执行，但官方强调需卖家设护栏、关键动作审批并保留审计记录。</description>
 <source url="https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-plugin-amazon-quick-claude">Amazon Gives Sellers an Even Smarter Seller Assistant and a New Plugin for Amazon Quick and Anthropic&#x27;s Claude</source>
 <category>AI 工作流</category>
+</item>
+<item>
+<title>广告搜索词报告别只看 ACOS：用八层下钻找到该砍的词</title>
+<link>https://amz.snapvil.com/item/ai-ads-eight-layer-drilldown</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/ai-ads-eight-layer-drilldown</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>yx-amazon-ads-drilldown 读取搜索词、广告位、推广商品报表，从利润构成、广告费占比、广告位、广告组、关键词、搜索词一路下钻，输出本地 HTML 看板与加减词建议。</description>
+<source url="https://github.com/Yuxin7z/yx-amazon-ads-drilldown">Yuxin7z/yx-amazon-ads-drilldown · 广告八层下钻 Skill</source>
+<category>广告</category>
+</item>
+<item>
+<title>52 个免费 Agent Skills：先挑 3 个流程试点，别一次装满</title>
+<link>https://amz.snapvil.com/item/amazon-agent-skills-start-with-three</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/amazon-agent-skills-start-with-three</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>nexscope-ai/Amazon-Skills 提供 52 个纯 Markdown 的亚马逊 Seller Agent Skills，覆盖关键词、竞品、Listing 审计、FBA 计算与 PPC；MIT 许可，可改装。</description>
+<source url="https://github.com/nexscope-ai/Amazon-Skills">nexscope-ai/Amazon-Skills · 52 个免费 Agent Skills</source>
+<category>AI 工作流</category>
+</item>
+<item>
+<title>开源 Listing 体检：先诊断再改写，别让 AI 直接动链接</title>
+<link>https://amz.snapvil.com/item/ai-listing-doctor-four-layer-check</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/ai-listing-doctor-four-layer-check</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>buluslan/amazon-listing-doctor 把 Listing 拆成 CDQ 内容质量、A9 收录、COSMO 意图覆盖与 AI 购物可发现性四层检查，输出问题清单而不直接改写。</description>
+<source url="https://github.com/buluslan/amazon-listing-doctor">buluslan/amazon-listing-doctor · Listing 体检打分 Skill</source>
+<category>AI 工作流</category>
+</item>
+<item>
+<title>评论 CSV 用 AI 做四维打标：把差评变成可回查的证据</title>
+<link>https://amz.snapvil.com/item/ai-voc-review-four-dimension-tags</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/ai-voc-review-four-dimension-tags</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>easy-amazon-voc 支持上传评论 CSV，先按人群场景、功能价值、保障价值、体验价值生成标签，再逐条打标与判断情感，输出可下载 CSV 和用户画像。</description>
+<source url="https://github.com/liangdabiao/easy-amazon-voc">liangdabiao/easy-amazon-voc · 评论 AI 多维分析</source>
+<category>客户体验</category>
+</item>
+<item>
+<title>Keepa 接进 MCP：先做只读查价，再谈自动选品</title>
+<link>https://amz.snapvil.com/item/keepa-mcp-readonly-product-research</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/keepa-mcp-readonly-product-research</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>cosjef/keepa_MCP 把 Keepa 的价格历史、销售速度、库存周转与竞品数据做成 MCP 工具，让 Claude 等客户端用自然语言查询；需要自备 Keepa API Key。</description>
+<source url="https://github.com/cosjef/keepa_MCP">cosjef/keepa_MCP · Keepa MCP 服务</source>
+<category>工具生态</category>
+</item>
+<item>
+<title>开源 FBA 选品引擎：先自托管跑一遍，再决定要不要付费工具</title>
+<link>https://amz.snapvil.com/item/open-source-fba-research-engine</link>
+<guid isPermaLink="true">https://amz.snapvil.com/item/open-source-fba-research-engine</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>Umair706/amazon-omniscient 定位 Helium 10 / Jungle Scout 的开源自托管替代，包含细分市场分析、竞品情报、BSR 历史、利润计算与牛/基准/熊三种 52 周预测。</description>
+<source url="https://github.com/Umair706/amazon-omniscient">Umair706/amazon-omniscient · 开源 FBA 选品研究引擎</source>
+<category>选品</category>
 </item>
 <item>
 <title>多渠道路径：Seller Central 接入 eBay/Shopify/TikTok/Walmart</title>
@@ -168,60 +222,6 @@
 <description>SellerSprite 官网把类目洞察、反向 ASIN、评论分析、监控预警、API 与 MCP 并列展示；数据与用户规模为服务商自述，未独立实测。</description>
 <source url="https://www.sellersprite.com/en/">SellerSprite 官网</source>
 <category>工具生态</category>
-</item>
-<item>
-<title>Helium 10 Listing Builder：关键词→文案→同步的闭环长什么样</title>
-<link>https://amz.snapvil.com/item/helium10-listing-builder-loop</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/helium10-listing-builder-loop</guid>
-<pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-<description>Helium 10 官网显示，Listing Builder 把关键词建议、AI 文案、竞品 ASIN 导入、后台字段与同步 Seller Central 放在同一条流程里；功能为服务商自述，未独立实测。</description>
-<source url="https://www.helium10.com/tools/listing-optimization/listing-builder/">Helium 10 · Listing Builder</source>
-<category>工具生态</category>
-</item>
-<item>
-<title>AIHOT 给我们的启发：聚合站的价值在筛选与解释，不是搬运</title>
-<link>https://amz.snapvil.com/item/aihot-lesson-curation-not-copy</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/aihot-lesson-curation-not-copy</guid>
-<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-<description>AIHOT 用“热点榜 + 今日精选 + 按日时间线 + 资源入口”组织信息；每条内容有来源、要点与引用，用户可以在很短时间内扫完重点。</description>
-<source url="https://aihot.news/">AIHOT · 首页</source>
-<category>社区洞察</category>
-</item>
-<item>
-<title>Amazon Ads Academy：约 7 小时初阶路径，适合做广告新人训练营</title>
-<link>https://amz.snapvil.com/item/amazon-ads-academy-beginner-path</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/amazon-ads-academy-beginner-path</guid>
-<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-<description>Amazon Ads Academy 的初阶学习路径覆盖广告基本逻辑、自动/手动投放、否定投放、竞价与广告位，官方索引显示总时长约 6 小时 56 分钟。</description>
-<source url="https://advertising.amazon.com/academy/student/path/61961?activeLocale=zh-cn">Learning Path: 亚马逊广告全链路基本功</source>
-<category>广告</category>
-</item>
-<item>
-<title>Seller University 免费开放 125+ 主题：新人培训路线可以重排</title>
-<link>https://amz.snapvil.com/item/seller-university-free-125-topics</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/seller-university-free-125-topics</guid>
-<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-<description>Amazon 官方博客称 Seller University 已向所有人开放，无需卖家账号或登录，包含 125+ 主题的视频与可下载指南，覆盖上架、定价、物流、广告等。</description>
-<source url="https://sell.amazon.com/es/blog/announcements/seller-university-is-for-everyone">Seller University ya está disponible para todos</source>
-<category>工具生态</category>
-</item>
-<item>
-<title>费用更新先做利润重算，而不是先转发</title>
-<link>https://amz.snapvil.com/item/fee-change-recalculate-profit-first</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/fee-change-recalculate-profit-first</guid>
-<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-<description>Amazon 会按站点与年度调整销售佣金与 FBA 费用；官方索引摘要可确认有调整，但站内不写死具体费率，应到官方页核对后用自己的数据重算。</description>
-<source url="https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW">2026 US FBA fulfillment fee changes</source>
-<category>利润</category>
-</item>
-<item>
-<title>2026 卖家风险清单：费用、合规、库龄、AI 误改，一个都不能漏</title>
-<link>https://amz.snapvil.com/item/2026-seller-risk-checklist</link>
-<guid isPermaLink="true">https://amz.snapvil.com/item/2026-seller-risk-checklist</guid>
-<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-<description>行业评论把 2026 年的风险概括为合规文件、费用变化、关税与平台依赖等；这是第三方观点，未逐条核实，只作为风险清单线索。</description>
-<source url="https://ecomclips.com/blog/amazons-hidden-challenges-fix-now-in-2026/">Amazon&#x27;s Hidden Challenges: 8 Risks That Can Destroy Seller Businesses in 2026</source>
-<category>合规</category>
 </item>
 </channel>
 </rss>

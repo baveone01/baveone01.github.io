@@ -2,8 +2,8 @@ import {
   api, esc, ic, fmtDate, daysBetween, levelBadge, catPill, favButton,
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
-import { t, pick, siteLabel } from './lang.js?v=1.4.1';
-import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.4.1';
+import { t, pick, siteLabel } from './lang.js?v=1.5.0';
+import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.5.0';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
@@ -346,7 +346,6 @@ export async function renderItem(root, slug) {
           <a class="source-link" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.name)} ${ic('external')}</a>
           <dl class="source-facts"><div><dt>来源日期</dt><dd>${fmtDate(src.published_at)}</dd></div><div><dt>核对日期</dt><dd>${fmtDate(src.accessed_at)}</dd></div><div><dt>收录日期</dt><dd>${fmtDate(item.added_at)}</dd></div></dl>
           ${src.note ? `<p class="source-note">${esc(src.note)}</p>` : ''}
-          ${item.source_insp_id ? `<a class="text-link insp-link" href="/radar?q=${encodeURIComponent(item.source_insp_id)}">查看对应灵感 ${esc(item.source_insp_id)} ${ic('arrow-right')}</a>` : ''}
         </section>
         ${related.length ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Related</span><h2>相关情报</h2></div></div><div class="related-list">${related.map((r) => `<a href="/item/${esc(r.slug)}"><b>${esc(r.title)}</b><small>${esc(r.category)} · 决策分 ${r.decision_score}</small></a>`).join('')}</div></section>` : ''}
       </aside>
@@ -356,142 +355,6 @@ export async function renderItem(root, slug) {
 
 export async function renderNotFound(root, message = '') {
   root.innerHTML = `<div class="page notfound-page"><div class="notfound panel"><span class="notfound-code num">404</span><h1>${esc(t('notfound.heading'))}</h1><p>${esc(message || t('notfound.text'))}</p><div class="notfound-actions"><a class="btn btn-gold" href="/">${esc(t('notfound.home'))}</a><a class="btn" href="/all">${esc(t('notfound.all'))}</a><button type="button" class="btn btn-ghost" data-search-open>${ic('search')}${esc(t('notfound.search'))}</button></div></div></div>`;
-}
-
-// __PART2__
-/* ============================== 卖家痛点雷达 ============================== */
-export async function renderRadar(root, params) {
-  const [meta, inspData] = await Promise.all([api('/api/v1/meta.json'), api('/api/v1/inspirations.json')]);
-  const records = inspData.records;
-  const layerCounts = inspData.layer_counts || {};
-  const aRecords = records.filter((r) => r.layer === 'A');
-  const aVoice = aRecords.filter((r) => r.source_level_norm === '用户原声');
-  const aMedia = aRecords.filter((r) => r.source_level_norm === '媒体转述');
-  const voiceBySource = {};
-  aVoice.forEach((r) => { voiceBySource[r.source_name] = (voiceBySource[r.source_name] || 0) + 1; });
-  const voiceBreak = Object.entries(voiceBySource).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${n} ${c}`).join('、');
-  const moduleCounts = new Map();
-  records.forEach((r) => (r.modules?.length ? r.modules : [r.module]).forEach((m) => moduleCounts.set(m, (moduleCounts.get(m) || 0) + 1)));
-  const moduleSum = [...moduleCounts.values()].reduce((a, b) => a + b, 0);
-  const modules = [...moduleCounts.keys()].sort();
-  const priorities = ['P0', 'P1', 'P2'];
-  const levels = meta.source_levels.map((l) => l.norm).filter((n) => records.some((r) => r.source_level_norm === n));
-  const layerNames = { A: '社区需求与经验', B: '开源项目', C: '本轮新增信号' };
-  const kept = records.length - (layerCounts.C || 0);
-  const state = { q: params.get('q') || '', layer: '', module: '', priority: '', level: '', page: 1 };
-  const norm = (s) => String(s || '').normalize('NFKC').toLowerCase();
-
-  root.innerHTML = `<div class="page radar-page">
-    ${pageHead('Seller pain radar', '卖家痛点雷达', `把 ${records.length.toLocaleString('en-US')} 条卖家需求、社区原声、开源项目与新增信号放在一个可筛选的雷达里。先看痛点，再决定读什么、做什么。`, `<div class="page-head-mark" aria-hidden="true">${ic('radar')}<span>${records.length.toLocaleString('en-US')} 条<br>可追溯来源</span></div>`)}
-    <div class="radar-stats">
-      <div class="radar-stat panel"><span class="layer-badge layer-A">A</span><strong class="num">${(layerCounts.A || 0).toLocaleString('en-US')}</strong><span>社区需求与经验</span></div>
-      <div class="radar-stat panel"><span class="layer-badge layer-B">B</span><strong class="num">${(layerCounts.B || 0).toLocaleString('en-US')}</strong><span>开源项目 README 快照</span></div>
-      <div class="radar-stat panel"><span class="layer-badge layer-C">C</span><strong class="num">${(layerCounts.C || 0).toLocaleString('en-US')}</strong><span>本轮新增多源信号</span></div>
-      <div class="radar-stat panel"><span class="layer-badge layer-mod">M</span><strong class="num">${moduleSum.toLocaleString('en-US')}</strong><span>模块计数（多值拆分）</span></div>
-    </div>
-    <section class="panel radar-disclosure">
-      <div class="disclosure-head">${ic('info')}<h2>口径披露</h2></div>
-      <p><b>${records.length.toLocaleString('en-US')} 条中 ${kept.toLocaleString('en-US')} 条沿用 2026-12-27 / 2026-12-30 既有资产，${(layerCounts.C || 0)} 条为本轮（${esc(meta.build_date)}）新增。</b></p>
-      <ul>
-        <li><b>A 层 ${(layerCounts.A || 0).toLocaleString('en-US')}：</b>${aVoice.length} 条用户原声（${esc(voiceBreak)}）+ ${aMedia.length} 条知乎专栏文章（媒体转述）。采集日 2026-12-27。A 层 <code>title</code> 是站内需求归纳（非原帖标题），<code>source_title</code> 保留原帖标题，原帖通过来源链接打开。</li>
-        <li><b>B 层 ${(layerCounts.B || 0)}：</b>GitHub / ModelScope / n8n 的 README 快照（2026-12-30），不是实测报告。</li>
-        <li><b>C 层 ${(layerCounts.C || 0)}：</b>${esc(meta.build_date)} 新增多源信号，含官方更新、服务商自述、社区原声与媒体转述；来源等级按归一档展示。</li>
-        <li><b>模块：</b>一条可属多模块，按 <code>modules</code> 多值拆分后合计 ${moduleSum.toLocaleString('en-US')}，大于 ${records.length.toLocaleString('en-US')} 条记录数。</li>
-      </ul>
-      <details class="module-details"><summary>查看 16 个模块的分布（合计 ${moduleSum.toLocaleString('en-US')}）</summary><div class="module-grid">${modules.map((m) => `<span class="module-chip"><b>${esc(m)}</b>${moduleCounts.get(m)}</span>`).join('')}</div></details>
-    </section>
-    <section class="panel filter-panel radar-filter" aria-label="雷达筛选">
-      <label class="search-field"><span class="sr-only">搜索痛点</span>${ic('search')}<input type="search" id="radar-q" placeholder="搜索标题、洞察、来源、编号…" value="${esc(state.q)}" autocomplete="off"></label>
-      <div class="filter-row radar-selects">
-        <label class="select-field"><span>分层</span><select id="radar-layer"><option value="">全部分层</option>${['A', 'B', 'C'].map((l) => `<option value="${l}">${l} · ${layerNames[l]}（${layerCounts[l] || 0}）</option>`).join('')}</select></label>
-        <label class="select-field"><span>模块</span><select id="radar-module"><option value="">全部模块</option>${modules.map((m) => `<option value="${esc(m)}">${esc(m)}（${moduleCounts.get(m)}）</option>`).join('')}</select></label>
-        <label class="select-field"><span>优先级</span><select id="radar-priority"><option value="">全部优先级</option>${priorities.map((p) => `<option value="${p}">${p}</option>`).join('')}</select></label>
-        <label class="select-field"><span>来源级别</span><select id="radar-level"><option value="">全部级别</option>${levels.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('')}</select></label>
-        <div class="radar-filter-actions"><button type="button" class="btn btn-sm btn-ghost" id="radar-reset">重置筛选</button><a class="btn btn-sm" href="/api/v1/inspirations.csv" download>${ic('download')}下载 CSV</a></div>
-      </div>
-      <p class="result-count radar-count" id="radar-count" aria-live="polite"></p>
-    </section>
-    <div id="radar-results" class="radar-results"></div>
-    <nav id="radar-pagination" class="pagination" aria-label="痛点雷达分页"></nav>
-  </div>`;
-
-  const resultsEl = root.querySelector('#radar-results');
-  const countEl = root.querySelector('#radar-count');
-  const pageEl = root.querySelector('#radar-pagination');
-  const writeURL = () => {
-    const q = state.q.trim();
-    history.replaceState(null, '', `/radar${q ? `?q=${encodeURIComponent(q)}` : ''}`);
-  };
-  const filtered = () => {
-    const tokens = norm(state.q).split(/\s+/).filter(Boolean);
-    const list = records.filter((r) => {
-      if (state.layer && r.layer !== state.layer) return false;
-      if (state.module && !(r.modules?.length ? r.modules : [r.module]).includes(state.module)) return false;
-      if (state.priority && r.priority !== state.priority) return false;
-      if (state.level && r.source_level_norm !== state.level) return false;
-      if (tokens.length) {
-        const hay = norm([r.insp_id, r.title, r.source_title, r.insight, r.source_name, r.module, r.role, r.priority, (r.tags || []).join(' '), r.category].join(' '));
-        if (!tokens.every((t) => hay.includes(t))) return false;
-      }
-      return true;
-    });
-    const prio = { P0: 0, P1: 1, P2: 2 };
-    return list.sort((a, b) => (prio[a.priority] ?? 9) - (prio[b.priority] ?? 9) || a.layer.localeCompare(b.layer) || a.insp_id.localeCompare(b.insp_id));
-  };
-  const card = (r) => {
-    const mods = r.modules?.length ? r.modules : (r.module ? [r.module] : []);
-    const date = r.source_date
-      ? `${r.source_date}${r.source_date_note ? ` <span class="date-flag" title="${esc(r.source_date_note)}">推算</span>` : ''}`
-      : (r.source_date_raw || '—');
-    return `<article class="radar-card panel" id="insp-${esc(r.insp_id)}">
-      <div class="radar-top"><span class="layer-badge layer-${esc(r.layer)}">${esc(r.layer)} · ${esc(r.layer_name || layerNames[r.layer] || '')}</span><span class="prio prio-${esc(r.priority)}">${esc(r.priority)}</span><span class="radar-id num">${esc(r.insp_id)}</span></div>
-      <h3>${esc(r.title)}</h3>
-      <p class="title-note">${ic('info')}${esc(r.title_note || '站内归纳标题，非原帖标题')}</p>
-      ${r.source_title ? `<p class="source-title"><span>原帖标题</span>${esc(r.source_title)}</p>` : ''}
-      <p class="insight">${esc(r.insight)}</p>
-      <div class="radar-tags">${mods.map((m) => `<span class="tag">${esc(m)}</span>`).join('')}<span class="tag role">${esc(r.role || '通用')}</span>${levelBadge(r.source_level_norm)}</div>
-      <div class="radar-meta"><span>可信度 ${esc(r.confidence || '—')}</span><span>采集 ${fmtDate(r.fetched_at)}</span><span>来源日期 ${date}</span></div>
-      <div class="radar-foot"><a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source_name || '来源')} ${ic('external')}</a><span class="signal">${esc(r.signal_type || '')}</span></div>
-    </article>`;
-  };
-  const draw = () => {
-    const list = filtered();
-    const totalPages = Math.max(1, Math.ceil(list.length / 24));
-    if (state.page > totalPages) state.page = totalPages;
-    const start = (state.page - 1) * 24;
-    const slice = list.slice(start, start + 24);
-    countEl.textContent = list.length ? `显示第 ${start + 1}–${Math.min(start + 24, list.length)} 条，共 ${list.length} 条 · 每页 24 条` : '共 0 条 · 请调整筛选条件';
-    resultsEl.innerHTML = slice.length ? `<div class="radar-grid">${slice.map(card).join('')}</div>` : emptyState('radar', '没有符合条件的痛点', '换一个关键词，或重置部分筛选条件。', '<button type="button" class="btn" id="radar-empty-reset">重置筛选</button>');
-    if (slice.length) {
-      pageEl.innerHTML = `<button type="button" class="page-btn" data-radar-page="1" ${state.page === 1 ? 'disabled' : ''} aria-label="第一页">«</button><button type="button" class="page-btn" data-radar-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>‹ 上一页</button><span class="page-info">第 <b>${state.page}</b> / ${totalPages} 页</span><button type="button" class="page-btn" data-radar-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>下一页 ›</button><button type="button" class="page-btn" data-radar-page="${totalPages}" ${state.page === totalPages ? 'disabled' : ''} aria-label="最后一页">»</button>`;
-    } else pageEl.innerHTML = '';
-  };
-  let timer;
-  root.querySelector('#radar-q').addEventListener('input', (e) => {
-    state.q = e.target.value; state.page = 1;
-    clearTimeout(timer);
-    timer = setTimeout(() => { writeURL(); draw(); }, 170);
-  });
-  [['radar-layer', 'layer'], ['radar-module', 'module'], ['radar-priority', 'priority'], ['radar-level', 'level']].forEach(([id, key]) => {
-    root.querySelector(`#${id}`).addEventListener('change', (e) => { state[key] = e.target.value; state.page = 1; draw(); });
-  });
-  const reset = () => {
-    Object.assign(state, { q: '', layer: '', module: '', priority: '', level: '', page: 1 });
-    root.querySelector('#radar-q').value = '';
-    ['radar-layer', 'radar-module', 'radar-priority', 'radar-level'].forEach((id) => { root.querySelector(`#${id}`).value = ''; });
-    writeURL(); draw();
-  };
-  root.querySelector('#radar-reset').addEventListener('click', reset);
-  resultsEl.addEventListener('click', (e) => { if (e.target.closest('#radar-empty-reset')) reset(); });
-  pageEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-radar-page]');
-    if (!btn || btn.disabled) return;
-    state.page = Number(btn.dataset.radarPage);
-    draw();
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    resultsEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  });
-  draw();
 }
 
 /* ============================== 工具与开源 ============================== */
@@ -522,7 +385,7 @@ export async function renderTools(root) {
   </div>`;
 }
 
-/* ============================== 实战手册 ============================== */
+/* ============================== 实战教程 ============================== */
 export async function renderLibrary(root, params) {
   const data = await api('/api/v1/playbooks.json');
   const playbooks = data.playbooks;
@@ -561,7 +424,7 @@ export async function renderPlaybook(root, slug) {
   const sources = (pb.source_ids || []).map((id) => srcMap.get(id)).filter(Boolean);
   const related = data.playbooks.filter((p) => p.category === pb.category && p.id !== pb.id).slice(0, 3);
   root.innerHTML = `<div class="page playbook-page">
-    <nav class="breadcrumb" aria-label="面包屑"><a href="/library">实战手册</a><span>/</span><span>${esc(pb.category)}</span><span>/</span><span>${esc(pb.id)}</span></nav>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="/library">实战教程</a><span>/</span><span>${esc(pb.category)}</span><span>/</span><span>${esc(pb.id)}</span></nav>
     <header class="playbook-head">
       <div class="detail-kicker"><span class="cat-pill cat-generic"><i aria-hidden="true"></i>${esc(pb.category)}</span><span class="item-type">${esc(pb.id)}</span><span>${fmtDate(pb.published_at)}</span></div>
       <h1>${esc(pb.title)}</h1><p class="playbook-sub">${esc(pb.subtitle)}</p>

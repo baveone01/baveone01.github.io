@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "build_date": "2027-01-01",
-  "total": 31,
+  "total": 37,
   "sources": [
     {
       "id": "SRC-ADS-ACADEMY",
@@ -277,6 +277,72 @@
       "published_at": "2026-01-14",
       "accessed_at": "2027-01-01",
       "note": "仅取索引摘要，作为行业观点线索，不作为官方规则依据。"
+    },
+    {
+      "id": "SRC-GH-ADS-DRILLDOWN",
+      "name": "Yuxin7z/yx-amazon-ads-drilldown · 广告八层下钻 Skill",
+      "url": "https://github.com/Yuxin7z/yx-amazon-ads-drilldown",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+    },
+    {
+      "id": "SRC-GH-AMZ-SKILLS",
+      "name": "nexscope-ai/Amazon-Skills · 52 个免费 Agent Skills",
+      "url": "https://github.com/nexscope-ai/Amazon-Skills",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+    },
+    {
+      "id": "SRC-GH-EASY-VOC",
+      "name": "liangdabiao/easy-amazon-voc · 评论 AI 多维分析",
+      "url": "https://github.com/liangdabiao/easy-amazon-voc",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+    },
+    {
+      "id": "SRC-GH-KEEPA-MCP",
+      "name": "cosjef/keepa_MCP · Keepa MCP 服务",
+      "url": "https://github.com/cosjef/keepa_MCP",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+    },
+    {
+      "id": "SRC-GH-LISTING-DOCTOR",
+      "name": "buluslan/amazon-listing-doctor · Listing 体检打分 Skill",
+      "url": "https://github.com/buluslan/amazon-listing-doctor",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
+    },
+    {
+      "id": "SRC-GH-OMNISCIENT",
+      "name": "Umair706/amazon-omniscient · 开源 FBA 选品研究引擎",
+      "url": "https://github.com/Umair706/amazon-omniscient",
+      "level_raw": "🟣 项目仓库快照",
+      "level_norm": "项目仓库快照",
+      "weight": 2,
+      "published_at": "2026-12-30",
+      "accessed_at": "2027-01-01",
+      "note": "GitHub 仓库 README 快照（来自灵感库开源项目层），未独立实测；功能、许可与数据来源以仓库当前页面为准。"
     },
     {
       "id": "SRC-H10",

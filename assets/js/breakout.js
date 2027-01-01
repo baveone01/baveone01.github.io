@@ -1,5 +1,5 @@
 import { api, esc, ic } from './core.js';
-import { t, pick, getLang } from './lang.js?v=1.4.1';
+import { t, pick, getLang } from './lang.js?v=1.5.0';
 
 const money = (v, digits = 2) => `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 const money0 = (v) => `$${Math.round(Number(v)).toLocaleString('en-US')}`;
@@ -92,6 +92,11 @@ export function homeSearchSurgeHtml(data) {
   </section>`;
 }
 
+const amazonUrl = (p) => p.amazon_url || `https://www.amazon.com/s?k=${encodeURIComponent((p.keywords || []).join(' '))}`;
+const thumbHtml = (p, cls = 'bo-thumb') => (p.image
+  ? `<img class="${cls}" src="${esc(p.image)}" width="64" height="51" alt="${esc(pick(p, 'name'))}${esc(t('breakout.image_note'))}" loading="lazy" decoding="async">`
+  : `<span class="${cls} bo-thumb-fallback">${ic('box')}</span>`);
+
 export async function renderBreakout(root, params) {
   const data = await api('/api/v1/breakouts.json');
   const products = data.products || [];
@@ -125,8 +130,13 @@ export async function renderBreakout(root, params) {
       </div>
     </section>
     <div class="bo-board panel">
-      <div class="bo-head-row" aria-hidden="true"><span>${esc(t('breakout.col.rank'))}</span><span>${esc(t('breakout.col.product'))}</span><span>${esc(t('breakout.col.demand'))}</span><span>${esc(t('breakout.col.profit'))}</span><span>${esc(t('breakout.col.monthly'))}</span><span>${esc(t('breakout.col.score'))}</span><span></span></div>
-      <div id="bo-list" class="bo-list"></div>
+      <div class="bo-table-wrap">
+        <table class="bo-table">
+          <thead><tr><th>${esc(t('breakout.col.rank'))}</th><th>${esc(t('breakout.col.product'))}</th><th>${esc(t('breakout.col.demand'))}</th><th>${esc(t('breakout.col.profit'))}</th><th>${esc(t('breakout.col.monthly'))}</th><th>${esc(t('breakout.col.score'))}</th><th>${esc(t('breakout.col.amazon'))}</th></tr></thead>
+          <tbody id="bo-tbody"></tbody>
+        </table>
+      </div>
+      <div id="bo-list" class="bo-cards"></div>
     </div>
     <section class="bo-method-grid">
       <section class="panel bo-method"><span class="eyebrow">Method</span><h2>${esc(t('breakout.method'))}</h2>
@@ -145,6 +155,7 @@ export async function renderBreakout(root, params) {
   </div>`;
 
   const listEl = root.querySelector('#bo-list');
+  const tbody = root.querySelector('#bo-tbody');
   const countEl = root.querySelector('#bo-count');
   const sorters = {
     opportunity: (a, b) => b.opportunity_score - a.opportunity_score,
@@ -163,19 +174,39 @@ export async function renderBreakout(root, params) {
     history.replaceState(null, '', `/breakout${qs ? `?${qs}` : ''}`);
   };
   const maxDemand = Math.max(...products.map((p) => p.demand_change_pct), 1);
+  const tagsHtml = (p) => `<span class="bo-tags"><span class="bo-season-tag is-${esc(p.season)}">${esc(seasonLabel(p.season))}</span><span class="bo-cat">${esc(pick(p, 'category'))}</span></span>`;
+  const tableRow = (p) => {
+    const url = `/breakout/${esc(p.slug)}`;
+    return `<tr class="bo-tr ${p.rank <= 3 ? 'is-top' : ''}">
+      <td><span class="bo-rank"><b class="num">${String(p.rank).padStart(2, '0')}</b><small>${p.rank <= 3 ? 'TOP' : ''}</small></span></td>
+      <td><a class="bo-prod-link" href="${url}">${thumbHtml(p)}<span class="bo-prod-info">${tagsHtml(p)}<strong>${esc(pick(p, 'name'))}</strong><small>${esc(pick(p, 'season_note'))}</small></span></a></td>
+      <td><div class="bo-cell-metric"><b class="num up">${pct(p.demand_change_pct)}</b><span class="bo-bar"><i style="width:${Math.round((p.demand_change_pct / maxDemand) * 100)}%"></i></span></div></td>
+      <td><div class="bo-cell-metric"><b class="num">${money(p.net_profit_usd)}</b><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></div></td>
+      <td><div class="bo-cell-metric"><b class="num">${money0(p.monthly_profit_est)}</b><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}</small></div></td>
+      <td><div class="bo-cell-score"><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></div></td>
+      <td><a class="bo-amz" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${esc(t('breakout.amazon_short'))} ${ic('external')}</a></td>
+    </tr>`;
+  };
+  const cardRow = (p) => {
+    const url = `/breakout/${esc(p.slug)}`;
+    return `<article class="bo-card ${p.rank <= 3 ? 'is-top' : ''}">
+      <div class="bo-card-head"><span class="bo-rank"><b class="num">${String(p.rank).padStart(2, '0')}</b><small>${p.rank <= 3 ? 'TOP' : ''}</small></span><a class="bo-prod-link" href="${url}">${thumbHtml(p)}<span class="bo-prod-info">${tagsHtml(p)}<strong>${esc(pick(p, 'name'))}</strong><small>${esc(pick(p, 'season_note'))}</small></span></a></div>
+      <div class="bo-card-metrics">
+        <span><small>${esc(t('breakout.col.demand'))}</small><b class="num up">${pct(p.demand_change_pct)}</b><span class="bo-bar"><i style="width:${Math.round((p.demand_change_pct / maxDemand) * 100)}%"></i></span></span>
+        <span><small>${esc(t('breakout.col.profit'))}</small><b class="num">${money(p.net_profit_usd)}</b><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></span>
+        <span><small>${esc(t('breakout.col.monthly'))}</small><b class="num">${money0(p.monthly_profit_est)}</b><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}</small></span>
+        <span><small>${esc(t('breakout.col.score'))}</small><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></span>
+      </div>
+      <div class="bo-card-foot"><a class="text-link" href="${url}">${esc(t('breakout.view'))} ${ic('arrow-right')}</a><a class="bo-amz" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${esc(t('breakout.amazon_short'))} ${ic('external')}</a></div>
+    </article>`;
+  };
   const draw = () => {
     const list = products.filter((p) => (state.season === 'all' || p.season === state.season) && (!state.cat || p.category === state.cat))
       .sort((a, b) => sorters[state.sort](a, b) || a.rank - b.rank);
     countEl.textContent = t('breakout.count', { n: list.length });
-    listEl.innerHTML = list.length ? list.map((p) => `<a class="bo-row ${p.rank <= 3 ? 'is-top' : ''}" href="/breakout/${esc(p.slug)}">
-      <span class="bo-rank"><b class="num">${String(p.rank).padStart(2, '0')}</b><small>${p.rank <= 3 ? 'TOP' : ''}</small></span>
-      <span class="bo-prod"><span class="bo-tags"><span class="bo-season-tag is-${esc(p.season)}">${esc(seasonLabel(p.season))}</span><span class="bo-cat">${esc(pick(p, 'category'))}</span></span><strong>${esc(pick(p, 'name'))}</strong><small>${esc(pick(p, 'season_note'))}</small></span>
-      <span class="bo-metric"><b class="num up">${pct(p.demand_change_pct)}</b><small>${esc(t('breakout.col.demand'))}</small><span class="bo-bar"><i style="width:${Math.round((p.demand_change_pct / maxDemand) * 100)}%"></i></span></span>
-      <span class="bo-metric"><b class="num">${money(p.net_profit_usd)}</b><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></span>
-      <span class="bo-metric"><b class="num">${money0(p.monthly_profit_est)}</b><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}</small></span>
-      <span class="bo-score"><b class="num">${p.opportunity_score}</b><span class="bo-score-bar"><i style="width:${scoreWidth(p.opportunity_score)}%"></i></span></span>
-      <span class="bo-go">${ic('arrow-right')}</span>
-    </a>`).join('') : `<div class="empty-state bo-empty">${ic('trend')}<h3>${esc(t('breakout.empty'))}</h3><p>${esc(t('breakout.empty_hint'))}</p></div>`;
+    const empty = `<div class="empty-state bo-empty">${ic('trend')}<h3>${esc(t('breakout.empty'))}</h3><p>${esc(t('breakout.empty_hint'))}</p></div>`;
+    tbody.innerHTML = list.length ? list.map(tableRow).join('') : `<tr><td colspan="7">${empty}</td></tr>`;
+    listEl.innerHTML = list.length ? list.map(cardRow).join('') : empty;
   };
   root.querySelectorAll('[data-bo-season]').forEach((btn) => btn.addEventListener('click', () => {
     state.season = btn.dataset.boSeason;
@@ -215,15 +246,18 @@ export async function renderBreakoutDetail(root, slug) {
   root.innerHTML = `<div class="page breakout-page breakout-detail-page">
     <nav class="breadcrumb" aria-label="breadcrumb"><a href="/breakout">${esc(t('breakout.title'))}</a><span>/</span><span>${esc(pick(p, 'name'))}</span></nav>
     <header class="bo-detail-hero">
-      <div class="bo-detail-top"><span class="bo-rank-badge is-lg">#${p.rank}</span><span class="bo-season-tag is-${esc(p.season)}">${esc(seasonLabel(p.season))}</span><span class="bo-cat">${esc(pick(p, 'category'))}</span><span class="bo-updated">${esc(t('breakout.detail.updated'))} ${esc(data.updated_at)}</span></div>
-      <h1>${esc(pick(p, 'name'))}</h1>
-      <p class="bo-detail-sub">${esc(pick(p, 'season_note'))} · ${esc(pick(p, 'category'))}</p>
-      <div class="bo-detail-metrics">
-        <div><span>${esc(t('breakout.detail.demand'))}</span><strong class="num up">${pct(p.demand_change_pct)}</strong><small>${esc(t('breakout.col.demand'))}</small></div>
-        <div><span>${esc(t('breakout.detail.net'))}</span><strong class="num">${money(p.net_profit_usd)}</strong><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></div>
-        <div><span>${esc(t('breakout.detail.monthly'))}</span><strong class="num">${money0(p.monthly_profit_est)}</strong><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}/${esc(t('breakout.detail.month'))}</small></div>
-        <div><span>${esc(t('common.score'))}</span><strong class="num">${p.opportunity_score}<small>/100</small></strong><small>${esc(t('breakout.method.score_short'))}</small></div>
+      <div class="bo-detail-copy">
+        <div class="bo-detail-top"><span class="bo-rank-badge is-lg">#${p.rank}</span><span class="bo-season-tag is-${esc(p.season)}">${esc(seasonLabel(p.season))}</span><span class="bo-cat">${esc(pick(p, 'category'))}</span><span class="bo-updated">${esc(t('breakout.detail.updated'))} ${esc(data.updated_at)}</span></div>
+        <h1>${esc(pick(p, 'name'))}</h1>
+        <p class="bo-detail-sub">${esc(pick(p, 'season_note'))} · ${esc(pick(p, 'category'))}</p>
+        <div class="bo-detail-metrics">
+          <div><span>${esc(t('breakout.detail.demand'))}</span><strong class="num up">${pct(p.demand_change_pct)}</strong><small>${esc(t('breakout.col.demand'))}</small></div>
+          <div><span>${esc(t('breakout.detail.net'))}</span><strong class="num">${money(p.net_profit_usd)}</strong><small>${esc(t('breakout.detail.margin'))} ${p.net_margin_pct.toFixed(1)}%</small></div>
+          <div><span>${esc(t('breakout.detail.monthly'))}</span><strong class="num">${money0(p.monthly_profit_est)}</strong><small>${Number(p.monthly_units_est).toLocaleString('en-US')} ${esc(t('breakout.detail.units'))}/${esc(t('breakout.detail.month'))}</small></div>
+          <div><span>${esc(t('common.score'))}</span><strong class="num">${p.opportunity_score}<small>/100</small></strong><small>${esc(t('breakout.method.score_short'))}</small></div>
+        </div>
       </div>
+      <a class="bo-detail-media" href="${esc(amazonUrl(p))}" target="_blank" rel="noopener nofollow">${thumbHtml(p, 'bo-detail-img')}<span>${esc(t('breakout.detail.image_caption'))} ${ic('external')}</span></a>
     </header>
 
     <div class="bo-detail-grid">

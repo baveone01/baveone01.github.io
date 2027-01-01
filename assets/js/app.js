@@ -1,10 +1,10 @@
 import { api, ic, store, syncFavButtons, syncActionCheckboxes, toast } from './core.js';
 import { initSearch, closeSearch } from './search.js';
-import * as pages from './pages.js?v=1.4.1';
-import { renderBreakout, renderBreakoutDetail } from './breakout.js?v=1.4.1';
+import * as pages from './pages.js?v=1.5.0';
+import { renderBreakout, renderBreakoutDetail } from './breakout.js?v=1.5.0';
 import { renderImageMark } from './tools/image-mark.js';
 import { renderPacking } from './tools/packing.js';
-import { initLang, setLang, t, applyI18n } from './lang.js?v=1.4.1';
+import { initLang, setLang, t, applyI18n } from './lang.js?v=1.5.0';
 
 let meta = null;
 let renderSeq = 0;
@@ -19,7 +19,6 @@ const routes = [
   { re: /^\/daily$/, key: 'daily', nav: 'daily', render: (root) => pages.renderDailyList(root) },
   { re: /^\/daily\/([^/]+)$/, key: 'daily_detail', nav: 'daily', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
   { re: /^\/item\/([^/]+)$/, key: 'item', nav: 'feed', render: (root, p, m) => pages.renderItem(root, m[1]) },
-  { re: /^\/radar$/, key: 'radar', nav: 'radar', render: (root, p) => pages.renderRadar(root, p) },
   { re: /^\/tools$/, key: 'tools', nav: 'tools', render: (root) => pages.renderTools(root) },
   { re: /^\/toolkit(?:\/(image|packing))?$/, key: 'toolkit', nav: 'toolkit', render: (root, p, m) => (m[1] === 'packing' ? renderPacking(root) : renderImageMark(root)) },
   { re: /^\/library$/, key: 'library', nav: 'library', render: (root, p) => pages.renderLibrary(root, p) },

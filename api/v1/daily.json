@@ -5,12 +5,14 @@
     {
       "date": "2027-01-01",
       "title": "新后台、AI 审核与 FBA 容量：先把三件事做对",
-      "subtitle": "2027 第一天 · 先把基础动作做对",
-      "lead": "新年第一天，别急着追新工具。先把后台 SOP、Listing 审核窗口与库存容量三件事对齐，再谈增长。",
+      "subtitle": "2027 第一天 · 基础动作 + AI 用法",
+      "lead": "新年第一天，先把后台 SOP、Listing 审核窗口与库存容量三件事对齐，再试两条 AI×亚马逊的开源用法；只读试点，不让 Agent 直接改后台。",
       "summary_30s": [
         "Seller Central 新后台按工作空间重排，旧截图教程会失效，团队 SOP 需要重画。",
         "品牌卖家对 AI 改 Listing 有 14 天审核窗口，缺字段的链接更容易被推荐修改。",
-        "FBA 容量 Monitor 可看优先产品豁免与高库龄限制，补货前先核对名单。"
+        "FBA 容量 Monitor 可看优先产品豁免与高库龄限制，补货前先核对名单。",
+        "开源 Listing 体检 Skill 把问题拆成内容质量、搜索收录、意图覆盖与 AI 可发现性，先诊断再改写。",
+        "广告八层下钻 Skill 从利润一路看到搜索词，先跑本地报告再决定砍词或加词。"
       ],
       "actions": [
         "用新后台工作空间重画一张团队入口图",
@@ -94,6 +96,34 @@
           "added_at": "2027-01-01",
           "position": 5,
           "label": "关注"
+        },
+        {
+          "id": "IT-025",
+          "slug": "ai-listing-doctor-four-layer-check",
+          "title": "开源 Listing 体检：先诊断再改写，别让 AI 直接动链接",
+          "summary": "buluslan/amazon-listing-doctor 把 Listing 拆成 CDQ 内容质量、A9 收录、COSMO 意图覆盖与 AI 购物可发现性四层检查，输出问题清单而不直接改写。",
+          "category": "AI 工作流",
+          "category_key": "ai",
+          "decision_score": 71,
+          "source_level_norm": "项目仓库快照",
+          "published_at": "2026-12-30",
+          "added_at": "2027-01-01",
+          "position": 6,
+          "label": "延伸"
+        },
+        {
+          "id": "IT-027",
+          "slug": "ai-ads-eight-layer-drilldown",
+          "title": "广告搜索词报告别只看 ACOS：用八层下钻找到该砍的词",
+          "summary": "yx-amazon-ads-drilldown 读取搜索词、广告位、推广商品报表，从利润构成、广告费占比、广告位、广告组、关键词、搜索词一路下钻，输出本地 HTML 看板与加减词建议。",
+          "category": "广告",
+          "category_key": "ads",
+          "decision_score": 81,
+          "source_level_norm": "项目仓库快照",
+          "published_at": "2026-12-30",
+          "added_at": "2027-01-01",
+          "position": 7,
+          "label": "必读"
         }
       ]
     },
