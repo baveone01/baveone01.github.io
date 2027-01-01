@@ -2,9 +2,12 @@ import {
   api, esc, ic, fmtDate, daysBetween, levelBadge, catPill, favButton,
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
+import { t, pick, siteLabel } from './lang.js';
+import { breakoutTop3Html } from './breakout.js';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
+const siteTags = (d) => (d?.sites || []).map((s) => `<span class="site-tag">${esc(siteLabel(s))}</span>`).join('');
 
 function pageHead(eyebrow, title, lede, extra = '') {
   return `<header class="page-head"><div><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lede">${lede}</p></div>${extra}</header>`;
@@ -21,10 +24,10 @@ function feedCard(item, meta) {
       <div class="feed-kicker">${catPill(item.category_key, label)}<span class="feed-type">${esc(item.item_type)}</span><time datetime="${esc(item.added_at)}">${fmtDate(item.added_at)}</time></div>
       <h3 class="feed-title"><a href="/item/${esc(item.slug)}" title="${esc(item.title)}">${esc(item.title)}</a></h3>
       <p class="feed-summary">${esc(item.summary)}</p>
-      <p class="feed-summary"><b>为什么重要：</b>${esc(item.why)}</p>
-      <div class="feed-meta">${levelBadge(item.source_level_norm)}<span class="meta-item">${ic('clock')}${item.read_minutes} 分钟</span><span class="meta-item">${ic('spark')}热度 ${item.heat_score}</span></div>
+      <p class="feed-summary"><b>${esc(t('feed.why'))}</b>${esc(item.why)}</p>
+      <div class="feed-meta">${levelBadge(item.source_level_norm)}<span class="meta-item">${ic('clock')}${esc(t('common.minutes', { n: item.read_minutes }))}</span><span class="meta-item">${ic('spark')}${esc(t('feed.heat'))} ${item.heat_score}</span></div>
     </div>
-    <div class="feed-side"><div class="score-box"><span>决策分</span><b class="num">${item.decision_score}</b></div>${favButton('item', item.id, false)}</div>
+    <div class="feed-side"><div class="score-box"><span>${esc(t('feed.score'))}</span><b class="num">${item.decision_score}</b></div>${favButton('item', item.id, false)}</div>
   </article>`;
 }
 
@@ -51,8 +54,8 @@ function relatedItems(items, current, n = 3) {
 
 /* ============================== 首页 ============================== */
 export async function renderHome(root) {
-  const [meta, itemsData, dailyData] = await Promise.all([
-    api('/api/v1/meta.json'), api('/api/v1/items.json'), api('/api/v1/daily.json'),
+  const [meta, itemsData, dailyData, breakoutsData] = await Promise.all([
+    api('/api/v1/meta.json'), api('/api/v1/items.json'), api('/api/v1/daily.json'), api('/api/v1/breakouts.json'),
   ]);
   const items = itemsData.items;
   const issues = dailyData.issues;
@@ -62,20 +65,20 @@ export async function renderHome(root) {
 
   const hero = latest ? `<section class="hero" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-top"><span class="hero-pill">今日经营简报</span><span class="hero-date">数据截至 ${esc(meta.build_date)} · 最新一期 ${esc(latest.date)}</span></div>
+      <div class="hero-top"><span class="hero-pill">${esc(t('home.hero.pill'))}</span><span class="hero-date">${esc(t('side.updated', { date: meta.build_date }))} · ${esc(t('home.latest_issue'))} ${esc(latest.date)}</span></div>
       <h1 id="hero-title">${esc(latest.title)}</h1>
       <p class="hero-lead">${esc(latest.lead)}</p>
       <ul class="hero-points">${(latest.summary_30s || []).slice(0, 3).map((p, i) => { const t = latest.items[i]; return `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${t ? `<a href="/item/${esc(t.slug)}">${esc(p)}</a>` : esc(p)}</p></li>`; }).join('')}</ul>
       <div class="hero-stats">
-        <div><strong class="num">${new Set(latest.items.map((i) => i.id)).size}</strong><span>今日情报</span></div>
-        <div><strong class="num">${latest.actions.length}</strong><span>今日动作</span></div>
-        <div><strong class="num">${latest.risks.length}</strong><span>风险提示</span></div>
+        <div><strong class="num">${new Set(latest.items.map((i) => i.id)).size}</strong><span>${esc(t('home.stats.intel'))}</span></div>
+        <div><strong class="num">${latest.actions.length}</strong><span>${esc(t('home.stats.actions'))}</span></div>
+        <div><strong class="num">${latest.risks.length}</strong><span>${esc(t('home.stats.risks'))}</span></div>
       </div>
-      <div class="hero-actions"><a class="btn btn-gold" href="/daily/${esc(latest.date)}">读今日日报 ${ic('arrow-right')}</a><a class="btn btn-ghost-dark" href="/toolkit/image">打开 AI 人像图片标识</a></div>
-    </section>` : `<section class="hero hero-empty"><div class="hero-top"><span class="hero-pill">今日经营简报</span><span class="hero-date">数据截至 ${esc(meta.build_date)}</span></div><h1 id="hero-title">暂无日报</h1><p class="hero-lead">当前没有已发布的日报，情报流与热点榜仍可正常阅读。</p></section>`;
+      <div class="hero-actions"><a class="btn btn-gold" href="/daily/${esc(latest.date)}">${esc(t('home.hero.read_daily'))} ${ic('arrow-right')}</a><a class="btn btn-ghost-dark" href="/breakout">${esc(t('home.hero.open_breakout'))}</a></div>
+    </section>` : `<section class="hero hero-empty"><div class="hero-top"><span class="hero-pill">${esc(t('home.hero.pill'))}</span><span class="hero-date">${esc(t('side.updated', { date: meta.build_date }))}</span></div><h1 id="hero-title">${esc(t('home.no_daily'))}</h1><p class="hero-lead">${esc(t('home.no_daily_text'))}</p></section>`;
 
   const actionPanel = latest
-    ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Today's actions</span><h2>日报今日动作</h2></div><a class="text-link" href="/daily/${esc(latest.date)}">看日报</a></div>${actionList(`daily:${latest.date}`, latest.actions)}<p class="panel-note">来自最新一期日报；单条情报本身不一定要有动作。</p></section>`
+    ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Today's actions</span><h2>${esc(t('home.actions.title'))}</h2></div><a class="text-link" href="/daily/${esc(latest.date)}">${esc(t('home.actions.view'))}</a></div>${actionList(`daily:${latest.date}`, latest.actions)}<p class="panel-note">${esc(t('home.actions.note'))}</p></section>`
     : `<section class="panel side-panel"><div class="side-head"><h2>今日动作清单</h2></div><p class="muted">暂无日报，也就没有今日动作。</p></section>`;
 
   const review = [
@@ -88,28 +91,29 @@ export async function renderHome(root) {
     <div class="home-grid">
       <div class="home-main">
         ${hero}
+        ${breakoutTop3Html(breakoutsData)}
         <section class="panel hot-panel" aria-labelledby="home-hot-title">
-          <div class="panel-head"><div><span class="eyebrow">Trending now</span><h2 id="home-hot-title">热点榜 <small>Top 5</small></h2></div><a class="text-link" href="/hot">查看 Top 30 ${ic('arrow-right')}</a></div>
+          <div class="panel-head"><div><span class="eyebrow">Trending now</span><h2 id="home-hot-title">${esc(t('home.hot.title'))} <small>Top 5</small></h2></div><a class="text-link" href="/hot">${esc(t('home.hot.view'))} ${ic('arrow-right')}</a></div>
           <div class="hot-list">${hot.map((it, i) => hotRow(it, i + 1, maxHeat, meta)).join('')}</div>
           <p class="panel-note">热度是站内相对值：决策分×10 + 来源权重×120 + 编辑加权（0/20/40），不是 Amazon 搜索指数或真实流量。</p>
         </section>
         <section class="home-feed" aria-labelledby="home-feed-title">
-          <div class="section-head"><div><span class="eyebrow">Latest intelligence</span><h2 id="home-feed-title">最新情报 <small>共 ${items.length} 条</small></h2></div><a class="text-link" href="/all">全部情报 ${ic('arrow-right')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">Latest intelligence</span><h2 id="home-feed-title">${esc(t('home.feed.title'))} <small>${esc(t('home.feed.count', { n: items.length }))}</small></h2></div><a class="text-link" href="/all">${esc(t('home.feed.all'))} ${ic('arrow-right')}</a></div>
           <div id="home-feed-list"></div>
           <div class="load-more-wrap"><button type="button" class="btn btn-ghost" id="home-load-more"></button></div>
         </section>
       </div>
       <aside class="home-side" aria-label="今日侧栏">
         ${actionPanel}
-        <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>工具速用</h2></div><a class="text-link" href="/toolkit/image">全部</a></div>
-          <a href="/toolkit/image"><span class="quick-ic">${ic('shield')}</span><span><b>AI 人像图片标识</b><small>写入 XMP contains-synthetic-performer</small></span>${ic('arrow-right')}</a>
-          <a href="/toolkit/packing"><span class="quick-ic">${ic('box')}</span><span><b>装箱单生成</b><small>箱号 × SKU 数量矩阵</small></span>${ic('arrow-right')}</a>
+        <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>${esc(t('home.toolkit.title'))}</h2></div><a class="text-link" href="/toolkit/image">${esc(t('home.toolkit.all'))}</a></div>
+          <a href="/toolkit/image"><span class="quick-ic">${ic('shield')}</span><span><b>${esc(t('home.toolkit.image'))}</b><small>${esc(t('home.quick.image_sub'))}</small></span>${ic('arrow-right')}</a>
+          <a href="/toolkit/packing"><span class="quick-ic">${ic('box')}</span><span><b>${esc(t('home.toolkit.packing'))}</b><small>${esc(t('home.quick.packing_sub'))}</small></span>${ic('arrow-right')}</a>
         </section>
-        <section class="panel side-panel review-panel"><div class="side-head"><div><span class="eyebrow">Weekly review</span><h2>本周复盘问题</h2></div></div>
+        <section class="panel side-panel review-panel"><div class="side-head"><div><span class="eyebrow">Weekly review</span><h2>${esc(t('home.review.title'))}</h2></div></div>
           <ol class="review-list">${review.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-          <p class="panel-note">编辑固定题，不自动生成。</p>
+          <p class="panel-note">${esc(t('home.review.note'))}</p>
         </section>
-        <a class="radar-promo" href="/radar"><span class="eyebrow">Seller pain radar</span><strong>卖家痛点雷达</strong><p>${meta.counts.inspirations.toLocaleString('en-US')} 条真实需求、开源项目与新增信号</p><span class="promo-link">去雷达看看 ${ic('arrow-right')}</span></a>
+        <a class="radar-promo" href="/radar"><span class="eyebrow">Seller pain radar</span><strong>${esc(t('home.radar.title'))}</strong><p>${esc(t('home.radar.text', { n: meta.counts.inspirations.toLocaleString('en-US') }))}</p><span class="promo-link">${esc(t('home.radar.link'))} ${ic('arrow-right')}</span></a>
       </aside>
     </div>
   </div>`;
@@ -128,10 +132,10 @@ export async function renderHome(root) {
       g.items.push(it);
     }
     listEl.innerHTML = groups.map((g) => `<div class="timeline-group">
-      <div class="timeline-date"><span class="timeline-dot" aria-hidden="true"></span><div><b>${fmtDate(g.date)}</b><small>${g.date === meta.build_date ? '今日收录' : '收录'} · ${groupCount.get(g.date)} 条</small></div></div>
+      <div class="timeline-date"><span class="timeline-dot" aria-hidden="true"></span><div><b>${fmtDate(g.date)}</b><small>${esc(g.date === meta.build_date ? t('home.today') : t('home.collected'))} · ${esc(t('home.feed.count', { n: groupCount.get(g.date) }))}</small></div></div>
       <div class="feed-stack">${g.items.map((it) => feedCard(it, meta)).join('')}</div></div>`).join('');
     const left = items.length - visible;
-    moreBtn.textContent = left > 0 ? `加载更多（还有 ${left} 条）` : '已显示全部情报';
+    moreBtn.textContent = left > 0 ? t('home.more', { n: left }) : t('home.all_shown');
     moreBtn.disabled = left <= 0;
     moreBtn.hidden = left <= 0;
   };
@@ -156,7 +160,7 @@ export async function renderFeed(root, params) {
   if (!['latest', 'score', 'heat'].includes(state.sort)) state.sort = 'latest';
 
   root.innerHTML = `<div class="page feed-page">
-    ${pageHead('All intelligence', '全部情报', `编辑精选的 ${items.length} 条深度情报：每条都有事实摘要、详细解读、影响判断和原文链接。不是全量自动抓取，也不再用研究信号凑数。`, `<div class="page-head-mark" aria-hidden="true">${ic('feed')}<span>${items.length} 条<br>编辑精选</span></div>`)}
+    ${pageHead('All intelligence', t('route.feed.title'), t('route.feed.desc'), `<div class="page-head-mark" aria-hidden="true">${ic('feed')}<span>${items.length}<br>${esc(t('feed.editorial'))}</span></div>`)}
     <section class="panel filter-panel" aria-label="筛选条件">
       <label class="search-field"><span class="sr-only">搜索情报</span>${ic('search')}<input type="search" id="feed-q" placeholder="搜索标题、摘要、标签或来源…" value="${esc(state.q)}" autocomplete="off"></label>
       <div class="chips" role="group" aria-label="分类">${[{ key: '', label: '全部', count: items.length }, ...meta.categories].map((c) => `<button type="button" class="chip ${state.cat === c.key ? 'is-active' : ''}" data-feed-cat="${esc(c.key)}" aria-pressed="${state.cat === c.key}">${esc(c.label)} <small>${c.count}</small></button>`).join('')}</div>
@@ -239,7 +243,7 @@ export async function renderHot(root, params) {
   const counts = Object.fromEntries(ranges.map((r) => [r.key, items.filter((it) => inRange(it, r.key)).length]));
 
   root.innerHTML = `<div class="page hot-page">
-    ${pageHead('Trending', '热点榜', '按站内热度排序的编辑精选 Top 30。热度来自决策分、来源权重与编辑加权，不是全网讨论量；点开先看事实摘要与详细解读，不再把任务清单当正文。', `<div class="page-head-mark" aria-hidden="true">${ic('flame')}<span>数据截至<br>${esc(meta.build_date)}</span></div>`)}
+    ${pageHead('Trending', t('route.hot.title'), t('route.hot.desc'), `<div class="page-head-mark" aria-hidden="true">${ic('flame')}<span>${esc(t('breakout.updated', { date: meta.build_date }))}</span></div>`)}
     <section class="panel formula-brief"><div>${ic('info')}<p><b>热度公式</b> <code>floor(决策分 × 10 + 来源权重 × 120 + 编辑加权 + 0.5)</code>；编辑加权为 0 / 20 / 40。首版没有历史基线，变化统一显示“—”，不参与变化排序。</p></div></section>
     <div class="range-tabs" role="tablist" aria-label="时间范围">${ranges.map((r) => `<button type="button" class="range-tab ${r.key === range ? 'is-active' : ''}" data-hot-range="${r.key}" role="tab" aria-selected="${r.key === range}">${r.label} <small>${counts[r.key]}</small></button>`).join('')}</div>
     <div id="hot-full" class="hot-full"></div>
@@ -268,7 +272,7 @@ export async function renderDailyList(root) {
   const [meta, dailyData] = await Promise.all([api('/api/v1/meta.json'), api('/api/v1/daily.json')]);
   const issues = dailyData.issues;
   root.innerHTML = `<div class="page daily-list-page">
-    ${pageHead('Daily brief', '日报', '每一期都是编辑发布日：先读 30 秒版，再看晨会版与今日动作。日报日期不等于所有引用情报的发布日期，每条情报保留自己的来源日期。', `<div class="page-head-mark" aria-hidden="true">${ic('daily')}<span>共 ${issues.length} 期<br>手动维护</span></div>`)}
+    ${pageHead('Daily brief', t('route.daily.title'), t('route.daily.desc'), `<div class="page-head-mark" aria-hidden="true">${ic('daily')}<span>${issues.length} · ${esc(t('breakout.updated', { date: meta.build_date }))}</span></div>`)}
     ${issues.length ? `<div class="daily-cards">${issues.map((it, i) => `<a class="daily-card panel ${i === 0 ? 'is-latest' : ''}" href="/daily/${esc(it.date)}">
       <div class="daily-card-date"><span class="eyebrow">${i === 0 ? 'Latest issue' : 'Issue'}</span><b class="num">${esc(it.date)}</b><small>${esc(it.subtitle)}</small></div>
       <div class="daily-card-main"><h2>${esc(it.title)}</h2><p>${esc(it.lead)}</p><div class="daily-card-meta"><span>${it.items.length} 条情报</span><span>${it.actions.length} 个动作</span><span>${it.risks.length} 条风险</span></div></div>
@@ -365,7 +369,7 @@ export async function renderItem(root, slug) {
 }
 
 export async function renderNotFound(root, message = '') {
-  root.innerHTML = `<div class="page notfound-page"><div class="notfound panel"><span class="notfound-code num">404</span><h1>这条路径不在情报站里</h1><p>${esc(message || '链接可能已失效，或者地址有误。你可以回首页，或搜索站内内容。')}</p><div class="notfound-actions"><a class="btn btn-gold" href="/">回首页</a><a class="btn" href="/all">去全部情报</a><button type="button" class="btn btn-ghost" data-search-open>${ic('search')}搜索内容</button></div></div></div>`;
+  root.innerHTML = `<div class="page notfound-page"><div class="notfound panel"><span class="notfound-code num">404</span><h1>${esc(t('notfound.heading'))}</h1><p>${esc(message || t('notfound.text'))}</p><div class="notfound-actions"><a class="btn btn-gold" href="/">${esc(t('notfound.home'))}</a><a class="btn" href="/all">${esc(t('notfound.all'))}</a><button type="button" class="btn btn-ghost" data-search-open>${ic('search')}${esc(t('notfound.search'))}</button></div></div></div>`;
 }
 
 // __PART2__
@@ -511,15 +515,23 @@ export async function renderTools(root) {
   const data = await api('/api/v1/tools.json');
   const tools = data.tools;
   root.innerHTML = `<div class="page tools-page">
-    ${pageHead('Self-developed skills', '工具与开源', '这里只保留站主自研的 3 个 Amazon Skill：图片、文案、视频。第三方工具与开源项目已撤销收录，不再做工具站导购。', `<div class="page-head-mark" aria-hidden="true">${ic('tools')}<span>3 个<br>自研 Skill</span></div>`)}
-    <section class="panel formula-brief tool-disclaimer"><div>${ic('info')}<p><b>这 3 个 Skill 是工作流，不是在线 SaaS。</b> 通过支持 <code>SKILL.md</code> 的智能体加载；当前未公开分发，所以不提供外链下载。页面只说明能力边界与适用场景。</p></div></section>
-    <div class="tools-grid">${tools.map((t) => `<article class="tool-card panel" id="tool-${esc(t.id)}">
-      <div class="tool-top"><span class="tool-type type-${esc(t.tool_type)}">${TOOL_TYPE_LABEL[t.tool_type] || t.tool_type}</span><span class="tier tier-${esc(t.tier)}">${esc(t.tier)}</span><span class="tool-id num">${esc(t.id)}</span></div>
-      <h3>${esc(t.name)}</h3><p class="tool-provider">${esc(t.provider)} · ${esc(t.category)}</p>
-      <p class="tool-best"><b>适用</b>${esc(t.best_for)}</p><p class="tool-not"><b>不适用</b>${esc(t.not_for)}</p>
-      <dl class="tool-facts"><div><dt>接入</dt><dd>${esc(t.access)}</dd></div><div><dt>版本/许可</dt><dd>${esc(t.license)}</dd></div><div><dt>快照</dt><dd>${fmtDate(t.snapshot_date)}</dd></div></dl>
-      <details class="tool-more"><summary>能力说明</summary><p>${esc(t.description)}</p></details>
-      <div class="tool-foot"><span class="tool-level">${esc(t.source_level)}</span><span class="tool-level">${t.url ? `<a class="text-link" href="${esc(t.url)}" target="_blank" rel="noopener">查看来源 ${ic('external')}</a>` : '未公开分发'}</span></div>
+    ${pageHead('Self-developed skills', t('tools.title'), t('tools.lede'), `<div class="page-head-mark" aria-hidden="true">${ic('tools')}<span>3<br>${esc(t('tools.mark'))}</span></div>`)}
+    <section class="panel formula-brief tool-disclaimer"><div>${ic('info')}<p>${esc(t('tools.note'))}</p></div></section>
+    <div class="tools-grid">${tools.map((tool, i) => `<article class="tool-card panel tool-row" id="tool-${esc(tool.id)}">
+      <div class="tool-ident">
+        <div class="tool-ident-top"><span class="tool-index num">${String(i + 1).padStart(2, '0')}</span><span class="tool-type type-${esc(tool.tool_type)}">${TOOL_TYPE_LABEL[tool.tool_type] || tool.tool_type}</span><span class="tier tier-${esc(tool.tier)}">${esc(tool.tier)}</span><span class="tool-id num">${esc(tool.id)}</span></div>
+        <h3>${esc(tool.name)}</h3><p class="tool-provider">${esc(tool.provider)} · ${esc(tool.category)}</p>
+        <div class="tool-tags">${(tool.tags || []).map((tag) => `<span class="tag">${esc(tag)}</span>`).join('')}</div>
+      </div>
+      <div class="tool-body">
+        <p class="tool-best"><b>${esc(t('tools.best'))}</b>${esc(tool.best_for)}</p>
+        <p class="tool-not"><b>${esc(t('tools.not'))}</b>${esc(tool.not_for)}</p>
+        <details class="tool-more" open><summary>${esc(t('tools.more'))}</summary><p>${esc(tool.description)}</p></details>
+      </div>
+      <div class="tool-side">
+        <dl class="tool-facts"><div><dt>${esc(t('tools.access'))}</dt><dd>${esc(tool.access)}</dd></div><div><dt>${esc(t('tools.version'))}</dt><dd>${esc(tool.license)}</dd></div><div><dt>${esc(t('tools.snapshot'))}</dt><dd>${fmtDate(tool.snapshot_date)}</dd></div></dl>
+        <div class="tool-foot"><span class="tool-level">${esc(tool.source_level)}</span><span class="tool-level">${tool.url ? `<a class="text-link" href="${esc(tool.url)}" target="_blank" rel="noopener">${esc(t('common.source'))} ${ic('external')}</a>` : esc(t('tools.unpublished'))}</span></div>
+      </div>
     </article>`).join('')}</div>
   </div>`;
 }
@@ -532,7 +544,7 @@ export async function renderLibrary(root, params) {
   let cat = params.get('cat') || '';
   if (!cats.includes(cat)) cat = '';
   root.innerHTML = `<div class="page library-page">
-    ${pageHead('Beginner playbooks', '实战手册', '新手教程系列：12 篇从注册店铺、上架 Listing、发物流到广告调整的入门手册。每篇都有步骤、今天就能做的清单、常见误区与来源。', `<div class="page-head-mark" aria-hidden="true">${ic('book')}<span>12 篇<br>新手教程</span></div>`)}
+    ${pageHead('Beginner playbooks', t('library.title'), t('library.lede'), `<div class="page-head-mark" aria-hidden="true">${ic('book')}<span>12<br>${esc(t('library.mark'))}</span></div>`)}
     <div class="chips lib-chips" role="group" aria-label="手册分类"><button type="button" class="chip ${cat === '' ? 'is-active' : ''}" data-lib-cat="" aria-pressed="${cat === ''}">全部 <small>${playbooks.length}</small></button>${cats.map((c) => `<button type="button" class="chip ${cat === c ? 'is-active' : ''}" data-lib-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(c)} <small>${playbooks.filter((p) => p.category === c).length}</small></button>`).join('')}</div>
     <div id="library-grid" class="library-grid"></div>
   </div>`;
@@ -593,8 +605,8 @@ export async function renderPrompts(root, params) {
   const pending = meta.prompt_review_count || 3;
   if (!prompts.length) {
     root.innerHTML = `<div class="page prompts-page">
-      ${pageHead('Prompt library', 'Prompt 合集', 'Prompt 模板正在审核，暂未发布。站主确认后只上线 3 个模板，不放入低质量内容。', `<div class="page-head-mark" aria-hidden="true">${ic('prompt')}<span>${pending} 个<br>候选待审核</span></div>`)}
-      <section class="panel empty-state prompt-pending">${ic('prompt')}<h3>${pending} 个候选模板待站主审核</h3><p>原 10 个 Prompt 已收起，只保留 3 个候选：Listing 合规与可读性审计、评论与退货 VOC 主题挖掘、广告搜索词报告审计。审核通过后再上线完整内容。</p><p class="panel-note">审核前不向公开 API 导出候选全文；站主确认后再写入 prompts 数据并重新构建。</p></section>
+      ${pageHead('Prompt library', t('route.prompts.title'), t('route.prompts.desc'), `<div class="page-head-mark" aria-hidden="true">${ic('prompt')}<span>${pending} · ${esc(t('prompts.pending_mark'))}</span></div>`)}
+      <section class="panel empty-state prompt-pending">${ic('prompt')}<h3>${esc(t('prompts.pending_title', { n: pending }))}</h3><p>${esc(t('prompts.pending_text'))}</p><p class="panel-note">${esc(t('prompts.pending_note'))}</p></section>
     </div>`;
     return;
   }
@@ -629,7 +641,7 @@ export async function renderPrompts(root, params) {
 }
 
 /* ============================== 我的关注 ============================== */
-export async function renderWatchlist(root) {
+export async function renderWatchlist(root, params = new URLSearchParams()) {
   const [meta, itemsData, pbData, promptData, toolsData] = await Promise.all([
     api('/api/v1/meta.json'), api('/api/v1/items.json'), api('/api/v1/playbooks.json'),
     api('/api/v1/prompts.json'), api('/api/v1/tools.json'),
@@ -641,26 +653,37 @@ export async function renderWatchlist(root) {
     tool: new Map(toolsData.tools.map((i) => [i.id, i])),
   };
   const typeMeta = {
-    item: { label: '情报', icon: 'feed', href: (d) => `/item/${d.slug}`, title: (d) => d.title, meta: (d) => `${d.category} · 决策分 ${d.decision_score} · ${fmtDate(d.added_at)}` },
-    playbook: { label: '手册', icon: 'book', href: (d) => `/library/${d.slug}`, title: (d) => d.title, meta: (d) => `${d.category} · ${d.read_minutes} 分钟` },
-    prompt: { label: 'Prompt', icon: 'prompt', href: (d) => `/prompts#prompt-${d.id}`, title: (d) => d.title, meta: (d) => `${d.category} · ${d.role}` },
-    tool: { label: '工具', icon: 'tools', href: (d) => `/tools#tool-${d.id}`, title: (d) => d.name, meta: (d) => `${d.provider} · ${d.category}` },
+    item: { label: t('wl.type.item'), icon: 'feed', sites: true, href: (d) => `/item/${d.slug}`, title: (d) => d.title, meta: (d) => `${d.category} · ${t('feed.score')} ${d.decision_score} · ${fmtDate(d.added_at)}` },
+    playbook: { label: t('wl.type.playbook'), icon: 'book', sites: true, href: (d) => `/library/${d.slug}`, title: (d) => d.title, meta: (d) => `${d.category} · ${t('common.minutes', { n: d.read_minutes })}` },
+    prompt: { label: t('wl.type.prompt'), icon: 'prompt', sites: false, href: (d) => `/prompts#prompt-${d.id}`, title: (d) => d.title, meta: (d) => `${d.category} · ${d.role}` },
+    tool: { label: t('wl.type.tool'), icon: 'tools', sites: false, href: (d) => `/tools#tool-${d.id}`, title: (d) => d.name, meta: (d) => `${d.provider} · ${d.category}` },
   };
-  const favs = store.favorites.items.map((f) => ({ ...f, data: maps[f.type]?.get(f.id) })).filter((f) => f.data);
+  const allFavs = store.favorites.items.map((f) => ({ ...f, data: maps[f.type]?.get(f.id) })).filter((f) => f.data);
   const topics = store.favorites.topics;
+  const siteCounts = new Map();
+  allFavs.forEach((f) => (f.data.sites || []).forEach((s) => siteCounts.set(s, (siteCounts.get(s) || 0) + 1)));
+  const siteOrder = ['全球', '美国', '欧洲', '日本', '中东', '墨西哥'];
+  const siteKeys = [...siteCounts.keys()].sort((a, b) => siteOrder.indexOf(a) - siteOrder.indexOf(b));
+  let activeSite = params.get('site') || '';
+  if (!siteCounts.has(activeSite)) activeSite = '';
+  const favs = activeSite ? allFavs.filter((f) => (f.data.sites || []).includes(activeSite)) : allFavs;
   const groups = FAV_TYPES.map((type) => ({ type, entries: favs.filter((f) => f.type === type) })).filter((g) => g.entries.length);
 
-  const favHtml = favs.length ? groups.map((g) => `<section class="panel wl-section"><div class="section-head"><div><span class="eyebrow">${esc(typeMeta[g.type].label)}</span><h2>收藏的${esc(typeMeta[g.type].label)} <small>${g.entries.length}</small></h2></div></div><div class="wl-list">${g.entries.map((f) => {
+  const siteFilter = allFavs.length ? `<section class="panel wl-section wl-site-filter"><div class="section-head"><div><span class="eyebrow">Site tags</span><h2>${esc(t('watchlist.site_filter'))} <small>${siteKeys.length}</small></h2></div>${activeSite ? `<button type="button" class="text-link wl-clear-site" data-wl-site="">${esc(t('watchlist.clear_site'))}</button>` : ''}</div><div class="chips wl-site-chips"><button type="button" class="chip ${activeSite === '' ? 'is-active' : ''}" data-wl-site="" aria-pressed="${activeSite === ''}">${esc(t('watchlist.site_all'))} <small>${allFavs.length}</small></button>${siteKeys.map((s) => `<button type="button" class="chip ${activeSite === s ? 'is-active' : ''}" data-wl-site="${esc(s)}" aria-pressed="${activeSite === s}">${esc(siteLabel(s))} <small>${siteCounts.get(s)}</small></button>`).join('')}</div><p class="panel-note">${esc(t('watchlist.site_hint'))}</p></section>` : '';
+  const groupHtml = groups.map((g) => `<section class="panel wl-section"><div class="section-head"><div><span class="eyebrow">${esc(typeMeta[g.type].label)}</span><h2>${esc(t('wl.saved'))} ${esc(typeMeta[g.type].label)} <small>${g.entries.length}</small></h2></div></div><div class="wl-list">${g.entries.map((f) => {
     const tm = typeMeta[f.type];
-    return `<div class="wl-row"><span class="wl-type">${ic(tm.icon)}${esc(tm.label)}</span><div class="wl-main"><a href="${esc(tm.href(f.data))}"><b>${esc(tm.title(f.data))}</b></a><small>${esc(tm.meta(f.data))}</small></div>${favButton(f.type, f.id, true)}</div>`;
-  }).join('')}</div></section>`).join('') : emptyState('bookmark', '还没有收藏', '在情报、手册、Prompt 或工具卡片上点“收藏”，它们会出现在这里。收藏只保存在这台设备的浏览器里。', '<a class="btn btn-gold" href="/">去精选</a><a class="btn" href="/all">看全部情报</a>');
+    return `<div class="wl-row"><span class="wl-type">${ic(tm.icon)}${esc(tm.label)}</span><div class="wl-main"><a href="${esc(tm.href(f.data))}"><b>${esc(tm.title(f.data))}</b></a><small>${esc(tm.meta(f.data))}</small>${tm.sites && (f.data.sites || []).length ? `<span class="wl-sites">${siteTags(f.data)}</span>` : ''}</div>${favButton(f.type, f.id, true)}</div>`;
+  }).join('')}</div></section>`).join('');
+  const favHtml = allFavs.length
+    ? siteFilter + (favs.length ? groupHtml : emptyState('bookmark', t('watchlist.no_site'), t('watchlist.no_site_hint'), `<button type="button" class="btn" data-wl-site="">${esc(t('watchlist.clear_site'))}</button>`))
+    : emptyState('bookmark', '还没有收藏', '在情报、手册、Prompt 或工具卡片上点“收藏”，它们会出现在这里。收藏只保存在这台设备的浏览器里。', '<a class="btn btn-gold" href="/">去精选</a><a class="btn" href="/all">看全部情报</a>');
 
   root.innerHTML = `<div class="page watchlist-page">
-    ${pageHead('My watchlist', '我的关注', '收藏与主题订阅只保存在这台设备的浏览器里：没有账号、没有跟踪、没有 Cookie，也不会发送邮件或微信推送。', `<div class="page-head-mark" aria-hidden="true">${ic('bookmark')}<span>本地保存<br>可导出 JSON</span></div>`)}
+    ${pageHead('My watchlist', t('watchlist.title'), t('watchlist.lede'), `<div class="page-head-mark" aria-hidden="true">${ic('bookmark')}<span>${esc(t('watchlist.mark'))}</span></div>`)}
     ${store.available ? '' : `<div class="inline-warning" role="status">${ic('alert')}<span>当前浏览器禁用了本地存储：收藏只保存在内存，关闭页面后会丢失。你仍可导出 JSON 备份。</span></div>`}
-    <div class="wl-stats"><div class="panel"><span>已收藏</span><strong class="num">${favs.length}</strong><small>条内容</small></div><div class="panel"><span>已订阅主题</span><strong class="num">${topics.length}</strong><small>个分类</small></div><div class="panel"><span>本地存储</span><strong class="num">${store.available ? '可用' : '不可用'}</strong><small>${store.available ? '关闭页面后仍保留' : '仅本次会话'}</small></div></div>
+    <div class="wl-stats"><div class="panel"><span>已收藏</span><strong class="num">${allFavs.length}</strong><small>条内容</small></div><div class="panel"><span>已订阅主题</span><strong class="num">${topics.length}</strong><small>个分类</small></div><div class="panel"><span>本地存储</span><strong class="num">${store.available ? '可用' : '不可用'}</strong><small>${store.available ? '关闭页面后仍保留' : '仅本次会话'}</small></div></div>
     <div class="wl-layout">
-      <div class="wl-main-col">${favHtml}
+      <div class="wl-main-col"><div id="wl-fav-area">${favHtml}</div>
         <section class="panel wl-section topic-section"><div class="section-head"><div><span class="eyebrow">Topics</span><h2>主题订阅 <small>${topics.length} / ${meta.categories.length}</small></h2></div></div><p class="section-desc">选择你关注的分类。订阅只记录在本机，用于回看与导出；本站不提供推送，也不会替你自动追踪更新。</p><div class="chips topic-chips">${meta.categories.map((c) => `<button type="button" class="chip ${topics.includes(c.label) ? 'is-active' : ''}" data-topic="${esc(c.label)}" aria-pressed="${topics.includes(c.label)}">${esc(c.label)} <small>${c.count}</small></button>`).join('')}</div></section>
       </div>
       <aside class="wl-side">
@@ -678,6 +701,15 @@ export async function renderWatchlist(root) {
   </div>`;
 
   root.querySelectorAll('[data-topic]').forEach((btn) => btn.addEventListener('click', () => store.toggleTopic(btn.dataset.topic)));
+  root.querySelector('#wl-fav-area')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-wl-site]');
+    if (!btn) return;
+    const site = btn.dataset.wlSite || '';
+    const q = new URLSearchParams();
+    if (site) q.set('site', site);
+    history.replaceState(null, '', `/watchlist${site ? `?site=${encodeURIComponent(site)}` : ''}`);
+    renderWatchlist(root, q);
+  });
   const statusEl = root.querySelector('#wl-status');
   const setStatus = (msg, kind = '') => { statusEl.textContent = msg; statusEl.className = `import-status ${kind}`; };
   const textarea = root.querySelector('#wl-import-text');
@@ -764,17 +796,21 @@ export async function renderNav(root) {
   const nav = await api('/api/v1/nav.json');
   const sections = nav.sections || [];
   const total = (nav.quick || []).length + sections.reduce((n, sec) => n + (sec.links || []).length, 0);
+  const iconOf = (l, cls = '') => (l.icon
+    ? `<span class="nav-ico ${cls}"><img src="/assets/nav/${esc(l.icon)}" width="36" height="36" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback');this.remove()"></span>`
+    : `<span class="nav-ico nav-ico-fallback ${cls}" aria-hidden="true">${esc((l.name || '?').slice(0, 1))}</span>`);
   const linkCard = (l) => `<a class="nav-link-card" href="${esc(l.url)}" target="_blank" rel="noopener">
-    <span class="nav-link-top"><b>${esc(l.name)}</b>${l.tag ? `<em>${esc(l.tag)}</em>` : ''}</span>
-    <small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span>
+    ${iconOf(l)}
+    <span class="nav-link-body"><span class="nav-link-top"><b>${esc(l.name)}</b>${l.tag ? `<em>${esc(l.tag)}</em>` : ''}</span>
+    <small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span>
   </a>`;
   root.innerHTML = `<div class="page nav-page">
-    ${pageHead('Seller navigation', '卖家导航', '只收刚需入口：亚马逊官方后台、站点前台、选品榜单、物流追踪、知识产权与合规、收款官方入口。没有广告位，没有服务商推广链接。', `<div class="page-head-mark" aria-hidden="true">${ic('compass')}<span>${total} 个<br>官方/刚需入口</span></div>`)}
-    <section class="panel nav-note"><div>${ic('info')}<p>${esc(nav.note)} 更新于 ${fmtDate(nav.updated_at)}；外链均指向第三方官网，本站不收取佣金，也不对其内容、费率与政策负责。</p></div></section>
-    <section class="nav-quick-section" aria-labelledby="nav-quick-title"><div class="section-head"><div><span class="eyebrow">Quick access</span><h2 id="nav-quick-title">常用直达</h2></div></div>
-      <div class="nav-quick-grid">${(nav.quick || []).map((l) => `<a class="nav-quick-card" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.name)}</b><small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></a>`).join('')}</div>
+    ${pageHead('Seller navigation', t('nav.title'), t('nav.lede'), `<div class="page-head-mark" aria-hidden="true">${ic('compass')}<span>${total}<br>${esc(t('nav.mark'))}</span></div>`)}
+    <section class="panel nav-note"><div>${ic('info')}<p>${esc(nav.note)} ${esc(t('nav.updated', { date: fmtDate(nav.updated_at) }))}</p></div></section>
+    <section class="nav-quick-section" aria-labelledby="nav-quick-title"><div class="section-head"><div><span class="eyebrow">Quick access</span><h2 id="nav-quick-title">${esc(t('nav.quick'))}</h2></div></div>
+      <div class="nav-quick-grid">${(nav.quick || []).map((l) => `<a class="nav-quick-card" href="${esc(l.url)}" target="_blank" rel="noopener">${iconOf(l)}<span class="nav-quick-body"><b>${esc(l.name)}</b><small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></span></a>`).join('')}</div>
     </section>
-    ${sections.map((sec) => `<section class="panel nav-section" id="nav-${esc(sec.id)}"><div class="section-head"><div><span class="eyebrow">Directory</span><h2>${esc(sec.title)}</h2><p class="section-desc">${esc(sec.desc || '')}</p></div><span class="section-hint">${(sec.links || []).length} 个入口</span></div>
+    ${sections.map((sec) => `<section class="panel nav-section" id="nav-${esc(sec.id)}"><div class="section-head"><div><span class="eyebrow">Directory</span><h2>${esc(sec.title)}</h2><p class="section-desc">${esc(sec.desc || '')}</p></div><span class="section-hint">${esc(t('nav.entries', { n: (sec.links || []).length }))}</span></div>
       <div class="nav-grid">${(sec.links || []).map(linkCard).join('')}</div>
     </section>`).join('')}
     <p class="panel-note nav-foot-note">收录标准：官方后台、官方规则、官方榜单、承运商查询、知识产权/合规官方入口、收款服务商官网。发现失效链接可在获取本站的渠道反馈。不接广告、不接付费收录。</p>

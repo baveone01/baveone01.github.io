@@ -619,6 +619,222 @@
       "rank": 80
     },
     {
+      "type": "breakout",
+      "id": "BP-01",
+      "slug": "winter-windshield-cover",
+      "title": "冬季挡风玻璃防霜罩",
+      "text": "汽车用品 11月–2月 冬季降温带动汽车防霜用品搜索与榜单排名同步上升；轻小件、客单价 29.99 美元，适合用场景图讲清安装与收纳。 windshield cover frost guard winter car accessories",
+      "tags": [
+        "汽车用品",
+        "seasonal",
+        "中",
+        "中高",
+        "windshield cover",
+        "frost guard",
+        "winter car accessories"
+      ],
+      "url": "/breakout/winter-windshield-cover",
+      "rank": 87
+    },
+    {
+      "type": "breakout",
+      "id": "BP-02",
+      "slug": "valentine-heart-mold",
+      "title": "情人节心形硅胶模具套装",
+      "text": "家居烘焙 1月–2月 情人节前烘焙与手工礼物的搜索提前升温；低客单、易组合套装，适合节日前 6–8 周上新。 heart silicone mold valentine baking heart cake pan",
+      "tags": [
+        "家居烘焙",
+        "seasonal",
+        "中低",
+        "中高",
+        "heart silicone mold",
+        "valentine baking",
+        "heart cake pan"
+      ],
+      "url": "/breakout/valentine-heart-mold",
+      "rank": 84
+    },
+    {
+      "type": "breakout",
+      "id": "BP-03",
+      "slug": "garden-drip-irrigation",
+      "title": "可调节花园滴灌套装",
+      "text": "园艺户外 3月–6月 春季园艺恢复，滴灌套装搜索与排名同步走高；客单价 34.99 美元，利润空间较好。 drip irrigation kit garden watering system raised bed irrigation",
+      "tags": [
+        "园艺户外",
+        "seasonal",
+        "中",
+        "中",
+        "drip irrigation kit",
+        "garden watering system",
+        "raised bed irrigation"
+      ],
+      "url": "/breakout/garden-drip-irrigation",
+      "rank": 80
+    },
+    {
+      "type": "breakout",
+      "id": "BP-04",
+      "slug": "silicone-food-bags",
+      "title": "可重复使用硅胶保鲜袋",
+      "text": "厨房收纳 全年 厨房收纳与环保替代需求持续；搜索稳定上升，非节日依赖，适合长线补货。 silicone food bags reusable storage bags kitchen organization",
+      "tags": [
+        "厨房收纳",
+        "year_round",
+        "中",
+        "中",
+        "silicone food bags",
+        "reusable storage bags",
+        "kitchen organization"
+      ],
+      "url": "/breakout/silicone-food-bags",
+      "rank": 77
+    },
+    {
+      "type": "breakout",
+      "id": "BP-05",
+      "slug": "portable-misting-fan",
+      "title": "便携喷雾风扇",
+      "text": "夏日户外 5月–8月 夏季高温前便携喷雾风扇搜索快速抬升；场景明确、适合短视频演示。 portable misting fan rechargeable fan summer outdoor fan",
+      "tags": [
+        "夏日户外",
+        "seasonal",
+        "中",
+        "中",
+        "portable misting fan",
+        "rechargeable fan",
+        "summer outdoor fan"
+      ],
+      "url": "/breakout/portable-misting-fan",
+      "rank": 77
+    },
+    {
+      "type": "breakout",
+      "id": "BP-06",
+      "slug": "magnetic-knife-holder",
+      "title": "磁性刀架",
+      "text": "厨房五金 全年 厨房墙面收纳趋势延续，磁性刀架搜索与评论增速同步；客单价与净利较高。 magnetic knife holder wall knife strip kitchen organizer",
+      "tags": [
+        "厨房五金",
+        "year_round",
+        "中低",
+        "中",
+        "magnetic knife holder",
+        "wall knife strip",
+        "kitchen organizer"
+      ],
+      "url": "/breakout/magnetic-knife-holder",
+      "rank": 76
+    },
+    {
+      "type": "breakout",
+      "id": "BP-07",
+      "slug": "under-sink-organizer",
+      "title": "水槽下可伸缩收纳架",
+      "text": "家居收纳 全年 水槽下空间利用是高频家居痛点；可伸缩结构带来差异化，利润较高。 under sink organizer expandable shelf bathroom cabinet storage",
+      "tags": [
+        "家居收纳",
+        "year_round",
+        "中",
+        "中",
+        "under sink organizer",
+        "expandable shelf",
+        "bathroom cabinet storage"
+      ],
+      "url": "/breakout/under-sink-organizer",
+      "rank": 75
+    },
+    {
+      "type": "breakout",
+      "id": "BP-08",
+      "slug": "travel-compression-cubes",
+      "title": "旅行压缩收纳袋套装",
+      "text": "旅行用品 全年 旅行复苏与收纳内容带动压缩收纳袋需求；轻小件、适合套装销售。 compression packing cubes travel organizer luggage compression bags",
+      "tags": [
+        "旅行用品",
+        "year_round",
+        "中",
+        "中",
+        "compression packing cubes",
+        "travel organizer",
+        "luggage compression bags"
+      ],
+      "url": "/breakout/travel-compression-cubes",
+      "rank": 75
+    },
+    {
+      "type": "breakout",
+      "id": "BP-09",
+      "slug": "pet-hair-remover",
+      "title": "宠物毛发清理刷",
+      "text": "宠物用品 全年 宠物毛发清理是全年高频需求；搜索和社媒讨论同时上升，复购与组合销售空间大。 pet hair remover dog hair remover reusable lint roller",
+      "tags": [
+        "宠物用品",
+        "year_round",
+        "中",
+        "中",
+        "pet hair remover",
+        "dog hair remover",
+        "reusable lint roller"
+      ],
+      "url": "/breakout/pet-hair-remover",
+      "rank": 75
+    },
+    {
+      "type": "breakout",
+      "id": "BP-10",
+      "slug": "clamp-led-desk-lamp",
+      "title": "夹式护眼台灯",
+      "text": "办公照明 全年 居家办公与学习场景带动夹式台灯需求；非季节性、利润空间较高。 clamp desk lamp eye care led lamp study lamp",
+      "tags": [
+        "办公照明",
+        "year_round",
+        "中",
+        "中",
+        "clamp desk lamp",
+        "eye care led lamp",
+        "study lamp"
+      ],
+      "url": "/breakout/clamp-led-desk-lamp",
+      "rank": 68
+    },
+    {
+      "type": "breakout",
+      "id": "BP-11",
+      "slug": "holiday-cookie-cutter",
+      "title": "圣诞饼干模具套装",
+      "text": "烘焙礼品 10月–12月 圣诞烘焙季带动饼干模具套装搜索与排名；低客单、易做礼品组合。 christmas cookie cutters holiday baking molds cookie cutter set",
+      "tags": [
+        "烘焙礼品",
+        "seasonal",
+        "中高",
+        "中高",
+        "christmas cookie cutters",
+        "holiday baking molds",
+        "cookie cutter set"
+      ],
+      "url": "/breakout/holiday-cookie-cutter",
+      "rank": 66
+    },
+    {
+      "type": "breakout",
+      "id": "BP-12",
+      "slug": "back-to-school-lunch-box",
+      "title": "返校季分格便当盒",
+      "text": "学生用品 7月–9月 返校季前分格便当盒搜索提前升温；家长关注易清洗与防漏，适合套装。 bento lunch box kids lunch container leakproof lunch box",
+      "tags": [
+        "学生用品",
+        "seasonal",
+        "中",
+        "中",
+        "bento lunch box",
+        "kids lunch container",
+        "leakproof lunch box"
+      ],
+      "url": "/breakout/back-to-school-lunch-box",
+      "rank": 66
+    },
+    {
       "type": "tool",
       "id": "T-01",
       "slug": "amazon-image-skill",

@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/brand/avatar-96.png">
-  <link rel="stylesheet" href="/assets/css/styles.min.css?v=1.3.0">
+  <link rel="stylesheet" href="/assets/css/styles.min.css?v=1.4.0">
 </head>
 <body>
 <a class="skip-link" href="#view">跳到主要内容</a>
@@ -55,6 +55,8 @@
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5.5v6.2c0 4.6-3.2 8.2-8 9.8-4.8-1.6-8-5.2-8-9.8V5.5z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 17.5 9.5 11l4 3.6 7-7.6"/><path d="M14.5 7h6v6"/><path d="M3.5 21h17"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.8 2.5 4.2 5.5 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3z"/></symbol>
 </svg>
 
 <div class="app-shell">
@@ -65,25 +67,26 @@
         <span class="brand-text"><b>盐焗鸡炒饭</b><small>AMZ INTEL</small></span>
       </a>
       <nav class="side-nav" aria-label="站点导航">
-        <p class="nav-label">情报</p>
-        <a href="/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>精选</span></a>
-        <a href="/all" data-nav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span>全部情报</span></a>
-        <a href="/hot" data-nav="hot"><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg><span>热点榜</span></a>
-        <a href="/daily" data-nav="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"></use></svg><span>日报</span></a>
-        <a href="/radar" data-nav="radar"><svg class="icon" aria-hidden="true"><use href="#i-radar"></use></svg><span>卖家痛点雷达</span></a>
-        <p class="nav-label">决策</p>
-        <a href="/toolkit/image" data-nav="toolkit"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg><span>卖家工具箱</span></a>
-        <a href="/tools" data-nav="tools"><svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg><span>工具与开源</span></a>
-        <a href="/library" data-nav="library"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>实战手册</span></a>
-        <a href="/prompts" data-nav="prompts"><svg class="icon" aria-hidden="true"><use href="#i-prompt"></use></svg><span>Prompt 合集</span></a>
-        <p class="nav-label">我的</p>
-        <a href="/watchlist" data-nav="watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>我的关注</span></a>
-        <a href="/nav" data-nav="nav"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span>卖家导航</span></a>
+        <p class="nav-label" data-i18n="nav.group.intel">情报</p>
+        <a href="/" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span data-i18n="nav.home">精选</span></a>
+        <a href="/breakout" data-nav="breakout"><svg class="icon" aria-hidden="true"><use href="#i-trend"></use></svg><span data-i18n="nav.breakout">爆品榜</span></a>
+        <a href="/all" data-nav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span data-i18n="nav.feed">全部情报</span></a>
+        <a href="/hot" data-nav="hot"><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg><span data-i18n="nav.hot">热点榜</span></a>
+        <a href="/daily" data-nav="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"></use></svg><span data-i18n="nav.daily">日报</span></a>
+        <a href="/radar" data-nav="radar"><svg class="icon" aria-hidden="true"><use href="#i-radar"></use></svg><span data-i18n="nav.radar">卖家痛点雷达</span></a>
+        <p class="nav-label" data-i18n="nav.group.decision">决策</p>
+        <a href="/toolkit/image" data-nav="toolkit"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg><span data-i18n="nav.toolkit">卖家工具箱</span></a>
+        <a href="/tools" data-nav="tools"><svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg><span data-i18n="nav.tools">工具与开源</span></a>
+        <a href="/library" data-nav="library"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span data-i18n="nav.library">实战手册</span></a>
+        <a href="/prompts" data-nav="prompts"><svg class="icon" aria-hidden="true"><use href="#i-prompt"></use></svg><span data-i18n="nav.prompts">Prompt 合集</span></a>
+        <p class="nav-label" data-i18n="nav.group.mine">我的</p>
+        <a href="/watchlist" data-nav="watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span data-i18n="nav.watchlist">我的关注</span></a>
+        <a href="/nav" data-nav="nav"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span data-i18n="nav.nav">卖家导航</span></a>
       </nav>
       <div class="side-foot">
         <p data-build-date>数据截至 2027-01-01</p>
-        <p>手动维护 · 无自动推送</p>
-        <p class="side-version" data-site-version>v1.3.0</p>
+        <p data-i18n="side.manual">手动维护 · 无自动推送</p>
+        <p class="side-version" data-site-version>v1.4.0</p>
       </div>
     </div>
   </aside>
@@ -94,15 +97,16 @@
         <button type="button" id="menu-btn" class="icon-btn menu-btn" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
         <div class="topbar-title"><span class="eyebrow">AMZ INTEL</span><span class="top-date" data-build-date>数据截至 2027-01-01</span></div>
         <div class="topbar-actions">
-          <button type="button" class="search-trigger" data-search-open aria-label="打开全局搜索"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span class="search-trigger-text">搜索情报、手册、Skill…</span><kbd>/</kbd></button>
-          <a class="top-fav" href="/watchlist" aria-label="我的关注"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span id="fav-count">0</span></a>
+          <button type="button" class="search-trigger" data-search-open aria-label="打开全局搜索" data-i18n-aria="top.search_aria"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span class="search-trigger-text" data-i18n="top.search_placeholder">搜索情报、手册、Skill…</span><kbd>/</kbd></button>
+          <a class="top-fav" href="/watchlist" aria-label="我的关注" data-i18n-aria="top.watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span id="fav-count">0</span></a>
+          <label class="lang-switch" aria-label="切换语言" data-i18n-aria="lang.label"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg><select id="lang-select" aria-label="语言"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></label>
         </div>
       </div>
     </header>
     <div id="storage-notice" class="notice" role="status" hidden></div>
 
     <main id="view" tabindex="-1">
-      <div id="boot" class="page-loading" role="status"><span class="loading-mark"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span><p>正在载入情报站…</p></div>
+      <div id="boot" class="page-loading" role="status"><span class="loading-mark"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span><p data-i18n="boot.loading">正在载入情报站…</p></div>
       <noscript>
         <style>#boot{display:none}</style>
         <div class="page noscript-page">
@@ -111,27 +115,27 @@
             <h1>当前浏览器未启用 JavaScript</h1>
             <p>情报站使用原生 ES Modules 渲染页面。你仍然可以通过下面的链接访问核心内容与公开数据；启用 JavaScript 后可获得搜索、筛选、收藏与本地工具。</p>
             <nav class="noscript-nav" aria-label="无脚本导航">
-              <a href="/">精选首页</a><a href="/all">全部情报</a><a href="/hot">热点榜</a><a href="/daily">日报</a><a href="/radar">卖家痛点雷达</a><a href="/tools">工具与开源</a><a href="/library">实战手册</a><a href="/prompts">Prompt 合集</a><a href="/toolkit/image">AI 人像标识</a><a href="/toolkit/packing">装箱单生成</a><a href="/watchlist">我的关注</a><a href="/nav">卖家导航</a>
+              <a href="/">精选首页</a><a href="/breakout">爆品榜</a><a href="/all">全部情报</a><a href="/hot">热点榜</a><a href="/daily">日报</a><a href="/radar">卖家痛点雷达</a><a href="/tools">工具与开源</a><a href="/library">实战手册</a><a href="/prompts">Prompt 合集</a><a href="/toolkit/image">AI 人像标识</a><a href="/toolkit/packing">装箱单生成</a><a href="/watchlist">我的关注</a><a href="/nav">卖家导航</a>
             </nav>
-            <p class="noscript-data">公开数据入口：<a href="/api/v1/items.json">items.json</a> · <a href="/api/v1/daily.json">daily.json</a> · <a href="/api/v1/inspirations.csv">inspirations.csv</a> · <a href="/api/v1/search-index.json">search-index.json</a></p>
+            <p class="noscript-data">公开数据入口：<a href="/api/v1/items.json">items.json</a> · <a href="/api/v1/breakouts.json">breakouts.json</a> · <a href="/api/v1/daily.json">daily.json</a> · <a href="/api/v1/inspirations.csv">inspirations.csv</a> · <a href="/api/v1/search-index.json">search-index.json</a></p>
           </div>
         </div>
       </noscript>
     </main>
 
     <footer class="site-footer">
-      <p><b>盐焗鸡炒饭 · 亚马逊经营情报站</b> · 编辑整理，外链回原文。</p>
-      <p><a href="/nav">卖家导航</a> · <a href="/all">全部情报</a> · <a href="/radar">痛点雷达</a> · <span data-site-version>v1.3.0</span></p>
+      <p data-i18n="site.footer_tagline">盐焗鸡炒饭 · 亚马逊经营情报站 · 编辑整理，外链回原文。</p>
+      <p><a href="/nav" data-i18n="footer.nav">卖家导航</a> · <a href="/all" data-i18n="footer.all">全部情报</a> · <a href="/radar" data-i18n="footer.radar">痛点雷达</a> · <span data-site-version>v1.4.0</span></p>
     </footer>
   </div>
 </div>
 
 <nav class="mobile-nav" aria-label="移动端快捷导航">
-  <a href="/" data-mnav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>精选</span></a>
-  <a href="/all" data-mnav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span>情报</span></a>
-  <a href="/toolkit/image" data-mnav="toolkit"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg><span>工具</span></a>
-  <a href="/daily" data-mnav="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"></use></svg><span>日报</span></a>
-  <a href="/watchlist" data-mnav="watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>我的</span></a>
+  <a href="/" data-mnav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span data-i18n="nav.mobile.home">精选</span></a>
+  <a href="/all" data-mnav="feed"><svg class="icon" aria-hidden="true"><use href="#i-feed"></use></svg><span data-i18n="nav.mobile.feed">情报</span></a>
+  <a href="/toolkit/image" data-mnav="toolkit"><svg class="icon" aria-hidden="true"><use href="#i-calculator"></use></svg><span data-i18n="nav.mobile.tools">工具</span></a>
+  <a href="/daily" data-mnav="daily"><svg class="icon" aria-hidden="true"><use href="#i-daily"></use></svg><span data-i18n="nav.mobile.daily">日报</span></a>
+  <a href="/watchlist" data-mnav="watchlist"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span data-i18n="nav.mobile.mine">我的</span></a>
 </nav>
 
 <div id="scrim" class="scrim" hidden></div>
@@ -139,10 +143,10 @@
 <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
   <div class="search-box">
     <div class="search-head">
-      <h2 id="search-title" class="sr-only">全局搜索</h2>
+      <h2 id="search-title" class="sr-only" data-i18n="search.title">全局搜索</h2>
       <svg class="icon search-head-ic" aria-hidden="true"><use href="#i-search"></use></svg>
-      <input id="search-input" type="search" placeholder="搜索情报、手册、Skill…" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-expanded="true">
-      <button type="button" id="search-close" class="search-close" aria-label="关闭搜索"><kbd>Esc</kbd><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <input id="search-input" type="search" placeholder="搜索情报、手册、Skill…" data-i18n-placeholder="search.placeholder" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-expanded="true">
+      <button type="button" id="search-close" class="search-close" aria-label="关闭搜索" data-i18n-aria="search.close"><kbd>Esc</kbd><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
     </div>
     <p id="search-status" class="search-status" aria-live="polite"></p>
     <div id="search-results" class="search-results"></div>
@@ -151,6 +155,6 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="/assets/js/app.js?v=1.3.0"></script>
+<script type="module" src="/assets/js/app.js?v=1.4.0"></script>
 </body>
 </html>

@@ -1,28 +1,32 @@
 import { api, ic, store, syncFavButtons, syncActionCheckboxes, toast } from './core.js';
 import { initSearch, closeSearch } from './search.js';
 import * as pages from './pages.js';
+import { renderBreakout, renderBreakoutDetail } from './breakout.js';
 import { renderImageMark } from './tools/image-mark.js';
 import { renderPacking } from './tools/packing.js';
+import { initLang, setLang, t, applyI18n } from './lang.js';
 
 let meta = null;
 let renderSeq = 0;
 let currentNav = '';
 
 const routes = [
-  { re: /^\/$/, nav: 'home', title: '精选首页', desc: '今日经营简报、热点榜与最新亚马逊卖家情报。', render: (root) => pages.renderHome(root) },
-  { re: /^\/all$/, nav: 'feed', title: '全部情报', desc: '全部亚马逊卖家情报，按分类、角色与来源级别筛选。', render: (root, p) => pages.renderFeed(root, p) },
-  { re: /^\/hot$/, nav: 'hot', title: '热点榜', desc: '站内热度 Top 30，按来源日期查看近 7 天 / 近 30 天。', render: (root, p) => pages.renderHot(root, p) },
-  { re: /^\/daily$/, nav: 'daily', title: '日报', desc: '亚马逊经营日报：30 秒版、晨会版、今日动作与风险雷达。', render: (root) => pages.renderDailyList(root) },
-  { re: /^\/daily\/([^/]+)$/, nav: 'daily', title: '日报详情', desc: '日报的 30 秒版、晨会版、今日动作与风险雷达。', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
-  { re: /^\/item\/([^/]+)$/, nav: 'feed', title: '情报详情', desc: '这条情报的核心事实、详细解读、为什么值得关注与可参考做法，以及来源和决策分构成。', render: (root, p, m) => pages.renderItem(root, m[1]) },
-  { re: /^\/radar$/, nav: 'radar', title: '卖家痛点雷达', desc: '1,200 条亚马逊卖家痛点、社区原声与开源项目。', render: (root, p) => pages.renderRadar(root, p) },
-  { re: /^\/tools$/, nav: 'tools', title: '工具与开源', desc: '站主自研的 3 个 Amazon Skill：图片、文案、视频。', render: (root) => pages.renderTools(root) },
-  { re: /^\/toolkit(?:\/(image|packing))?$/, nav: 'toolkit', title: '卖家工具箱', desc: 'AI 人像图片标识、装箱单生成；文件只在本地浏览器处理。', render: (root, p, m) => (m[1] === 'packing' ? renderPacking(root) : renderImageMark(root)) },
-  { re: /^\/library$/, nav: 'library', title: '实战手册', desc: '12 篇新手教程：从注册店铺、上架 Listing、发物流到广告调整。', render: (root, p) => pages.renderLibrary(root, p) },
-  { re: /^\/library\/([^/]+)$/, nav: 'library', title: '实战手册', desc: '可执行的亚马逊运营手册：步骤、清单、常见误区与来源。', render: (root, p, m) => pages.renderPlaybook(root, m[1]) },
-  { re: /^\/prompts$/, nav: 'prompts', title: 'Prompt 合集', desc: '3 个候选模板待站主审核；审核通过后上线。', render: (root, p) => pages.renderPrompts(root, p) },
-  { re: /^\/watchlist$/, nav: 'watchlist', title: '我的关注', desc: '本地保存的收藏与主题订阅，可导出 JSON。', render: (root) => pages.renderWatchlist(root) },
-  { re: /^\/nav$/, nav: 'nav', title: '卖家导航', desc: '亚马逊卖家刚需导航：官方后台、站点前台、选品榜单、物流追踪、知识产权与合规、收款官方入口。', render: (root) => pages.renderNav(root) },
+  { re: /^\/$/, key: 'home', nav: 'home', render: (root) => pages.renderHome(root) },
+  { re: /^\/breakout$/, key: 'breakout', nav: 'breakout', render: (root, p) => renderBreakout(root, p) },
+  { re: /^\/breakout\/([^/]+)$/, key: 'breakout_detail', nav: 'breakout', render: (root, p, m) => renderBreakoutDetail(root, m[1]) },
+  { re: /^\/all$/, key: 'feed', nav: 'feed', render: (root, p) => pages.renderFeed(root, p) },
+  { re: /^\/hot$/, key: 'hot', nav: 'hot', render: (root, p) => pages.renderHot(root, p) },
+  { re: /^\/daily$/, key: 'daily', nav: 'daily', render: (root) => pages.renderDailyList(root) },
+  { re: /^\/daily\/([^/]+)$/, key: 'daily_detail', nav: 'daily', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
+  { re: /^\/item\/([^/]+)$/, key: 'item', nav: 'feed', render: (root, p, m) => pages.renderItem(root, m[1]) },
+  { re: /^\/radar$/, key: 'radar', nav: 'radar', render: (root, p) => pages.renderRadar(root, p) },
+  { re: /^\/tools$/, key: 'tools', nav: 'tools', render: (root) => pages.renderTools(root) },
+  { re: /^\/toolkit(?:\/(image|packing))?$/, key: 'toolkit', nav: 'toolkit', render: (root, p, m) => (m[1] === 'packing' ? renderPacking(root) : renderImageMark(root)) },
+  { re: /^\/library$/, key: 'library', nav: 'library', render: (root, p) => pages.renderLibrary(root, p) },
+  { re: /^\/library\/([^/]+)$/, key: 'playbook', nav: 'library', render: (root, p, m) => pages.renderPlaybook(root, m[1]) },
+  { re: /^\/prompts$/, key: 'prompts', nav: 'prompts', render: (root, p) => pages.renderPrompts(root, p) },
+  { re: /^\/watchlist$/, key: 'watchlist', nav: 'watchlist', render: (root, p) => pages.renderWatchlist(root, p) },
+  { re: /^\/nav$/, key: 'nav', nav: 'nav', render: (root) => pages.renderNav(root) },
 ];
 
 function normalizePath(pathname) {
@@ -55,10 +59,10 @@ function setActiveNav(nav) {
 }
 
 function setMeta(route, path) {
-  const base = '盐焗鸡炒饭 · 亚马逊经营情报站';
-  document.title = route ? `${route.title} · ${base}` : `页面不存在 · ${base}`;
+  const base = t('site.base');
+  document.title = route ? `${t(`route.${route.key}.title`)} · ${base}` : `${t('notfound.title')} · ${base}`;
   const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute('content', route ? route.desc : '这条路径不在情报站里。');
+  if (desc) desc.setAttribute('content', route ? t(`route.${route.key}.desc`) : t('notfound.desc'));
   const canonical = document.getElementById('canonical');
   if (canonical && meta) canonical.setAttribute('href', `${meta.site_origin}${path === '/' ? '/' : path}`);
   const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -67,12 +71,19 @@ function setMeta(route, path) {
   if (ogUrl && meta) ogUrl.setAttribute('content', `${meta.site_origin}${path === '/' ? '/' : path}`);
 }
 
+function applyStaticText() {
+  applyI18n(document);
+  document.querySelectorAll('[data-build-date]').forEach((el) => {
+    el.textContent = meta ? t('side.updated', { date: meta.build_date }) : t('boot.loading');
+  });
+}
+
 function loadingHtml() {
-  return `<div class="page-loading" role="status"><span class="loading-mark">${ic('spark')}</span><p>正在载入…</p></div>`;
+  return `<div class="page-loading" role="status"><span class="loading-mark">${ic('spark')}</span><p>${t('boot.loading')}</p></div>`;
 }
 
 function errorHtml(message) {
-  return `<div class="page"><div class="empty-state panel error-panel" role="alert">${ic('alert')}<h3>内容加载失败</h3><p>${String(message || '网络或数据文件暂时不可用。')}</p><div class="empty-actions"><button type="button" class="btn" data-retry>重试</button><a class="btn btn-ghost" href="/">回首页</a></div></div></div>`;
+  return `<div class="page"><div class="empty-state panel error-panel" role="alert">${ic('alert')}<h3>${t('error.title')}</h3><p>${String(message || t('error.net'))}</p><div class="empty-actions"><button type="button" class="btn" data-retry>${t('error.retry')}</button><a class="btn btn-ghost" href="/">${t('error.home')}</a></div></div></div>`;
 }
 
 async function renderRoute() {
@@ -94,6 +105,7 @@ async function renderRoute() {
     staging.tabIndex = -1;
     if (found) await found.route.render(staging, url.searchParams, found.match);
     else await pages.renderNotFound(staging);
+    applyI18n(staging);
     if (seq !== renderSeq) return;
     oldView.replaceWith(staging);
     syncFavButtons();
@@ -109,7 +121,7 @@ async function renderRoute() {
     }
   } catch (e) {
     if (seq !== renderSeq) return;
-    oldView.innerHTML = errorHtml(e.message || '未知错误');
+    oldView.innerHTML = errorHtml(e.message || t('error.unknown'));
   }
 }
 
@@ -192,6 +204,12 @@ function bindGlobal() {
     if (box) store.setAction(box.dataset.actionKey, box.checked);
   });
 
+  document.getElementById('lang-select')?.addEventListener('change', (e) => {
+    setLang(e.target.value);
+    applyStaticText();
+    if (meta) renderRoute();
+  });
+
   document.getElementById('menu-btn')?.addEventListener('click', () => {
     if (document.body.classList.contains('nav-open')) closeMobileNav(); else openMobileNav();
   });
@@ -206,16 +224,18 @@ function bindGlobal() {
 }
 
 async function boot() {
+  initLang();
   store.init();
   initSearch();
   bindGlobal();
+  applyStaticText();
   try {
     meta = await api('/api/v1/meta.json');
   } catch (e) {
     document.getElementById('view').innerHTML = errorHtml(e.message);
     return;
   }
-  document.querySelectorAll('[data-build-date]').forEach((el) => { el.textContent = `数据截至 ${meta.build_date}`; });
+  applyStaticText();
   const v = document.querySelector('[data-site-version]');
   if (v) v.textContent = `v${meta.site_version}`;
   await renderRoute();

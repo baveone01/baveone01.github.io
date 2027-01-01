@@ -7,32 +7,38 @@
     {
       "name": "美国站 Seller Central",
       "url": "https://sellercentral.amazon.com/",
-      "desc": "卖家后台登录"
+      "desc": "卖家后台登录",
+      "icon": "amazon.png"
     },
     {
       "name": "亚马逊全球开店",
       "url": "https://sell.amazon.com/",
-      "desc": "开店与官方资源"
+      "desc": "开店与官方资源",
+      "icon": "amazon.png"
     },
     {
       "name": "FBA 费用计算器",
       "url": "https://sellercentral.amazon.com/fba/profitabilitycalculator/index?lang=en_US",
-      "desc": "估算配送费与佣金"
+      "desc": "估算配送费与佣金",
+      "icon": "amazon.png"
     },
     {
       "name": "美亚畅销榜",
       "url": "https://www.amazon.com/gp/bestsellers/",
-      "desc": "Best Sellers"
+      "desc": "Best Sellers",
+      "icon": "amazon.png"
     },
     {
       "name": "17TRACK",
       "url": "https://www.17track.net/",
-      "desc": "国际物流查询"
+      "desc": "国际物流查询",
+      "icon": "17track.png"
     },
     {
       "name": "美国商标检索",
       "url": "https://tmsearch.uspto.gov/",
-      "desc": "USPTO 商标查询"
+      "desc": "USPTO 商标查询",
+      "icon": "uspto.png"
     }
   ],
   "sections": [
@@ -44,52 +50,62 @@
         {
           "name": "美国站",
           "url": "https://sellercentral.amazon.com/",
-          "desc": "sellercentral.amazon.com"
+          "desc": "sellercentral.amazon.com",
+          "icon": "amazon.png"
         },
         {
           "name": "英国站",
           "url": "https://sellercentral.amazon.co.uk/",
-          "desc": "sellercentral.amazon.co.uk"
+          "desc": "sellercentral.amazon.co.uk",
+          "icon": "amazon.png"
         },
         {
           "name": "德国站",
           "url": "https://sellercentral.amazon.de/",
-          "desc": "sellercentral.amazon.de"
+          "desc": "sellercentral.amazon.de",
+          "icon": "amazon.png"
         },
         {
           "name": "日本站",
           "url": "https://sellercentral.amazon.co.jp/",
-          "desc": "sellercentral.amazon.co.jp"
+          "desc": "sellercentral.amazon.co.jp",
+          "icon": "amazon.png"
         },
         {
           "name": "加拿大站",
           "url": "https://sellercentral.amazon.ca/",
-          "desc": "sellercentral.amazon.ca"
+          "desc": "sellercentral.amazon.ca",
+          "icon": "amazon.png"
         },
         {
           "name": "墨西哥站",
           "url": "https://sellercentral.amazon.com.mx/",
-          "desc": "sellercentral.amazon.com.mx"
+          "desc": "sellercentral.amazon.com.mx",
+          "icon": "amazon.png"
         },
         {
           "name": "澳大利亚站",
           "url": "https://sellercentral.amazon.com.au/",
-          "desc": "sellercentral.amazon.com.au"
+          "desc": "sellercentral.amazon.com.au",
+          "icon": "amazon.png"
         },
         {
           "name": "阿联酋站",
           "url": "https://sellercentral.amazon.ae/",
-          "desc": "sellercentral.amazon.ae"
+          "desc": "sellercentral.amazon.ae",
+          "icon": "amazon.png"
         },
         {
           "name": "新加坡站",
           "url": "https://sellercentral.amazon.sg/",
-          "desc": "sellercentral.amazon.sg"
+          "desc": "sellercentral.amazon.sg",
+          "icon": "amazon.png"
         },
         {
           "name": "巴西站",
           "url": "https://sellercentral.amazon.com.br/",
-          "desc": "sellercentral.amazon.com.br"
+          "desc": "sellercentral.amazon.com.br",
+          "icon": "amazon.png"
         }
       ]
     },
@@ -101,62 +117,74 @@
         {
           "name": "美国站",
           "url": "https://www.amazon.com/",
-          "desc": "amazon.com"
+          "desc": "amazon.com",
+          "icon": "amazon.png"
         },
         {
           "name": "英国站",
           "url": "https://www.amazon.co.uk/",
-          "desc": "amazon.co.uk"
+          "desc": "amazon.co.uk",
+          "icon": "amazon.png"
         },
         {
           "name": "德国站",
           "url": "https://www.amazon.de/",
-          "desc": "amazon.de"
+          "desc": "amazon.de",
+          "icon": "amazon.png"
         },
         {
           "name": "法国站",
           "url": "https://www.amazon.fr/",
-          "desc": "amazon.fr"
+          "desc": "amazon.fr",
+          "icon": "amazon.png"
         },
         {
           "name": "意大利站",
           "url": "https://www.amazon.it/",
-          "desc": "amazon.it"
+          "desc": "amazon.it",
+          "icon": "amazon.png"
         },
         {
           "name": "西班牙站",
           "url": "https://www.amazon.es/",
-          "desc": "amazon.es"
+          "desc": "amazon.es",
+          "icon": "amazon.png"
         },
         {
           "name": "日本站",
           "url": "https://www.amazon.co.jp/",
-          "desc": "amazon.co.jp"
+          "desc": "amazon.co.jp",
+          "icon": "amazon.png"
         },
         {
           "name": "加拿大站",
           "url": "https://www.amazon.ca/",
-          "desc": "amazon.ca"
+          "desc": "amazon.ca",
+          "icon": "amazon.png"
         },
         {
           "name": "墨西哥站",
           "url": "https://www.amazon.com.mx/",
-          "desc": "amazon.com.mx"
+          "desc": "amazon.com.mx",
+          "icon": "amazon.png"
         },
         {
           "name": "澳大利亚站",
           "url": "https://www.amazon.com.au/",
-          "desc": "amazon.com.au"
+          "desc": "amazon.com.au",
+          "icon": "amazon.png"
         },
         {
           "name": "印度站",
           "url": "https://www.amazon.in/",
-          "desc": "amazon.in"
+          "desc": "amazon.in",
+          "icon": "amazon.png"
         },
         {
           "name": "阿联酋站",
           "url": "https://www.amazon.ae/",
-          "desc": "amazon.ae"
+          "desc": "amazon.ae",
+          "icon": "amazon.png"
         }
       ]
     },
@@ -169,37 +197,43 @@
           "name": "Seller University",
           "url": "https://sell.amazon.com/learn/seller-university",
           "desc": "官方免费课程",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "Amazon Ads",
           "url": "https://advertising.amazon.com/",
           "desc": "广告后台与政策",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "Brand Registry",
           "url": "https://brandservices.amazon.com/",
           "desc": "品牌注册与保护",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "Seller Forums",
           "url": "https://sellercentral.amazon.com/forums/",
           "desc": "卖家官方社区",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "Seller Blog",
           "url": "https://sell.amazon.com/blog",
           "desc": "官方卖家公告",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "产品图片指南",
           "url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881?locale=zh-CN",
           "desc": "主图与 AI 人物标识规则",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         }
       ]
     },
@@ -212,37 +246,43 @@
           "name": "美亚畅销榜",
           "url": "https://www.amazon.com/gp/bestsellers/",
           "desc": "Best Sellers",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "美亚新品榜",
           "url": "https://www.amazon.com/gp/new-releases/",
           "desc": "New Releases",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "美亚飙升榜",
           "url": "https://www.amazon.com/gp/movers-and-shakers/",
           "desc": "Movers & Shakers",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "愿望清单",
           "url": "https://www.amazon.com/gp/most-wished-for/",
           "desc": "Most Wished For",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "今日促销",
           "url": "https://www.amazon.com/gp/goldbox/",
           "desc": "Today's Deals",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "amazon.png"
         },
         {
           "name": "Google Trends",
           "url": "https://trends.google.com/",
           "desc": "搜索趋势",
-          "tag": "查询"
+          "tag": "查询",
+          "icon": "google.png"
         }
       ]
     },
@@ -255,31 +295,36 @@
           "name": "USPS Tracking",
           "url": "https://tools.usps.com/go/TrackConfirmAction_input",
           "desc": "美国邮政",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "usps.png"
         },
         {
           "name": "UPS Tracking",
           "url": "https://www.ups.com/track",
           "desc": "UPS",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "ups.png"
         },
         {
           "name": "FedEx Tracking",
           "url": "https://www.fedex.com/en-us/tracking.html",
           "desc": "FedEx",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "fedex.png"
         },
         {
           "name": "DHL Tracking",
           "url": "https://www.dhl.com/global-en/home/tracking.html",
           "desc": "DHL",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "dhl.png"
         },
         {
           "name": "17TRACK",
           "url": "https://www.17track.net/",
           "desc": "多承运商聚合查询",
-          "tag": "查询"
+          "tag": "查询",
+          "icon": "17track.png"
         }
       ]
     },
@@ -292,61 +337,71 @@
           "name": "USPTO",
           "url": "https://www.uspto.gov/",
           "desc": "美国专利商标局",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "uspto.png"
         },
         {
           "name": "USPTO 商标检索",
           "url": "https://tmsearch.uspto.gov/",
           "desc": "Trademark Search",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "uspto.png"
         },
         {
           "name": "WIPO",
           "url": "https://www.wipo.int/",
           "desc": "世界知识产权组织",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "wipo.png"
         },
         {
           "name": "EUIPO",
           "url": "https://www.euipo.europa.eu/",
           "desc": "欧盟知识产权局",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "euipo.png"
         },
         {
           "name": "JPO",
           "url": "https://www.jpo.go.jp/",
           "desc": "日本特许厅",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "jpo.png"
         },
         {
           "name": "Google Patents",
           "url": "https://patents.google.com/",
           "desc": "专利检索",
-          "tag": "查询"
+          "tag": "查询",
+          "icon": "google.png"
         },
         {
           "name": "EU VAT OSS",
           "url": "https://vat-one-stop-shop.ec.europa.eu/",
           "desc": "欧盟一站式 VAT",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "eu.png"
         },
         {
           "name": "UK VAT",
           "url": "https://www.gov.uk/vat-registration",
           "desc": "英国 VAT 注册",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "govuk.png"
         },
         {
           "name": "德国 LUCID",
           "url": "https://lucid.verpackungsregister.org/",
           "desc": "包装登记",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "lucid.png"
         },
         {
           "name": "EU 包装与废弃物",
           "url": "https://environment.ec.europa.eu/topics/waste-and-recycling_en",
           "desc": "EPR 官方说明",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "eu.png"
         }
       ]
     },
@@ -359,31 +414,36 @@
           "name": "Payoneer",
           "url": "https://www.payoneer.com/",
           "desc": "派安盈官网",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "payoneer.png"
         },
         {
           "name": "PingPong",
           "url": "https://www.pingpongx.com/",
           "desc": "PingPong 官网",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "pingpong.png"
         },
         {
           "name": "WorldFirst",
           "url": "https://www.worldfirst.com/",
           "desc": "万里汇官网",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "worldfirst.png"
         },
         {
           "name": "LianLian Global",
           "url": "https://global.lianlianpay.com/",
           "desc": "连连国际官网",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "lianlian.png"
         },
         {
           "name": "Airwallex",
           "url": "https://www.airwallex.com/",
           "desc": "空中云汇官网",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "airwallex.png"
         }
       ]
     },
@@ -396,25 +456,29 @@
           "name": "Walmart Marketplace",
           "url": "https://marketplace.walmart.com/",
           "desc": "沃尔玛招商",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "walmart.png"
         },
         {
           "name": "eBay Seller Center",
           "url": "https://www.ebay.com/sellercenter",
           "desc": "eBay 卖家中心",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "ebay.png"
         },
         {
           "name": "Etsy Sell",
           "url": "https://www.etsy.com/sell",
           "desc": "Etsy 开店",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "etsy.png"
         },
         {
           "name": "Mercado Libre",
           "url": "https://global-selling.mercadolibre.com/",
           "desc": "美客多跨境",
-          "tag": "官方"
+          "tag": "官方",
+          "icon": "mercadolibre.png"
         }
       ]
     },
@@ -427,13 +491,15 @@
           "name": "DeepL",
           "url": "https://www.deepl.com/translator",
           "desc": "多语言翻译",
-          "tag": "查询"
+          "tag": "查询",
+          "icon": "deepl.png"
         },
         {
           "name": "Google 翻译",
           "url": "https://translate.google.com/",
           "desc": "多语言翻译",
-          "tag": "查询"
+          "tag": "查询",
+          "icon": "google.png"
         }
       ]
     }
