@@ -1,10 +1,10 @@
 import { api, ic, store, syncFavButtons, syncActionCheckboxes, toast } from './core.js';
 import { initSearch, closeSearch } from './search.js';
-import * as pages from './pages.js';
-import { renderBreakout, renderBreakoutDetail } from './breakout.js';
+import * as pages from './pages.js?v=1.4.1';
+import { renderBreakout, renderBreakoutDetail } from './breakout.js?v=1.4.1';
 import { renderImageMark } from './tools/image-mark.js';
 import { renderPacking } from './tools/packing.js';
-import { initLang, setLang, t, applyI18n } from './lang.js';
+import { initLang, setLang, t, applyI18n } from './lang.js?v=1.4.1';
 
 let meta = null;
 let renderSeq = 0;

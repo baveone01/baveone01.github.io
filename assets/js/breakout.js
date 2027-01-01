@@ -1,5 +1,5 @@
 import { api, esc, ic } from './core.js';
-import { t, pick, getLang } from './lang.js';
+import { t, pick, getLang } from './lang.js?v=1.4.1';
 
 const money = (v, digits = 2) => `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 const money0 = (v) => `$${Math.round(Number(v)).toLocaleString('en-US')}`;

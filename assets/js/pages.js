@@ -2,8 +2,8 @@ import {
   api, esc, ic, fmtDate, daysBetween, levelBadge, catPill, favButton,
   actionList, syncActionCheckboxes, store, toast, FAV_SCHEMA, FAV_TYPES,
 } from './core.js';
-import { t, pick, siteLabel } from './lang.js';
-import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js';
+import { t, pick, siteLabel } from './lang.js?v=1.4.1';
+import { breakoutTop3Html, homeBreakoutPicksHtml, homeSearchSurgeHtml } from './breakout.js?v=1.4.1';
 
 const catLabel = (meta, key) => meta.categories.find((c) => c.key === key)?.label || key;
 const sourceLevelLabel = (meta, norm) => meta.source_levels.find((s) => s.norm === norm) || { norm, reliability: 0, weight: 0 };
