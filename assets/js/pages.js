@@ -94,7 +94,7 @@ export async function renderHome(root) {
           <p class="panel-note">热度是站内相对值：决策分×10 + 来源权重×120 + 编辑加权（0/20/40），不是 Amazon 搜索指数或真实流量。</p>
         </section>
         <section class="home-feed" aria-labelledby="home-feed-title">
-          <div class="section-head"><div><span class="eyebrow">Latest intelligence</span><h2 id="home-feed-title">最新情报 <small>共 ${items.length} 条</small></h2></div><a class="text-link" href="/feed">全部情报 ${ic('arrow-right')}</a></div>
+          <div class="section-head"><div><span class="eyebrow">Latest intelligence</span><h2 id="home-feed-title">最新情报 <small>共 ${items.length} 条</small></h2></div><a class="text-link" href="/all">全部情报 ${ic('arrow-right')}</a></div>
           <div id="home-feed-list"></div>
           <div class="load-more-wrap"><button type="button" class="btn btn-ghost" id="home-load-more"></button></div>
         </section>
@@ -182,7 +182,7 @@ export async function renderFeed(root, params) {
     if (state.level) p.set('level', state.level);
     if (state.sort !== 'latest') p.set('sort', state.sort);
     const qs = p.toString();
-    history.replaceState(null, '', `/feed${qs ? `?${qs}` : ''}`);
+    history.replaceState(null, '', `/all${qs ? `?${qs}` : ''}`);
   };
   const draw = () => {
     const tokens = norm(state.q).split(/\s+/).filter(Boolean);
@@ -273,7 +273,7 @@ export async function renderDailyList(root) {
     ${issues.length ? `<div class="daily-cards">${issues.map((it, i) => `<a class="daily-card panel ${i === 0 ? 'is-latest' : ''}" href="/daily/${esc(it.date)}">
       <div class="daily-card-date"><span class="eyebrow">${i === 0 ? 'Latest issue' : 'Issue'}</span><b class="num">${esc(it.date)}</b><small>${esc(it.subtitle)}</small></div>
       <div class="daily-card-main"><h2>${esc(it.title)}</h2><p>${esc(it.lead)}</p><div class="daily-card-meta"><span>${it.items.length} 条情报</span><span>${it.actions.length} 个动作</span><span>${it.risks.length} 条风险</span></div></div>
-      <span class="daily-card-arrow" aria-hidden="true">${ic('arrow-right')}</span></a>`).join('')}</div>` : emptyState('daily', '暂无日报', '当前没有已发布的日报，情报流仍可正常阅读。', '<a class="btn" href="/feed">去全部情报</a>')}
+      <span class="daily-card-arrow" aria-hidden="true">${ic('arrow-right')}</span></a>`).join('')}</div>` : emptyState('daily', '暂无日报', '当前没有已发布的日报，情报流仍可正常阅读。', '<a class="btn" href="/all">去全部情报</a>')}
   </div>`;
 }
 
@@ -329,7 +329,7 @@ export async function renderItem(root, slug) {
   const change = item.heat_change === null || item.heat_change === undefined ? '—' : (item.heat_change > 0 ? `+${item.heat_change}` : String(item.heat_change));
 
   root.innerHTML = `<div class="page detail-page">
-    <nav class="breadcrumb" aria-label="面包屑"><a href="/feed">全部情报</a><span>/</span><a href="/feed?cat=${esc(item.category_key)}">${esc(item.category)}</a><span>/</span><span>${esc(item.id)}</span></nav>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="/all">全部情报</a><span>/</span><a href="/all?cat=${esc(item.category_key)}">${esc(item.category)}</a><span>/</span><span>${esc(item.id)}</span></nav>
     <div class="detail-layout">
       <article class="detail-main">
         <header class="detail-head">
@@ -366,7 +366,7 @@ export async function renderItem(root, slug) {
 }
 
 export async function renderNotFound(root, message = '') {
-  root.innerHTML = `<div class="page notfound-page"><div class="notfound panel"><span class="notfound-code num">404</span><h1>这条路径不在情报站里</h1><p>${esc(message || '链接可能已失效，或者地址有误。你可以回首页，或搜索站内内容。')}</p><div class="notfound-actions"><a class="btn btn-gold" href="/">回首页</a><a class="btn" href="/feed">去全部情报</a><button type="button" class="btn btn-ghost" data-search-open>${ic('search')}搜索内容</button></div></div></div>`;
+  root.innerHTML = `<div class="page notfound-page"><div class="notfound panel"><span class="notfound-code num">404</span><h1>这条路径不在情报站里</h1><p>${esc(message || '链接可能已失效，或者地址有误。你可以回首页，或搜索站内内容。')}</p><div class="notfound-actions"><a class="btn btn-gold" href="/">回首页</a><a class="btn" href="/all">去全部情报</a><button type="button" class="btn btn-ghost" data-search-open>${ic('search')}搜索内容</button></div></div></div>`;
 }
 
 // __PART2__
@@ -700,7 +700,7 @@ export async function renderWatchlist(root) {
   const favHtml = favs.length ? groups.map((g) => `<section class="panel wl-section"><div class="section-head"><div><span class="eyebrow">${esc(typeMeta[g.type].label)}</span><h2>收藏的${esc(typeMeta[g.type].label)} <small>${g.entries.length}</small></h2></div></div><div class="wl-list">${g.entries.map((f) => {
     const tm = typeMeta[f.type];
     return `<div class="wl-row"><span class="wl-type">${ic(tm.icon)}${esc(tm.label)}</span><div class="wl-main"><a href="${esc(tm.href(f.data))}"><b>${esc(tm.title(f.data))}</b></a><small>${esc(tm.meta(f.data))}</small></div>${favButton(f.type, f.id, true)}</div>`;
-  }).join('')}</div></section>`).join('') : emptyState('bookmark', '还没有收藏', '在情报、手册、Prompt 或工具卡片上点“收藏”，它们会出现在这里。收藏只保存在这台设备的浏览器里。', '<a class="btn btn-gold" href="/">去精选</a><a class="btn" href="/feed">看全部情报</a>');
+  }).join('')}</div></section>`).join('') : emptyState('bookmark', '还没有收藏', '在情报、手册、Prompt 或工具卡片上点“收藏”，它们会出现在这里。收藏只保存在这台设备的浏览器里。', '<a class="btn btn-gold" href="/">去精选</a><a class="btn" href="/all">看全部情报</a>');
 
   root.innerHTML = `<div class="page watchlist-page">
     ${pageHead('My watchlist', '我的关注', '收藏与主题订阅只保存在这台设备的浏览器里：没有账号、没有跟踪、没有 Cookie，也不会发送邮件或微信推送。', `<div class="page-head-mark" aria-hidden="true">${ic('bookmark')}<span>本地保存<br>可导出 JSON</span></div>`)}

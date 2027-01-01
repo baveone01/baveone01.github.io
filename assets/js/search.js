@@ -148,7 +148,7 @@ function render() {
     <span class="search-type type-${esc(doc.type)}">${TYPE_LABEL[doc.type] || '内容'}</span>
     <span class="search-main"><strong>${esc(doc.title)}</strong><small>${esc(snippet(doc, tokens))}</small></span>
     <span class="search-go" aria-hidden="true">${ic('arrow-right')}</span></a>`).join('');
-  els.foot.innerHTML = `<span>显示前 ${top.length} 条，共 ${state.results.length} 条</span><a href="/feed?q=${encodeURIComponent(state.query)}" data-search-all>在全部情报中查看全部 ${ic('arrow-right')}</a>`;
+  els.foot.innerHTML = `<span>显示前 ${top.length} 条，共 ${state.results.length} 条</span><a href="/all?q=${encodeURIComponent(state.query)}" data-search-all>在全部情报中查看全部 ${ic('arrow-right')}</a>`;
 }
 
 function setActive(index) {

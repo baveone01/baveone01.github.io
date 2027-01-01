@@ -9,7 +9,7 @@ let currentNav = '';
 
 const routes = [
   { re: /^\/$/, nav: 'home', title: '精选首页', desc: '今日经营简报、热点榜与最新亚马逊卖家情报。', render: (root) => pages.renderHome(root) },
-  { re: /^\/feed$/, nav: 'feed', title: '全部情报', desc: '全部亚马逊卖家情报，按分类、角色与来源级别筛选。', render: (root, p) => pages.renderFeed(root, p) },
+  { re: /^\/all$/, nav: 'feed', title: '全部情报', desc: '全部亚马逊卖家情报，按分类、角色与来源级别筛选。', render: (root, p) => pages.renderFeed(root, p) },
   { re: /^\/hot$/, nav: 'hot', title: '热点榜', desc: '站内热度 Top 30，按来源日期查看近 7 天 / 近 30 天。', render: (root, p) => pages.renderHot(root, p) },
   { re: /^\/daily$/, nav: 'daily', title: '日报', desc: '亚马逊经营日报：30 秒版、晨会版、今日动作与风险雷达。', render: (root) => pages.renderDailyList(root) },
   { re: /^\/daily\/([^/]+)$/, nav: 'daily', title: '日报详情', desc: '日报的 30 秒版、晨会版、今日动作与风险雷达。', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
