@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "build_date": "2027-01-01",
+  "updated_at": "2027-01-01",
+  "note": "只收录官方后台、平台前台、官方规则与刚需查询入口；不含广告位、返佣链接或第三方工具导购。",
+  "quick": [
+    {
+      "name": "美国站 Seller Central",
+      "url": "https://sellercentral.amazon.com/",
+      "desc": "卖家后台登录"
+    },
+    {
+      "name": "亚马逊全球开店",
+      "url": "https://sell.amazon.com/",
+      "desc": "开店与官方资源"
+    },
+    {
+      "name": "FBA 费用计算器",
+      "url": "https://sellercentral.amazon.com/fba/profitabilitycalculator/index?lang=en_US",
+      "desc": "估算配送费与佣金"
+    },
+    {
+      "name": "美亚畅销榜",
+      "url": "https://www.amazon.com/gp/bestsellers/",
+      "desc": "Best Sellers"
+    },
+    {
+      "name": "17TRACK",
+      "url": "https://www.17track.net/",
+      "desc": "国际物流查询"
+    },
+    {
+      "name": "美国商标检索",
+      "url": "https://tmsearch.uspto.gov/",
+      "desc": "USPTO 商标查询"
+    }
+  ],
+  "sections": [
+    {
+      "id": "seller-central",
+      "title": "亚马逊卖家后台",
+      "desc": "按站点进入 Seller Central；登录后可在后台切换其他站点。",
+      "links": [
+        {
+          "name": "美国站",
+          "url": "https://sellercentral.amazon.com/",
+          "desc": "sellercentral.amazon.com"
+        },
+        {
+          "name": "英国站",
+          "url": "https://sellercentral.amazon.co.uk/",
+          "desc": "sellercentral.amazon.co.uk"
+        },
+        {
+          "name": "德国站",
+          "url": "https://sellercentral.amazon.de/",
+          "desc": "sellercentral.amazon.de"
+        },
+        {
+          "name": "日本站",
+          "url": "https://sellercentral.amazon.co.jp/",
+          "desc": "sellercentral.amazon.co.jp"
+        },
+        {
+          "name": "加拿大站",
+          "url": "https://sellercentral.amazon.ca/",
+          "desc": "sellercentral.amazon.ca"
+        },
+        {
+          "name": "墨西哥站",
+          "url": "https://sellercentral.amazon.com.mx/",
+          "desc": "sellercentral.amazon.com.mx"
+        },
+        {
+          "name": "澳大利亚站",
+          "url": "https://sellercentral.amazon.com.au/",
+          "desc": "sellercentral.amazon.com.au"
+        },
+        {
+          "name": "阿联酋站",
+          "url": "https://sellercentral.amazon.ae/",
+          "desc": "sellercentral.amazon.ae"
+        },
+        {
+          "name": "新加坡站",
+          "url": "https://sellercentral.amazon.sg/",
+          "desc": "sellercentral.amazon.sg"
+        },
+        {
+          "name": "巴西站",
+          "url": "https://sellercentral.amazon.com.br/",
+          "desc": "sellercentral.amazon.com.br"
+        }
+      ]
+    },
+    {
+      "id": "marketplaces",
+      "title": "亚马逊前台站点",
+      "desc": "看竞品、榜单、评论与配送时效时直接进前台；价格与页面会因收货地址和语言变化。",
+      "links": [
+        {
+          "name": "美国站",
+          "url": "https://www.amazon.com/",
+          "desc": "amazon.com"
+        },
+        {
+          "name": "英国站",
+          "url": "https://www.amazon.co.uk/",
+          "desc": "amazon.co.uk"
+        },
+        {
+          "name": "德国站",
+          "url": "https://www.amazon.de/",
+          "desc": "amazon.de"
+        },
+        {
+          "name": "法国站",
+          "url": "https://www.amazon.fr/",
+          "desc": "amazon.fr"
+        },
+        {
+          "name": "意大利站",
+          "url": "https://www.amazon.it/",
+          "desc": "amazon.it"
+        },
+        {
+          "name": "西班牙站",
+          "url": "https://www.amazon.es/",
+          "desc": "amazon.es"
+        },
+        {
+          "name": "日本站",
+          "url": "https://www.amazon.co.jp/",
+          "desc": "amazon.co.jp"
+        },
+        {
+          "name": "加拿大站",
+          "url": "https://www.amazon.ca/",
+          "desc": "amazon.ca"
+        },
+        {
+          "name": "墨西哥站",
+          "url": "https://www.amazon.com.mx/",
+          "desc": "amazon.com.mx"
+        },
+        {
+          "name": "澳大利亚站",
+          "url": "https://www.amazon.com.au/",
+          "desc": "amazon.com.au"
+        },
+        {
+          "name": "印度站",
+          "url": "https://www.amazon.in/",
+          "desc": "amazon.in"
+        },
+        {
+          "name": "阿联酋站",
+          "url": "https://www.amazon.ae/",
+          "desc": "amazon.ae"
+        }
+      ]
+    },
+    {
+      "id": "official-learning",
+      "title": "官方学习与政策",
+      "desc": "规则、广告政策、品牌注册与官方公告，以这里的一手页面为准。",
+      "links": [
+        {
+          "name": "Seller University",
+          "url": "https://sell.amazon.com/learn/seller-university",
+          "desc": "官方免费课程",
+          "tag": "官方"
+        },
+        {
+          "name": "Amazon Ads",
+          "url": "https://advertising.amazon.com/",
+          "desc": "广告后台与政策",
+          "tag": "官方"
+        },
+        {
+          "name": "Brand Registry",
+          "url": "https://brandservices.amazon.com/",
+          "desc": "品牌注册与保护",
+          "tag": "官方"
+        },
+        {
+          "name": "Seller Forums",
+          "url": "https://sellercentral.amazon.com/forums/",
+          "desc": "卖家官方社区",
+          "tag": "官方"
+        },
+        {
+          "name": "Seller Blog",
+          "url": "https://sell.amazon.com/blog",
+          "desc": "官方卖家公告",
+          "tag": "官方"
+        },
+        {
+          "name": "产品图片指南",
+          "url": "https://sellercentral.amazon.com/help/hub/reference/external/G1881?locale=zh-CN",
+          "desc": "主图与 AI 人物标识规则",
+          "tag": "官方"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "选品榜单与趋势",
+      "desc": "先看平台真实榜单与搜索趋势，再决定要不要进入一个细分。",
+      "links": [
+        {
+          "name": "美亚畅销榜",
+          "url": "https://www.amazon.com/gp/bestsellers/",
+          "desc": "Best Sellers",
+          "tag": "官方"
+        },
+        {
+          "name": "美亚新品榜",
+          "url": "https://www.amazon.com/gp/new-releases/",
+          "desc": "New Releases",
+          "tag": "官方"
+        },
+        {
+          "name": "美亚飙升榜",
+          "url": "https://www.amazon.com/gp/movers-and-shakers/",
+          "desc": "Movers & Shakers",
+          "tag": "官方"
+        },
+        {
+          "name": "愿望清单",
+          "url": "https://www.amazon.com/gp/most-wished-for/",
+          "desc": "Most Wished For",
+          "tag": "官方"
+        },
+        {
+          "name": "今日促销",
+          "url": "https://www.amazon.com/gp/goldbox/",
+          "desc": "Today's Deals",
+          "tag": "官方"
+        },
+        {
+          "name": "Google Trends",
+          "url": "https://trends.google.com/",
+          "desc": "搜索趋势",
+          "tag": "查询"
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "title": "物流追踪",
+      "desc": "查头程、尾程与退货物流；以承运商官网结果为准。",
+      "links": [
+        {
+          "name": "USPS Tracking",
+          "url": "https://tools.usps.com/go/TrackConfirmAction_input",
+          "desc": "美国邮政",
+          "tag": "官方"
+        },
+        {
+          "name": "UPS Tracking",
+          "url": "https://www.ups.com/track",
+          "desc": "UPS",
+          "tag": "官方"
+        },
+        {
+          "name": "FedEx Tracking",
+          "url": "https://www.fedex.com/en-us/tracking.html",
+          "desc": "FedEx",
+          "tag": "官方"
+        },
+        {
+          "name": "DHL Tracking",
+          "url": "https://www.dhl.com/global-en/home/tracking.html",
+          "desc": "DHL",
+          "tag": "官方"
+        },
+        {
+          "name": "17TRACK",
+          "url": "https://www.17track.net/",
+          "desc": "多承运商聚合查询",
+          "tag": "查询"
+        }
+      ]
+    },
+    {
+      "id": "ip-compliance",
+      "title": "知识产权与合规",
+      "desc": "商标、专利、VAT 与包装合规的官方查询入口；具体申报请咨询专业机构。",
+      "links": [
+        {
+          "name": "USPTO",
+          "url": "https://www.uspto.gov/",
+          "desc": "美国专利商标局",
+          "tag": "官方"
+        },
+        {
+          "name": "USPTO 商标检索",
+          "url": "https://tmsearch.uspto.gov/",
+          "desc": "Trademark Search",
+          "tag": "官方"
+        },
+        {
+          "name": "WIPO",
+          "url": "https://www.wipo.int/",
+          "desc": "世界知识产权组织",
+          "tag": "官方"
+        },
+        {
+          "name": "EUIPO",
+          "url": "https://www.euipo.europa.eu/",
+          "desc": "欧盟知识产权局",
+          "tag": "官方"
+        },
+        {
+          "name": "JPO",
+          "url": "https://www.jpo.go.jp/",
+          "desc": "日本特许厅",
+          "tag": "官方"
+        },
+        {
+          "name": "Google Patents",
+          "url": "https://patents.google.com/",
+          "desc": "专利检索",
+          "tag": "查询"
+        },
+        {
+          "name": "EU VAT OSS",
+          "url": "https://vat-one-stop-shop.ec.europa.eu/",
+          "desc": "欧盟一站式 VAT",
+          "tag": "官方"
+        },
+        {
+          "name": "UK VAT",
+          "url": "https://www.gov.uk/vat-registration",
+          "desc": "英国 VAT 注册",
+          "tag": "官方"
+        },
+        {
+          "name": "德国 LUCID",
+          "url": "https://lucid.verpackungsregister.org/",
+          "desc": "包装登记",
+          "tag": "官方"
+        },
+        {
+          "name": "EU 包装与废弃物",
+          "url": "https://environment.ec.europa.eu/topics/waste-and-recycling_en",
+          "desc": "EPR 官方说明",
+          "tag": "官方"
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "收款官方入口",
+      "desc": "仅列服务商官网，不含邀请链接与费率推广；费率、到账与合规以官方为准。",
+      "links": [
+        {
+          "name": "Payoneer",
+          "url": "https://www.payoneer.com/",
+          "desc": "派安盈官网",
+          "tag": "官方"
+        },
+        {
+          "name": "PingPong",
+          "url": "https://www.pingpongx.com/",
+          "desc": "PingPong 官网",
+          "tag": "官方"
+        },
+        {
+          "name": "WorldFirst",
+          "url": "https://www.worldfirst.com/",
+          "desc": "万里汇官网",
+          "tag": "官方"
+        },
+        {
+          "name": "LianLian Global",
+          "url": "https://global.lianlianpay.com/",
+          "desc": "连连国际官网",
+          "tag": "官方"
+        },
+        {
+          "name": "Airwallex",
+          "url": "https://www.airwallex.com/",
+          "desc": "空中云汇官网",
+          "tag": "官方"
+        }
+      ]
+    },
+    {
+      "id": "other-platforms",
+      "title": "其他平台官方入口",
+      "desc": "多平台布局时先看官方入驻页；不要通过第三方代办链接提交资料。",
+      "links": [
+        {
+          "name": "Walmart Marketplace",
+          "url": "https://marketplace.walmart.com/",
+          "desc": "沃尔玛招商",
+          "tag": "官方"
+        },
+        {
+          "name": "eBay Seller Center",
+          "url": "https://www.ebay.com/sellercenter",
+          "desc": "eBay 卖家中心",
+          "tag": "官方"
+        },
+        {
+          "name": "Etsy Sell",
+          "url": "https://www.etsy.com/sell",
+          "desc": "Etsy 开店",
+          "tag": "官方"
+        },
+        {
+          "name": "Mercado Libre",
+          "url": "https://global-selling.mercadolibre.com/",
+          "desc": "美客多跨境",
+          "tag": "官方"
+        }
+      ]
+    },
+    {
+      "id": "translation",
+      "title": "翻译与本地化",
+      "desc": "写多语言 Listing 或看海外评论时使用；重要文案请让母语者复核。",
+      "links": [
+        {
+          "name": "DeepL",
+          "url": "https://www.deepl.com/translator",
+          "desc": "多语言翻译",
+          "tag": "查询"
+        },
+        {
+          "name": "Google 翻译",
+          "url": "https://translate.google.com/",
+          "desc": "多语言翻译",
+          "tag": "查询"
+        }
+      ]
+    }
+  ]
+}

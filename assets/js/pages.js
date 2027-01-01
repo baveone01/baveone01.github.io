@@ -71,7 +71,7 @@ export async function renderHome(root) {
         <div><strong class="num">${latest.actions.length}</strong><span>今日动作</span></div>
         <div><strong class="num">${latest.risks.length}</strong><span>风险提示</span></div>
       </div>
-      <div class="hero-actions"><a class="btn btn-gold" href="/daily/${esc(latest.date)}">读今日日报 ${ic('arrow-right')}</a><a class="btn btn-ghost-dark" href="/toolkit/profit">打开利润计算器</a></div>
+      <div class="hero-actions"><a class="btn btn-gold" href="/daily/${esc(latest.date)}">读今日日报 ${ic('arrow-right')}</a><a class="btn btn-ghost-dark" href="/toolkit/image">打开 AI 人像图片标识</a></div>
     </section>` : `<section class="hero hero-empty"><div class="hero-top"><span class="hero-pill">今日经营简报</span><span class="hero-date">数据截至 ${esc(meta.build_date)}</span></div><h1 id="hero-title">暂无日报</h1><p class="hero-lead">当前没有已发布的日报，情报流与热点榜仍可正常阅读。</p></section>`;
 
   const actionPanel = latest
@@ -101,10 +101,9 @@ export async function renderHome(root) {
       </div>
       <aside class="home-side" aria-label="今日侧栏">
         ${actionPanel}
-        <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>工具速用</h2></div><a class="text-link" href="/toolkit/profit">全部</a></div>
-          <a href="/toolkit/profit"><span class="quick-ic">${ic('calculator')}</span><span><b>利润与保本 ACOS</b><small>售价 → 净利 → 保本广告</small></span>${ic('arrow-right')}</a>
-          <a href="/toolkit/inventory"><span class="quick-ic">${ic('box')}</span><span><b>库存补货</b><small>补货点、下单日与断货日</small></span>${ic('arrow-right')}</a>
-          <a href="/toolkit/listing"><span class="quick-ic">${ic('check-square')}</span><span><b>Listing 合规体检</b><small>75 / 125 字段级初筛</small></span>${ic('arrow-right')}</a>
+        <section class="panel side-panel toolkit-quick"><div class="side-head"><div><span class="eyebrow">Toolkit</span><h2>工具速用</h2></div><a class="text-link" href="/toolkit/image">全部</a></div>
+          <a href="/toolkit/image"><span class="quick-ic">${ic('shield')}</span><span><b>AI 人像图片标识</b><small>写入 XMP contains-synthetic-performer</small></span>${ic('arrow-right')}</a>
+          <a href="/toolkit/packing"><span class="quick-ic">${ic('box')}</span><span><b>装箱单生成</b><small>箱号 × SKU 数量矩阵</small></span>${ic('arrow-right')}</a>
         </section>
         <section class="panel side-panel review-panel"><div class="side-head"><div><span class="eyebrow">Weekly review</span><h2>本周复盘问题</h2></div></div>
           <ol class="review-list">${review.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
@@ -506,77 +505,23 @@ export async function renderRadar(root, params) {
 }
 
 /* ============================== 工具与开源 ============================== */
-const TOOL_TYPE_LABEL = { official: '官方', commercial: '商业', opensource: '开源' };
-const TOOL_TYPE_ORDER = { official: 0, commercial: 1, opensource: 2 };
-const TIER_ORDER = { S: 0, A: 1, B: 2, '参考': 3, '官方': 4, '商业': 5 };
+const TOOL_TYPE_LABEL = { skill: '自研 Skill', official: '官方', commercial: '商业', opensource: '开源' };
 
 export async function renderTools(root) {
   const data = await api('/api/v1/tools.json');
   const tools = data.tools;
-  const counts = { all: tools.length, paid: tools.filter((t) => t.tool_type !== 'opensource').length, os: tools.filter((t) => t.tool_type === 'opensource').length };
-  const categories = [...new Set(tools.map((t) => t.category))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-  const tiers = [...new Set(tools.map((t) => t.tier))].sort((a, b) => (TIER_ORDER[a] ?? 9) - (TIER_ORDER[b] ?? 9));
-  const licenses = [...new Set(tools.filter((t) => t.tool_type === 'opensource').map((t) => t.license))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-  const state = { tab: 'all', category: '', tier: '', license: '' };
-
   root.innerHTML = `<div class="page tools-page">
-    ${pageHead('Tools & open source', '工具与开源', '99 个工具：7 个官方工具、3 个商业服务、89 个开源项目。按任务选，不按品牌选；先看适用与不适用，再看接入成本。', `<div class="page-head-mark" aria-hidden="true">${ic('tools')}<span>99 个<br>工具与项目</span></div>`)}
-    <section class="panel formula-brief tool-disclaimer"><div>${ic('info')}<p><b>收录不等于推荐。</b> 官方/商业工具依据官方页面或服务商自述，服务商自述未独立实测；价格以官网为准。开源项目为 README 快照，未独立部署实测；<code>snapshot_date</code> 是快照日，不写成“最近更新”。</p></div></section>
-    <div class="tool-tabs-wrap"><div class="range-tabs" role="tablist" aria-label="工具类型">
-      <button type="button" class="range-tab is-active" data-tool-tab="all" role="tab" aria-selected="true">全部 <small>${counts.all}</small></button>
-      <button type="button" class="range-tab" data-tool-tab="paid" role="tab" aria-selected="false">官方与商业 <small>${counts.paid}</small></button>
-      <button type="button" class="range-tab" data-tool-tab="os" role="tab" aria-selected="false">开源项目 <small>${counts.os}</small></button>
-    </div></div>
-    <section class="panel filter-panel tool-filter" aria-label="工具筛选">
-      <div class="filter-row">
-        <label class="select-field"><span>任务分类</span><select id="tool-category"><option value="">全部分类</option>${categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>
-        <label class="select-field"><span>推荐级别</span><select id="tool-tier"><option value="">全部级别</option>${tiers.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label>
-        <label class="select-field" id="tool-license-wrap" hidden><span>协议类型</span><select id="tool-license"><option value="">全部协议</option>${licenses.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('')}</select></label>
-        <span class="result-count" id="tool-count" aria-live="polite"></span>
-      </div>
-    </section>
-    <div id="tools-grid" class="tools-grid"></div>
-  </div>`;
-
-  const grid = root.querySelector('#tools-grid');
-  const countEl = root.querySelector('#tool-count');
-  const licenseWrap = root.querySelector('#tool-license-wrap');
-  const draw = () => {
-    licenseWrap.hidden = state.tab !== 'os';
-    let list = tools.filter((t) => {
-      if (state.tab === 'paid' && t.tool_type === 'opensource') return false;
-      if (state.tab === 'os' && t.tool_type !== 'opensource') return false;
-      if (state.category && t.category !== state.category) return false;
-      if (state.tier && t.tier !== state.tier) return false;
-      if (state.tab === 'os' && state.license && t.license !== state.license) return false;
-      return true;
-    });
-    list.sort((a, b) => (TOOL_TYPE_ORDER[a.tool_type] ?? 9) - (TOOL_TYPE_ORDER[b.tool_type] ?? 9) || (TIER_ORDER[a.tier] ?? 9) - (TIER_ORDER[b.tier] ?? 9) || a.name.localeCompare(b.name, 'en'));
-    countEl.textContent = `共 ${list.length} 个`;
-    grid.innerHTML = list.length ? list.map((t) => `<article class="tool-card panel" id="tool-${esc(t.id)}">
+    ${pageHead('Self-developed skills', '工具与开源', '这里只保留站主自研的 3 个 Amazon Skill：图片、文案、视频。第三方工具与开源项目已撤销收录，不再做工具站导购。', `<div class="page-head-mark" aria-hidden="true">${ic('tools')}<span>3 个<br>自研 Skill</span></div>`)}
+    <section class="panel formula-brief tool-disclaimer"><div>${ic('info')}<p><b>这 3 个 Skill 是工作流，不是在线 SaaS。</b> 通过支持 <code>SKILL.md</code> 的智能体加载；当前未公开分发，所以不提供外链下载。页面只说明能力边界与适用场景。</p></div></section>
+    <div class="tools-grid">${tools.map((t) => `<article class="tool-card panel" id="tool-${esc(t.id)}">
       <div class="tool-top"><span class="tool-type type-${esc(t.tool_type)}">${TOOL_TYPE_LABEL[t.tool_type] || t.tool_type}</span><span class="tier tier-${esc(t.tier)}">${esc(t.tier)}</span><span class="tool-id num">${esc(t.id)}</span></div>
       <h3>${esc(t.name)}</h3><p class="tool-provider">${esc(t.provider)} · ${esc(t.category)}</p>
       <p class="tool-best"><b>适用</b>${esc(t.best_for)}</p><p class="tool-not"><b>不适用</b>${esc(t.not_for)}</p>
-      <dl class="tool-facts"><div><dt>接入</dt><dd>${esc(t.access)}</dd></div><div><dt>模块</dt><dd>${esc(t.module)}</dd></div>${t.tool_type === 'opensource' ? `<div><dt>协议</dt><dd>${esc(t.license)}</dd></div>` : ''}<div><dt>快照</dt><dd>${fmtDate(t.snapshot_date)}</dd></div></dl>
-      <details class="tool-more"><summary>项目说明</summary><p>${esc(t.description)}</p></details>
-      <div class="tool-foot"><span class="tool-level">${esc(t.source_level)}</span><a class="text-link" href="${esc(t.url)}" target="_blank" rel="noopener">查看来源 ${ic('external')}</a></div>
-    </article>`).join('') : emptyState('tools', '没有符合条件的工具', '换一个任务分类或推荐级别；也可以切回“全部”。', '<button type="button" class="btn" id="tool-empty-reset">清除筛选</button>');
-  };
-  root.querySelectorAll('[data-tool-tab]').forEach((btn) => btn.addEventListener('click', () => {
-    state.tab = btn.dataset.toolTab; state.license = ''; root.querySelector('#tool-license').value = '';
-    root.querySelectorAll('[data-tool-tab]').forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
-    draw();
-  }));
-  root.querySelector('#tool-category').addEventListener('change', (e) => { state.category = e.target.value; draw(); });
-  root.querySelector('#tool-tier').addEventListener('change', (e) => { state.tier = e.target.value; draw(); });
-  root.querySelector('#tool-license').addEventListener('change', (e) => { state.license = e.target.value; draw(); });
-  grid.addEventListener('click', (e) => {
-    if (!e.target.closest('#tool-empty-reset')) return;
-    state.category = ''; state.tier = ''; state.license = '';
-    root.querySelector('#tool-category').value = ''; root.querySelector('#tool-tier').value = ''; root.querySelector('#tool-license').value = '';
-    draw();
-  });
-  draw();
+      <dl class="tool-facts"><div><dt>接入</dt><dd>${esc(t.access)}</dd></div><div><dt>版本/许可</dt><dd>${esc(t.license)}</dd></div><div><dt>快照</dt><dd>${fmtDate(t.snapshot_date)}</dd></div></dl>
+      <details class="tool-more"><summary>能力说明</summary><p>${esc(t.description)}</p></details>
+      <div class="tool-foot"><span class="tool-level">${esc(t.source_level)}</span><span class="tool-level">${t.url ? `<a class="text-link" href="${esc(t.url)}" target="_blank" rel="noopener">查看来源 ${ic('external')}</a>` : '未公开分发'}</span></div>
+    </article>`).join('')}</div>
+  </div>`;
 }
 
 /* ============================== 实战手册 ============================== */
@@ -587,7 +532,7 @@ export async function renderLibrary(root, params) {
   let cat = params.get('cat') || '';
   if (!cats.includes(cat)) cat = '';
   root.innerHTML = `<div class="page library-page">
-    ${pageHead('Playbooks', '实战手册', '12 篇可执行手册：每篇都有步骤、今天就能做的清单、常见误区与来源。不是行业科普，是能带到周会上的做法。', `<div class="page-head-mark" aria-hidden="true">${ic('book')}<span>12 篇<br>附清单与来源</span></div>`)}
+    ${pageHead('Beginner playbooks', '实战手册', '新手教程系列：12 篇从注册店铺、上架 Listing、发物流到广告调整的入门手册。每篇都有步骤、今天就能做的清单、常见误区与来源。', `<div class="page-head-mark" aria-hidden="true">${ic('book')}<span>12 篇<br>新手教程</span></div>`)}
     <div class="chips lib-chips" role="group" aria-label="手册分类"><button type="button" class="chip ${cat === '' ? 'is-active' : ''}" data-lib-cat="" aria-pressed="${cat === ''}">全部 <small>${playbooks.length}</small></button>${cats.map((c) => `<button type="button" class="chip ${cat === c ? 'is-active' : ''}" data-lib-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(c)} <small>${playbooks.filter((p) => p.category === c).length}</small></button>`).join('')}</div>
     <div id="library-grid" class="library-grid"></div>
   </div>`;
@@ -599,7 +544,7 @@ export async function renderLibrary(root, params) {
       <h2><a href="/library/${esc(p.slug)}" title="${esc(p.title)}">${esc(p.title)}</a></h2><p class="lib-sub">${esc(p.subtitle)}</p><p class="lib-summary">${esc(p.summary)}</p>
       <div class="lib-meta"><span>${ic('user')}${esc(p.role)}</span><span>${ic('clock')}${p.read_minutes} 分钟</span><span>${ic('list')}${p.sections.length} 节 · ${p.checklist.length} 项清单</span></div>
       <div class="lib-foot"><a class="text-link" href="/library/${esc(p.slug)}">阅读手册 ${ic('arrow-right')}</a>${favButton('playbook', p.id, true)}</div>
-    </article>`).join('') : emptyState('book', '这个分类还没有手册', '切回“全部”查看 12 篇实战手册。');
+    </article>`).join('') : emptyState('book', '这个分类还没有手册', '切回“全部”查看 12 篇新手教程。');
   };
   root.querySelectorAll('[data-lib-cat]').forEach((btn) => btn.addEventListener('click', () => {
     cat = btn.dataset.libCat;
@@ -634,7 +579,7 @@ export async function renderPlaybook(root, slug) {
       <aside class="detail-side">
         <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Sources</span><h2>来源</h2></div></div><div class="pb-sources">${sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><small>${esc(s.level_norm)} · ${fmtDate(s.published_at)}</small></a>`).join('')}</div><p class="panel-note">正文为编辑整理；原文版权归原作者，链接回原文。</p></section>
         ${related.length ? `<section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Related</span><h2>同类手册</h2></div></div><div class="related-list">${related.map((r) => `<a href="/library/${esc(r.slug)}"><b>${esc(r.title)}</b><small>${esc(r.category)} · ${r.read_minutes} 分钟</small></a>`).join('')}</div></section>` : ''}
-        <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Next</span><h2>配套工具</h2></div></div><div class="related-list"><a href="/toolkit/profit"><b>利润与保本 ACOS</b><small>把手册里的利润表算出来</small></a><a href="/toolkit/inventory"><b>库存补货</b><small>补货点、下单日与断货日</small></a><a href="/toolkit/listing"><b>Listing 合规体检</b><small>发布前字段级初筛</small></a></div></section>
+        <section class="panel side-panel"><div class="side-head"><div><span class="eyebrow">Next</span><h2>配套工具</h2></div></div><div class="related-list"><a href="/toolkit/image"><b>AI 人像图片标识</b><small>写入 XMP contains-synthetic-performer</small></a><a href="/toolkit/packing"><b>装箱单生成</b><small>箱号 × SKU 数量矩阵</small></a></div></section>
       </aside>
     </div>
   </div>`;
@@ -643,13 +588,21 @@ export async function renderPlaybook(root, slug) {
 // __PART3__
 /* ============================== Prompt 合集 ============================== */
 export async function renderPrompts(root, params) {
-  const data = await api('/api/v1/prompts.json');
+  const [data, meta] = await Promise.all([api('/api/v1/prompts.json'), api('/api/v1/meta.json')]);
   const prompts = data.prompts;
+  const pending = meta.prompt_review_count || 3;
+  if (!prompts.length) {
+    root.innerHTML = `<div class="page prompts-page">
+      ${pageHead('Prompt library', 'Prompt 合集', 'Prompt 模板正在审核，暂未发布。站主确认后只上线 3 个模板，不放入低质量内容。', `<div class="page-head-mark" aria-hidden="true">${ic('prompt')}<span>${pending} 个<br>候选待审核</span></div>`)}
+      <section class="panel empty-state prompt-pending">${ic('prompt')}<h3>${pending} 个候选模板待站主审核</h3><p>原 10 个 Prompt 已收起，只保留 3 个候选：Listing 合规与可读性审计、评论与退货 VOC 主题挖掘、广告搜索词报告审计。审核通过后再上线完整内容。</p><p class="panel-note">审核前不向公开 API 导出候选全文；站主确认后再写入 prompts 数据并重新构建。</p></section>
+    </div>`;
+    return;
+  }
   const cats = [...new Set(prompts.map((p) => p.category))];
   let cat = params.get('cat') || '';
   if (!cats.includes(cat)) cat = '';
   root.innerHTML = `<div class="page prompts-page">
-    ${pageHead('Prompt library', 'Prompt 合集', '10 个中英双语 Prompt，覆盖 Listing、广告、库存、选品、客服与 AI 工作流。每个都写清适用场景、英文原文、中文翻译与使用注意；复制后把方括号里的内容换成你的数据。', `<div class="page-head-mark" aria-hidden="true">${ic('prompt')}<span>10 个<br>中英双语</span></div>`)}
+    ${pageHead('Prompt library', 'Prompt 合集', '3 个经站主审核的中英双语 Prompt，覆盖 Listing、客户体验与广告。每个都写清适用场景、英文原文、中文翻译与使用注意；复制后把方括号里的内容换成你的数据。', `<div class="page-head-mark" aria-hidden="true">${ic('prompt')}<span>${prompts.length} 个<br>中英双语</span></div>`)}
     <div class="chips lib-chips" role="group" aria-label="Prompt 分类"><button type="button" class="chip ${cat === '' ? 'is-active' : ''}" data-prompt-cat="" aria-pressed="${cat === ''}">全部 <small>${prompts.length}</small></button>${cats.map((c) => `<button type="button" class="chip ${cat === c ? 'is-active' : ''}" data-prompt-cat="${esc(c)}" aria-pressed="${cat === c}">${esc(c)} <small>${prompts.filter((p) => p.category === c).length}</small></button>`).join('')}</div>
     <div id="prompt-list" class="prompt-list"></div>
   </div>`;
@@ -804,62 +757,26 @@ export async function renderWatchlist(root) {
   });
 }
 
-/* ============================== 关于 / 方法 / API ============================== */
-export async function renderAbout(root) {
-  const [meta, srcData, glossData] = await Promise.all([
-    api('/api/v1/meta.json'), api('/api/v1/sources.json'), api('/api/v1/glossary.json'),
-  ]);
-  const c = meta.counts;
-  const apiFiles = [
-    ['meta.json', '站点元数据、11 个分类、8 档来源等级、评分与热度口径'],
-    ['items.json', `${c.items} 条编辑精选（含来源对象、详细解读与可选做法）`],
-    ['daily.json', `${c.daily_issues} 期日报（30 秒版、动作、风险与引用情报）`],
-    ['tools.json', `${c.tools} 个工具与开源项目（快照，不含 stars）`],
-    ['playbooks.json', `${c.playbooks} 篇实战手册`],
-    ['prompts.json', `${c.prompts} 个中英双语 Prompt`],
-    ['inspirations.json', `${c.inspirations.toLocaleString('en-US')} 条痛点雷达全量记录`],
-    ['inspirations.csv', '痛点雷达 CSV 下载（UTF-8 BOM）'],
-    ['glossary.json', `${c.glossary} 个术语`],
-    ['sources.json', `${c.sources} 个公开来源`],
-    ['search-index.json', '全局搜索索引与 14 组同义词'],
-  ];
-  const layer = Object.fromEntries(meta.layers.map((l) => [l.layer, l.count]));
-  root.innerHTML = `<div class="page about-page">
-    ${pageHead('About & method', '关于 / 方法 / API', '这是一个面向亚马逊卖家的经营情报站：把公开来源整理成“核心事实、详细解读、为什么值得关注、可参考做法”。当前是编辑精选版，不冒充全量自动抓取；每条都保留来源、日期与原文链接。', `<div class="page-head-mark" aria-hidden="true">${ic('info')}<span>v${esc(meta.site_version)}<br>构建日 ${esc(meta.build_date)}</span></div>`)}
-    <div class="about-stats">
-      <div class="panel"><strong class="num">${c.items}</strong><span>情报</span></div><div class="panel"><strong class="num">${c.inspirations.toLocaleString('en-US')}</strong><span>痛点雷达记录</span></div><div class="panel"><strong class="num">${c.playbooks}</strong><span>实战手册</span></div><div class="panel"><strong class="num">${c.prompts}</strong><span>Prompt</span></div><div class="panel"><strong class="num">${c.tools}</strong><span>工具与开源</span></div><div class="panel"><strong class="num">${c.glossary}</strong><span>术语</span></div><div class="panel"><strong class="num">${c.sources}</strong><span>公开来源</span></div>
-    </div>
-    <div class="about-grid">
-      <section class="panel about-section"><span class="eyebrow">Two layers</span><h2>两层数据库，各管各的</h2>
-        <p><b>项目自学习库（内部）：</b>存放规则母本副本、项目私有规则、进度与来源台账、自检清单、反例与决策留痕。它约束我们怎么做，不进入公开站点，也不打包到前端。</p>
-        <p><b>业务数据库（本站）：</b>一个 SQLite 库保存情报、日报、手册、Prompt、工具、灵感与术语；构建时导出为只读静态 API，前端只读取这些公开文件。</p>
-        <p class="muted">公开页面不含内部台账、规则条文、本地路径或密钥。所有外链指向公开来源。</p></section>
-      <section class="panel about-section"><span class="eyebrow">Update rhythm</span><h2>内容来源与更新节奏</h2>
-        <p>当前是<b>编辑精选版</b>：${c.items} 条深度情报来自 ${c.sources} 个公开来源（Amazon 官方新闻、Seller Central 帮助与论坛、Amazon Ads、服务商官网、行业媒体与社区），逐条附原文链接。它不是自动抓取的全量新闻，也不承诺实时更新。</p>
-        <p>自动化方向参考 AIHOT 的公开做法：多信源采集 → 同一事件归并 → 过滤营销与重复 → 写成中文摘要与推荐理由 → 每日成刊。本站目前尚未接入多信源自动采集，后续会把采集源、去重与筛选结果公开写清楚，不用研究信号冒充新闻。</p>
-        <p>没有账号系统、没有跟踪脚本、没有 Cookie；收藏与勾选只保存在你的浏览器本地。官方政策、费率与容量规则会变化，重要决策请以 Seller Central 当前页面为准。</p></section>
-    </div>
-    <section class="panel about-section"><span class="eyebrow">Sources</span><h2>8 档来源等级</h2>
-      <div class="table-scroll"><table class="about-table"><thead><tr><th>归一档</th><th>决策分可靠性</th><th>热度权重</th><th>口径说明</th><th>本站来源数</th></tr></thead><tbody>${meta.source_levels.map((s) => `<tr><td><b>${esc(s.norm)}</b></td><td class="num">${s.reliability}</td><td class="num">${s.weight}</td><td>${esc(s.note || '')}</td><td class="num">${s.count}</td></tr>`).join('')}</tbody></table></div>
-      <p class="panel-note">来源数统计自 sources.json 的 ${c.sources} 个公开来源；同一来源可支撑多条情报。</p></section>
-    <section class="panel about-section"><span class="eyebrow">Scoring</span><h2>决策分与热度</h2>
-      <div class="formula-grid">
-        <div><h3>决策分（0–100）</h3><p><code>decision_score = 来源可靠性 + 可执行性 + 影响范围 + 时效性</code></p><ul><li>来源可靠性：官方直连 35 / 官方索引摘要 30 / 服务商自述 22 / 项目仓库快照 22 / 用户原声 20 / 站内观察 20 / 媒体转述 15 / 待核实线索 10</li><li>可执行性：action 30 / direction 20 / info 10</li><li>影响范围：all 20 / role 14 / single 8</li><li>时效性（相对构建日）：≤7 天 15 / ≤30 天 10 / 更早 5</li></ul></div>
-        <div><h3>热度（站内相对值）</h3><p><code>${esc(meta.heat.formula)}</code></p><ul><li>编辑加权只进入热度，不影响决策分：0 / 20 / 40。</li><li>${esc(meta.heat.note)}</li><li>首版没有历史基线，变化统一显示“—”。</li></ul></div>
-      </div></section>
-    <section class="panel about-section"><span class="eyebrow">Radar disclosure</span><h2>痛点雷达 ${c.inspirations.toLocaleString('en-US')} 条怎么构成</h2>
-      <p><b>A 层 ${layer.A}：</b>社区需求与经验，含 971 条用户原声（知无不言 814、知乎 116、Seller Forums 41）与 29 条知乎专栏（媒体转述）；采集日 2026-12-27。A 层标题是站内需求归纳，原帖标题保存在 <code>source_title</code>。</p>
-      <p><b>B 层 ${layer.B}：</b>GitHub / ModelScope / n8n 开源项目 README 快照（2026-12-30）。<b>C 层 ${layer.C}：</b>${esc(meta.build_date)} 新增多源信号。B、C 层与 A 层合并为 1,200 条，模块按多值拆分后合计 1,354。</p>
-      <p>灵感库另有 1,118 个唯一来源链接台账，用于研究阶段追溯；公开 API 的 <code>sources.json</code> 收录 ${c.sources} 个站点级公开来源，两者口径不同。</p></section>
-    <section class="panel about-section"><span class="eyebrow">API</span><h2>公开只读 API</h2>
-      <p>全部为静态文件，无需密钥；构建脚本会校验文件集合、外链协议与体积。可直接访问，也可下载 CSV。</p>
-      <div class="table-scroll"><table class="about-table api-table"><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody>${apiFiles.map(([f, d]) => `<tr><td><a href="/api/v1/${esc(f)}" ${f.endsWith('.csv') ? 'download' : 'target="_blank" rel="noopener"'}>${esc(f)} ${f.endsWith('.csv') ? ic('download') : ic('external')}</a></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>
-    <section class="panel about-section"><span class="eyebrow">Glossary</span><h2>术语表 <small>${c.glossary} 条</small></h2>
-      <details class="about-details"><summary>展开 20 个术语与公式</summary><div class="glossary-grid">${glossData.terms.map((t) => `<article class="gloss-item"><h4>${esc(t.term)} <small>${esc(t.term_en)}</small></h4><p>${esc(t.definition)}</p>${t.formula ? `<code>${esc(t.formula)}</code>` : ''}${t.example ? `<p class="gloss-example">${esc(t.example)}</p>` : ''}${t.source_url ? `<a class="text-link" href="${esc(t.source_url)}" target="_blank" rel="noopener">来源 ${ic('external')}</a>` : ''}</article>`).join('')}</div></details></section>
-    <section class="panel about-section"><span class="eyebrow">Source list</span><h2>公开来源 <small>${c.sources} 个</small></h2>
-      <details class="about-details"><summary>展开来源清单（含等级与日期）</summary><div class="table-scroll"><table class="about-table"><thead><tr><th>ID</th><th>来源</th><th>归一档</th><th>来源日期</th><th>核对日</th></tr></thead><tbody>${srcData.sources.map((s) => `<tr><td class="num">${esc(s.id)}</td><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${ic('external')}</a></td><td>${levelBadge(s.level_norm)}</td><td>${fmtDate(s.published_at)}</td><td>${fmtDate(s.accessed_at)}</td></tr>`).join('')}</tbody></table></div></details></section>
-    <section class="panel about-section"><span class="eyebrow">Changelog & copyright</span><h2>更新日志与版权</h2>
-      <ul class="changelog"><li><b class="num">${esc(meta.build_date)}</b> v${esc(meta.site_version)} 内容质量修订：移除 36 条信号扩写，保留 ${c.items} 条编辑精选；情报详情改为文章式阅读，日报 30 秒版可直接点进详细文章。</li><li><b class="num">${esc(meta.build_date)}</b> v1.1.0 品牌更新：自媒体 ID 改为「盐焗鸡炒饭」，启用新头像与紫金视觉。</li><li><b class="num">${esc(meta.build_date)}</b> v1.0.0 首发：${c.playbooks} 篇手册、${c.prompts} 个 Prompt、${c.tools} 个工具、${c.inspirations.toLocaleString('en-US')} 条痛点雷达、${c.glossary} 个术语、${c.sources} 个公开来源。</li></ul>
-      <p class="muted">站内编辑内容为整理与归纳，原文版权归原作者，外链均指向公开来源。暂不提供在线表单；反馈请通过你获取本站的渠道联系。</p></section>
+/* ============================== 卖家导航 ============================== */
+const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+export async function renderNav(root) {
+  const nav = await api('/api/v1/nav.json');
+  const sections = nav.sections || [];
+  const total = (nav.quick || []).length + sections.reduce((n, sec) => n + (sec.links || []).length, 0);
+  const linkCard = (l) => `<a class="nav-link-card" href="${esc(l.url)}" target="_blank" rel="noopener">
+    <span class="nav-link-top"><b>${esc(l.name)}</b>${l.tag ? `<em>${esc(l.tag)}</em>` : ''}</span>
+    <small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span>
+  </a>`;
+  root.innerHTML = `<div class="page nav-page">
+    ${pageHead('Seller navigation', '卖家导航', '只收刚需入口：亚马逊官方后台、站点前台、选品榜单、物流追踪、知识产权与合规、收款官方入口。没有广告位，没有服务商推广链接。', `<div class="page-head-mark" aria-hidden="true">${ic('compass')}<span>${total} 个<br>官方/刚需入口</span></div>`)}
+    <section class="panel nav-note"><div>${ic('info')}<p>${esc(nav.note)} 更新于 ${fmtDate(nav.updated_at)}；外链均指向第三方官网，本站不收取佣金，也不对其内容、费率与政策负责。</p></div></section>
+    <section class="nav-quick-section" aria-labelledby="nav-quick-title"><div class="section-head"><div><span class="eyebrow">Quick access</span><h2 id="nav-quick-title">常用直达</h2></div></div>
+      <div class="nav-quick-grid">${(nav.quick || []).map((l) => `<a class="nav-quick-card" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.name)}</b><small>${esc(l.desc || '')}</small><span class="nav-host">${esc(hostOf(l.url))} ${ic('external')}</span></a>`).join('')}</div>
+    </section>
+    ${sections.map((sec) => `<section class="panel nav-section" id="nav-${esc(sec.id)}"><div class="section-head"><div><span class="eyebrow">Directory</span><h2>${esc(sec.title)}</h2><p class="section-desc">${esc(sec.desc || '')}</p></div><span class="section-hint">${(sec.links || []).length} 个入口</span></div>
+      <div class="nav-grid">${(sec.links || []).map(linkCard).join('')}</div>
+    </section>`).join('')}
+    <p class="panel-note nav-foot-note">收录标准：官方后台、官方规则、官方榜单、承运商查询、知识产权/合规官方入口、收款服务商官网。发现失效链接可在获取本站的渠道反馈。不接广告、不接付费收录。</p>
   </div>`;
 }

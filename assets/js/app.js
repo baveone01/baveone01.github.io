@@ -1,7 +1,8 @@
 import { api, ic, store, syncFavButtons, syncActionCheckboxes, toast } from './core.js';
 import { initSearch, closeSearch } from './search.js';
 import * as pages from './pages.js';
-import { renderProfit, renderInventory, renderListing } from './tools/toolkit.js';
+import { renderImageMark } from './tools/image-mark.js';
+import { renderPacking } from './tools/packing.js';
 
 let meta = null;
 let renderSeq = 0;
@@ -15,13 +16,13 @@ const routes = [
   { re: /^\/daily\/([^/]+)$/, nav: 'daily', title: '日报详情', desc: '日报的 30 秒版、晨会版、今日动作与风险雷达。', render: (root, p, m) => pages.renderDailyDetail(root, m[1]) },
   { re: /^\/item\/([^/]+)$/, nav: 'feed', title: '情报详情', desc: '这条情报的核心事实、详细解读、为什么值得关注与可参考做法，以及来源和决策分构成。', render: (root, p, m) => pages.renderItem(root, m[1]) },
   { re: /^\/radar$/, nav: 'radar', title: '卖家痛点雷达', desc: '1,200 条亚马逊卖家痛点、社区原声与开源项目。', render: (root, p) => pages.renderRadar(root, p) },
-  { re: /^\/tools$/, nav: 'tools', title: '工具与开源', desc: '99 个亚马逊卖家工具：官方、商业与开源项目。', render: (root) => pages.renderTools(root) },
-  { re: /^\/toolkit\/(profit|inventory|listing)$/, nav: 'toolkit', title: '卖家工具箱', desc: '利润与保本 ACOS、库存补货、Listing 合规体检。', render: (root, p, m) => (m[1] === 'profit' ? renderProfit(root, meta) : m[1] === 'inventory' ? renderInventory(root, meta) : renderListing(root, meta)) },
-  { re: /^\/library$/, nav: 'library', title: '实战手册', desc: '12 篇亚马逊实战手册，附清单、常见误区与来源。', render: (root, p) => pages.renderLibrary(root, p) },
+  { re: /^\/tools$/, nav: 'tools', title: '工具与开源', desc: '站主自研的 3 个 Amazon Skill：图片、文案、视频。', render: (root) => pages.renderTools(root) },
+  { re: /^\/toolkit(?:\/(image|packing))?$/, nav: 'toolkit', title: '卖家工具箱', desc: 'AI 人像图片标识、装箱单生成；文件只在本地浏览器处理。', render: (root, p, m) => (m[1] === 'packing' ? renderPacking(root) : renderImageMark(root)) },
+  { re: /^\/library$/, nav: 'library', title: '实战手册', desc: '12 篇新手教程：从注册店铺、上架 Listing、发物流到广告调整。', render: (root, p) => pages.renderLibrary(root, p) },
   { re: /^\/library\/([^/]+)$/, nav: 'library', title: '实战手册', desc: '可执行的亚马逊运营手册：步骤、清单、常见误区与来源。', render: (root, p, m) => pages.renderPlaybook(root, m[1]) },
-  { re: /^\/prompts$/, nav: 'prompts', title: 'Prompt 合集', desc: '10 个中英双语亚马逊运营 Prompt。', render: (root, p) => pages.renderPrompts(root, p) },
+  { re: /^\/prompts$/, nav: 'prompts', title: 'Prompt 合集', desc: '3 个候选模板待站主审核；审核通过后上线。', render: (root, p) => pages.renderPrompts(root, p) },
   { re: /^\/watchlist$/, nav: 'watchlist', title: '我的关注', desc: '本地保存的收藏与主题订阅，可导出 JSON。', render: (root) => pages.renderWatchlist(root) },
-  { re: /^\/about$/, nav: 'about', title: '关于 / 方法 / API', desc: '关于本站、方法、来源等级、评分口径与公开 API。', render: (root) => pages.renderAbout(root) },
+  { re: /^\/nav$/, nav: 'nav', title: '卖家导航', desc: '亚马逊卖家刚需导航：官方后台、站点前台、选品榜单、物流追踪、知识产权与合规、收款官方入口。', render: (root) => pages.renderNav(root) },
 ];
 
 function normalizePath(pathname) {
